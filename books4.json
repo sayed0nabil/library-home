@@ -1,0 +1,365 @@
+{
+  "categories": [
+    {
+      "id": "category-1",
+      "name": "السيرة النبوية",
+      "notes": ["| -------------------------------------- | ------------------------------ | --------- | ------------------------------------------------------------------------------------------------------------- |"],
+      "bookIds": ["book-1", "book-2", "book-3", "book-4", "book-5", "book-6"]
+    },
+    {
+      "id": "category-2",
+      "name": "قصص الصحابة وسيرهم",
+      "notes": ["| ------------------- | -------------------- | --------- | ---------------------------------- |"],
+      "bookIds": ["book-7", "book-8"]
+    },
+    {
+      "id": "category-3",
+      "name": "قصص الأنبياء",
+      "notes": ["| ------------ | -------- | --------- | ------- |"],
+      "bookIds": ["book-9"]
+    },
+    {
+      "id": "category-4",
+      "name": "التاريخ",
+      "notes": ["| --------------------------------------------- | -------------------- | --------- | ----------------------------------------------------------------------------------------- |", "ورُشّح «ماذا خسر العالم بانحطاط المسلمين» لتجليات التاريخ على الواقع (انظر قسم الفكر)."],
+      "bookIds": ["book-10", "book-11", "book-12", "book-13", "book-14", "book-15", "book-16", "book-17", "book-18", "book-19", "book-20"]
+    },
+    {
+      "id": "category-5",
+      "name": "التراجم وسير الأعلام",
+      "notes": ["| ------------------------------------ | ----------------------- | --------- | ------- |"],
+      "bookIds": ["book-21"]
+    },
+    {
+      "id": "category-6",
+      "name": "العقيدة",
+      "notes": ["| ---------------------------------- | --------------------- | --------- | ------------------------------------------------------------- |", "وقد نصّ الرد الخاص بترتيب العقيدة على الجمع بين الطريقين: «تحفظ المتن وتقرأ شرحه»."],
+      "bookIds": ["book-22", "book-23", "book-24", "book-25", "book-26", "book-27", "book-28", "book-29", "book-30", "book-31", "book-32", "book-33", "book-34", "book-35", "book-36", "book-37", "book-38", "book-39", "book-40", "book-41", "book-42", "book-43", "book-44", "book-45", "book-46", "book-47", "book-48"]
+    },
+    {
+      "id": "category-7",
+      "name": "الفرق والمذاهب (ومنها سؤال الأشاعرة والسلفية)",
+      "notes": ["| ------------------------------------------------ | -------------------------- | --------- | -------------------------------------------------------------------------- |"],
+      "bookIds": ["book-49", "book-50"]
+    },
+    {
+      "id": "category-8",
+      "name": "الرقائق وتزكية النفس",
+      "notes": ["| -------------------- | ----------------- | --------- | ------------------------------------------------------------------------------------- |"],
+      "bookIds": ["book-51", "book-52", "book-53", "book-54", "book-55", "book-56", "book-57", "book-58", "book-59"]
+    },
+    {
+      "id": "category-9",
+      "name": "التوبة",
+      "notes": ["| -------------------------------- | ----------------- | --------- | -------------------------------------------------- |"],
+      "bookIds": ["book-60", "book-61"]
+    },
+    {
+      "id": "category-10",
+      "name": "التوكل والأخذ بالأسباب",
+      "notes": ["| ---------------------------------------------------------------- | --------- | --------- | ----------------------------- |"],
+      "bookIds": ["book-62", "book-63"]
+    },
+    {
+      "id": "category-11",
+      "name": "الغضب",
+      "notes": ["| ----------------------------------------------------- | --------- | --------- | -------------------------- |"],
+      "bookIds": ["book-64", "book-65"]
+    },
+    {
+      "id": "category-12",
+      "name": "الهمّ والاكتئاب والأمراض النفسية",
+      "notes": ["| ----------------------------- | ---------------- | --------- | --------------------------------------------------- |"],
+      "bookIds": ["book-66", "book-67"]
+    },
+    {
+      "id": "category-13",
+      "name": "الهمة وضعف الحفظ",
+      "notes": ["| ----------------------------------- | ------------------- | --------- | --------------------------- |"],
+      "bookIds": ["book-68", "book-69", "book-70"]
+    },
+    {
+      "id": "category-14",
+      "name": "كتب جامعة «من كل روضة زهرة»",
+      "notes": ["| ------------- | ---------- | --------- | ----------------------------------------- |"],
+      "bookIds": ["book-69", "book-71", "book-72"],
+      "bookOverrides": {"book-69": {"notes": "وله ترشيحان آخران: الهمة، والثقافة العامة"}}
+    },
+    {
+      "id": "category-15",
+      "name": "الأدب",
+      "notes": ["| -------------------------------------- | ------------------- | --------- | ------------------------------------------------------------------ |"],
+      "bookIds": ["book-73", "book-74", "book-75", "book-76", "book-77", "book-78", "book-79", "book-80", "book-81", "book-82", "book-83", "book-84"]
+    },
+    {
+      "id": "category-16",
+      "name": "اللغة العربية (عامة والمفردات)",
+      "notes": ["| ------------------------ | -------------------- | --------- | ------------------------------------ |"],
+      "bookIds": ["book-85", "book-86"]
+    },
+    {
+      "id": "category-17",
+      "name": "النحو",
+      "notes": ["| ---------------------------- | ----------------------------------------------- | --------- | ---------------------------------------------------------------------------------- |"],
+      "bookIds": ["book-87", "book-88", "book-89", "book-90", "book-91", "book-92", "book-93", "book-94", "book-95", "book-96"]
+    },
+    {
+      "id": "category-18",
+      "name": "الصرف",
+      "notes": ["| --------------------- | ------------ | --------- | ------------------------ |"],
+      "bookIds": ["book-97", "book-98"]
+    },
+    {
+      "id": "category-19",
+      "name": "البلاغة",
+      "notes": ["| --------------- | ---------------------- | --------- | ------------------------------ |"],
+      "bookIds": ["book-99", "book-100", "book-101"]
+    },
+    {
+      "id": "category-20",
+      "name": "العروض",
+      "notes": ["| ------------------------------ | ------- | --------- | ------- |"],
+      "bookIds": ["book-102"]
+    },
+    {
+      "id": "category-21",
+      "name": "الإملاء",
+      "notes": ["| ------------- | ---------------- | --------- | ------- |"],
+      "bookIds": ["book-103"]
+    },
+    {
+      "id": "category-22",
+      "name": "الفقه",
+      "notes": ["| --------------------------------- | --------------------- | --------- | ----------------- |"],
+      "bookIds": ["book-104", "book-105", "book-106", "book-107"]
+    },
+    {
+      "id": "category-23",
+      "name": "أصول الفقه والقواعد الفقهية",
+      "notes": ["| ---------------------- | ---------- | --------- | ----------------------- |"],
+      "bookIds": ["book-108", "book-109"]
+    },
+    {
+      "id": "category-24",
+      "name": "الفرائض",
+      "notes": ["| ------------- | ---------- | --------- | --------------------------------------- |"],
+      "bookIds": ["book-110"]
+    },
+    {
+      "id": "category-25",
+      "name": "التفسير وآيات الأحكام",
+      "notes": ["| ---------------------------------------- | ----------------------- | --------- | ----------------------------------------------------------------- |"],
+      "bookIds": ["book-111", "book-112"]
+    },
+    {
+      "id": "category-26",
+      "name": "علوم القرآن ولغته",
+      "notes": ["| ---------------------------------- | --------------------- | --------- | -------------------------- |"],
+      "bookIds": ["book-113", "book-114", "book-115", "book-116", "book-117"]
+    },
+    {
+      "id": "category-27",
+      "name": "القراءات",
+      "notes": ["| ---------------------------------------- | ------------------ | --------- | ---------------------------- |"],
+      "bookIds": ["book-118", "book-119", "book-120", "book-121", "book-122", "book-123"]
+    },
+    {
+      "id": "category-28",
+      "name": "تدبر القرآن",
+      "notes": ["| ----------------------------------- | ----------- | --------- | ---------------------- |"],
+      "bookIds": ["book-124"]
+    },
+    {
+      "id": "category-29",
+      "name": "الحديث",
+      "notes": ["| ---------------- | ----------------- | --------- | --------------------------------------------------------------------------------------------------- |"],
+      "bookIds": ["book-125", "book-126", "book-127", "book-128", "book-129"]
+    },
+    {
+      "id": "category-30",
+      "name": "الفكر والثقافة العامة والسياسة",
+      "notes": ["| --------------------------------------- | ---------------- | --------- | ------------------------------------------------------------------------------- |", "ورُشّح للثقافة العامة أيضًا «وحي القلم» و«صيد الخاطر» (مرة لكل منهما)."],
+      "bookIds": ["book-130", "book-131", "book-132", "book-133"]
+    },
+    {
+      "id": "category-31",
+      "name": "الفلسفة",
+      "notes": ["| ----------- | ---------- | --------- | -------------------------------------------------------- |"],
+      "bookIds": ["book-134"]
+    },
+    {
+      "id": "category-32",
+      "name": "السنن الكونية",
+      "notes": ["| -------------------------------------------------------------- | ---------------- | --------- | ------- |"],
+      "bookIds": ["book-135"]
+    },
+    {
+      "id": "category-33",
+      "name": "قيام الحجة وتوثيق الدين (سؤالان)",
+      "notes": ["| ------------------------------------- | ------------------ | --------- | --------------------------------------------------------------------------------------------- |"],
+      "bookIds": ["book-136", "book-137", "book-138"]
+    },
+    {
+      "id": "category-34",
+      "name": "طلب العلم ومنهجية القراءة",
+      "notes": ["| ----------------------- | ------------------------------ | --------- | --------------------------------------- |"],
+      "bookIds": ["book-139", "book-140", "book-141", "book-142", "book-143", "book-144"]
+    },
+    {
+      "id": "category-35",
+      "name": "تراث ابن تيمية (رسائل للمبتدئ)",
+      "notes": ["| -------------------- | --------- | --------- | ------------------------------- |"],
+      "bookIds": ["book-145", "book-146", "book-147", "book-148"]
+    }
+  ],
+  "books": [
+    {"id": "book-1", "name": "الرحيق المختوم", "author": "المباركفوري", "suggestionsCount": 14, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "13 ترشيحًا وتأييد لاقتراح سائل. «مرتّب سهل جامع لأحداث السيرة من المولد إلى الوفاة». الأكثر ترشيحًا للمبتدئين"},
+    {"id": "book-2", "name": "السيرة النبوية الصحيحة", "author": "أكرم ضياء العمري", "suggestionsCount": 4, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "رُشّح للسيرة عمومًا ولصفات النبي ﷺ"},
+    {"id": "book-3", "name": "زاد المعاد", "author": "ابن القيم", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "تأييد لاقتراح سائل بقراءته بعد الرحيق («ممتاز»)"},
+    {"id": "book-4", "name": "اللؤلؤ المكنون في سيرة النبي المأمون ﷺ", "author": "موسى بن راشد العازمي", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "لخريج شريعة يميل للسيرة"},
+    {"id": "book-5", "name": "شرح شمائل النبي ﷺ", "author": "عبد الرزاق بن عبد المحسن البدر", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "لمن سأل عن صفات النبي ﷺ"},
+    {"id": "book-6", "name": "روضة الأنوار في سيرة النبي المختار", "author": "المباركفوري", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "لفتاة عمرها 14 سنة غير معتادة على القراءة"},
+    {"id": "book-7", "name": "بدريون", "author": "سليمان بن حمد العودة", "suggestionsCount": 10, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "الأكثر ترشيحًا في هذا الباب"},
+    {"id": "book-8", "name": "عصر الخلافة الراشدة", "author": "أكرم ضياء العمري", "suggestionsCount": 4, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "رُشّح «لسير الصحابة»، ومرة للتاريخ"},
+    {"id": "book-9", "name": "قصص الأنبياء", "author": "ابن كثير", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap"},
+    {"id": "book-10", "name": "دول الإسلام", "author": "الذهبي", "suggestionsCount": 10, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "الكتاب التاريخي الأول في أكثر القوائم"},
+    {"id": "book-11", "name": "التاريخ الإسلامي الوجيز", "author": "محمد سهيل طقوش", "suggestionsCount": 2, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[مبتدئ] مجلد واحد من البعثة إلى سقوط الخلافة العثمانية بأسلوب معاصر سهل"},
+    {"id": "book-12", "name": "حقبة من التاريخ", "author": "عثمان الخميس", "suggestionsCount": 2, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "يبدأ من وفاة النبي ﷺ فيصل بين قصص الصحابة والتاريخ"},
+    {"id": "book-13", "name": "التاريخ الإسلامي", "author": "محمود شاكر", "suggestionsCount": 2, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "من الراشدين إلى العثمانيين جزءًا جزءًا، وجزؤه الرابع (العهد الأموي) رُشّح لتاريخ الأمويين"},
+    {"id": "book-14", "name": "تاريخ الخلفاء", "author": "السيوطي", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap"},
+    {"id": "book-15", "name": "منهج كتابة التاريخ الإسلامي", "author": "محمد بن صامل السلمي", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "رُشّح لسائلة تقرأ في التاريخ"},
+    {"id": "book-16", "name": "أطلس تاريخ الدولة الأموية", "author": "سامي المغلوث", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[الأمويون، مبتدئ] سهل ومصوّر بالخرائط"},
+    {"id": "book-17", "name": "الدولة الأموية والأحداث التي سبقتها ومهدت لها", "author": "يوسف العش", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[الأمويون، للتعمق]"},
+    {"id": "book-18", "name": "حسن المحاضرة في تاريخ مصر والقاهرة", "author": "السيوطي", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[مصر والقاهرة] «أجمع كتاب» في هذا الباب"},
+    {"id": "book-19", "name": "معالم تاريخ المغرب والأندلس", "author": "حسين مؤنس", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[المغرب] موجز جامع من الفتح إلى العصر الحديث"},
+    {"id": "book-20", "name": "التاريخ الأندلسي", "author": "عبد الرحمن علي الحجي", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[المغرب والأندلس] يُقرأ بعد كتاب مؤنس"},
+    {"id": "book-21", "name": "نزهة الفضلاء تهذيب سير أعلام النبلاء", "author": "محمد بن حسن موسى الشريف", "suggestionsCount": 2, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap"},
+    {"id": "book-22", "name": "عقيدة أهل السنة والجماعة", "author": "ابن عثيمين", "suggestionsCount": 7, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[مبتدئ] أول كتاب في «طريقة الكتب»"},
+    {"id": "book-23", "name": "شرح ثلاثة الأصول", "author": "ابن عثيمين", "suggestionsCount": 4, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[مبتدئ]"},
+    {"id": "book-24", "name": "ثلاثة الأصول (متن)", "author": "محمد بن عبد الوهاب*", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[مبتدئ] أول المتون في الترتيب المقترح"},
+    {"id": "book-25", "name": "شرح العقيدة الواسطية", "author": "ابن عثيمين", "suggestionsCount": 7, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[متوسط]"},
+    {"id": "book-26", "name": "كتاب التوحيد (متن)", "author": "محمد بن عبد الوهاب*", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[متوسط] ثاني المتون"},
+    {"id": "book-27", "name": "العقيدة الواسطية (متن)", "author": "ابن تيمية*", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[متوسط] ثالث المتون"},
+    {"id": "book-28", "name": "القول السديد في مقاصد التوحيد", "author": "السعدي", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[متوسط] شرح مختصر لكتاب التوحيد يرسّخ التوحيد في القلب والعمل"},
+    {"id": "book-29", "name": "معارج القبول بشرح سلم الوصول", "author": "حافظ الحكمي", "suggestionsCount": 2, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[متوسط] ثالث كتب «طريقة الكتب»"},
+    {"id": "book-30", "name": "الحموية (متن)", "author": "ابن تيمية*", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[متوسط] بعد الواسطية"},
+    {"id": "book-31", "name": "التدمرية (متن)", "author": "ابن تيمية*", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[متوسط] بعد الواسطية"},
+    {"id": "book-32", "name": "العقيدة الطحاوية بشرح ابن أبي العز", "author": "الطحاوي*", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[متوسط] آخر المتون في الترتيب"},
+    {"id": "book-33", "name": "درء تعارض العقل والنقل", "author": "ابن تيمية", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[متقدم]"},
+    {"id": "book-34", "name": "منهاج السنة النبوية", "author": "ابن تيمية", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[متقدم]"},
+    {"id": "book-35", "name": "بيان تلبيس الجهمية", "author": "ابن تيمية", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[متقدم]"},
+    {"id": "book-36", "name": "الصواعق المرسلة", "author": "ابن القيم", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[متقدم]"},
+    {"id": "book-37", "name": "شرح أصول اعتقاد أهل السنة والجماعة", "author": "اللالكائي", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[متقدم] من كتب الآثار"},
+    {"id": "book-38", "name": "الإبانة الكبرى", "author": "ابن بطة العكبري", "suggestionsCount": 2, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[متقدم]"},
+    {"id": "book-39", "name": "شرح السنة", "author": "المزني", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[كتب السلف، أول] ذكره معلّق آخر لا صاحب المنشور"},
+    {"id": "book-40", "name": "أصول السنة", "author": "الحميدي", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[كتب السلف، أول]"},
+    {"id": "book-41", "name": "مقدمة الرسالة", "author": "ابن أبي زيد القيرواني", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[كتب السلف، أول] العنوان كما ورد"},
+    {"id": "book-42", "name": "أصول السنة", "author": "الإمام أحمد", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[كتب السلف، أول]"},
+    {"id": "book-43", "name": "عقيدة الرازيين", "author": "أبو حاتم وأبو زرعة*", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[كتب السلف، أول]"},
+    {"id": "book-44", "name": "خلق أفعال العباد", "author": "البخاري", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[كتب السلف، ثانٍ]"},
+    {"id": "book-45", "name": "السنة", "author": "عبد الله بن أحمد", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[كتب السلف، ثانٍ]"},
+    {"id": "book-46", "name": "السنة", "author": "ابن أبي عاصم", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[كتب السلف، ثانٍ]"},
+    {"id": "book-47", "name": "مسائل حرب الكرماني", "author": "حرب الكرماني", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[كتب السلف، ثانٍ]"},
+    {"id": "book-48", "name": "الإبانة الصغرى", "author": "ابن بطة العكبري", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[كتب السلف، ثانٍ]"},
+    {"id": "book-49", "name": "دراسات في الأهواء والفرق والبدع وموقف السلف منها", "author": "ناصر العقل", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "رُشّح لسؤال «الفرق والمذاهب المعاصرة»"},
+    {"id": "book-50", "name": "موقف ابن تيمية من الأشاعرة", "author": "عبد الرحمن بن صالح المحمود", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "عرض أقوالهم من كتبهم وناقشها بإنصاف، لمن يشكو التشتت بين الأشاعرة والسلفية"},
+    {"id": "book-51", "name": "الداء والدواء", "author": "ابن القيم", "suggestionsCount": 14, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "أول كتاب في الرقائق عند أكثر المرشِّحين، ورُشّح لترقيق القلب، ولمن أعجبه «صيد الخاطر»"},
+    {"id": "book-52", "name": "الفوائد", "author": "ابن القيم", "suggestionsCount": 2, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "رُشّح أول كتاب في الرقائق، وبعد «الجواب الكافي»"},
+    {"id": "book-53", "name": "لطائف المعارف", "author": "ابن رجب", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "لمن قرأ «الجواب الكافي»"},
+    {"id": "book-54", "name": "مختصر منهاج القاصدين", "author": "ابن قدامة", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "تأييد لاقتراح سائل في التزكية («رائع»)"},
+    {"id": "book-55", "name": "طريق الهجرتين", "author": "ابن القيم", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "ذكره معلّق آخر لمن أعجبه «صيد الخاطر»"},
+    {"id": "book-56", "name": "الرقة والبكاء", "author": "ابن أبي الدنيا", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "ذكره معلّق آخر، ويُركَّز على المتون دون الأسانيد"},
+    {"id": "book-57", "name": "الرقة والبكاء", "author": "ابن قدامة المقدسي", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "ذكره معلّق آخر، فيه قصص مؤثرة"},
+    {"id": "book-58", "name": "أين نحن من هؤلاء", "author": "عبد الملك القاسم", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "ذكره معلّق آخر، خمسة أجزاء، ويُركَّز على باب «اللهم سلِّم»"},
+    {"id": "book-59", "name": "رهبان الليل", "author": "السيد العفاني", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "ذكره معلّق آخر"},
+    {"id": "book-60", "name": "كتاب التوابين", "author": "ابن قدامة المقدسي", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "أخبار التائبين من الأمم السابقة والصحابة ومن بعدهم"},
+    {"id": "book-61", "name": "منزلة التوبة من «مدارج السالكين»", "author": "ابن القيم", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "«من أعمق ما كُتب في حقيقتها وشروطها»"},
+    {"id": "book-62", "name": "جامع العلوم والحكم (شرح حديث «لو أنكم توكلون على الله حق توكله»)", "author": "ابن رجب", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "الأخذ بالأسباب من تمام التوكل"},
+    {"id": "book-63", "name": "مدارج السالكين (منزلة التوكل)", "author": "ابن القيم", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap"},
+    {"id": "book-64", "name": "جامع العلوم والحكم (شرح حديث «لا تغضب»)", "author": "ابن رجب", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap"},
+    {"id": "book-65", "name": "كتاب ذم الغضب والحقد والحسد (في مختصر منهاج القاصدين)", "author": "ابن قدامة", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "علاج الغضب قبل وقوعه وبعده"},
+    {"id": "book-66", "name": "علاج الهموم", "author": "محمد صالح المنجد", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "رسالة صغيرة"},
+    {"id": "book-67", "name": "زاد المعاد (علاج الهم والحزن)", "author": "ابن القيم", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "ونُبّه إلى الاستعانة بطبيب مختص في الاكتئاب الحقيقي"},
+    {"id": "book-68", "name": "علو الهمة", "author": "محمد إسماعيل المقدم", "suggestionsCount": 2, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap"},
+    {"id": "book-69", "name": "صيد الخاطر", "author": "ابن الجوزي", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "خاطرة كل يوم مع «علو الهمة»"},
+    {"id": "book-70", "name": "الحث على حفظ العلم وذكر كبار الحفاظ", "author": "ابن الجوزي", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap"},
+    {"id": "book-71", "name": "بدائع الفوائد", "author": "ابن القيم", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap"},
+    {"id": "book-72", "name": "عيون الأخبار", "author": "ابن قتيبة", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap"},
+    {"id": "book-73", "name": "وحي القلم", "author": "مصطفى صادق الرافعي", "suggestionsCount": 9, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "«من أعلى النثر العربي وأقربه إلى الذوق». ورُشّح مرة للثقافة العامة"},
+    {"id": "book-74", "name": "روضة العقلاء ونزهة الفضلاء", "author": "ابن حبان البستي", "suggestionsCount": 8, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap"},
+    {"id": "book-75", "name": "صور وخواطر", "author": "علي الطنطاوي", "suggestionsCount": 2, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "أسلوب سهل وجميل، ولتحسين الكتابة والإنشاء"},
+    {"id": "book-76", "name": "جواهر الأدب في أدبيات وإنشاء لغة العرب", "author": "الهاشمي", "suggestionsCount": 2, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "للإنشاء، ومعه الكتابة اليومية («الإنشاء لا يأتي إلا بالمران»)"},
+    {"id": "book-77", "name": "شرح ديوان المتنبي", "author": "عبد الرحمن البرقوقي", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[شعر، مبتدئ] شرحه سهل"},
+    {"id": "book-78", "name": "تاريخ الأدب العربي", "author": "أحمد حسن الزيات", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[تاريخ الأدب]"},
+    {"id": "book-79", "name": "تاريخ آداب العرب", "author": "الرافعي", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[تاريخ الأدب] يلي كتاب الزيات"},
+    {"id": "book-80", "name": "البخلاء", "author": "الجاحظ", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[الجاحظ، أول] «أخفّها وأمتعها»"},
+    {"id": "book-81", "name": "البيان والتبيين", "author": "الجاحظ", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[الجاحظ، ثانٍ]"},
+    {"id": "book-82", "name": "الحيوان", "author": "الجاحظ", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[الجاحظ، ثالث] وقيل: لا تؤخذ آراء المعتزلة من كتبه"},
+    {"id": "book-83", "name": "الآداب الشرعية", "author": "ابن مفلح", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap"},
+    {"id": "book-84", "name": "الأخلاق والسير في مداواة النفوس", "author": "ابن حزم", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap"},
+    {"id": "book-85", "name": "ملخص قواعد اللغة العربية", "author": "فؤاد نعمة", "suggestionsCount": 7, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap"},
+    {"id": "book-86", "name": "المعجم الوسيط", "author": "مجمع اللغة العربية*", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "يُرجع إليه في معاني المفردات الجديدة"},
+    {"id": "book-87", "name": "الآجرومية مع التحفة السنية", "author": "ابن آجروم*، وشرحها لمحمد محيي الدين عبد الحميد", "suggestionsCount": 3, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[مبتدئ]"},
+    {"id": "book-88", "name": "شرح الآجرومية", "author": "ابن عثيمين", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[مبتدئ] يضبط أبواب النحو كلها، ويكفي عن الجمع بينه وبين «الدروس النحوية» أول الأمر"},
+    {"id": "book-89", "name": "الدروس النحوية", "author": "حفني ناصف وآخرون*", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[مبتدئ] للتمارين بعد إتمام الشرح"},
+    {"id": "book-90", "name": "التطبيق النحوي", "author": "عبده الراجحي", "suggestionsCount": 2, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[تمرين] يدرّب على تطبيق القواعد، لمن فهم النحو ولا يحسن الكتابة"},
+    {"id": "book-91", "name": "شرح قطر الندى", "author": "ابن هشام", "suggestionsCount": 2, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[متوسط]"},
+    {"id": "book-92", "name": "شرح ابن عقيل على الألفية", "author": "ابن عقيل", "suggestionsCount": 2, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[متوسط]"},
+    {"id": "book-93", "name": "أوضح المسالك", "author": "ابن هشام*", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[متوسط] بعد ابن عقيل"},
+    {"id": "book-94", "name": "مغني اللبيب", "author": "ابن هشام", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[متقدم]"},
+    {"id": "book-95", "name": "شرح الأشموني مع حاشية الصبان", "author": "الأشموني والصبان*", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[متقدم]"},
+    {"id": "book-96", "name": "كتاب سيبويه", "author": "سيبويه*", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[غاية المتقدم]"},
+    {"id": "book-97", "name": "شذا العرف في فن الصرف", "author": "الحملاوي", "suggestionsCount": 3, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "يبدأ بعد شوط في النحو"},
+    {"id": "book-98", "name": "التطبيق الصرفي", "author": "عبده الراجحي", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[تمرين] يسبق «شذا العرف»"},
+    {"id": "book-99", "name": "البلاغة الواضحة", "author": "علي الجارم ومصطفى أمين", "suggestionsCount": 2, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[مبتدئ] فيها تمارين بعد كل درس"},
+    {"id": "book-100", "name": "جواهر البلاغة", "author": "الهاشمي", "suggestionsCount": 2, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[متوسط]"},
+    {"id": "book-101", "name": "مختصر المعاني", "author": "التفتازاني", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[متقدم]"},
+    {"id": "book-102", "name": "ميزان الذهب في صناعة شعر العرب", "author": "الهاشمي", "suggestionsCount": 2, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap"},
+    {"id": "book-103", "name": "قواعد الإملاء", "author": "عبد السلام هارون", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap"},
+    {"id": "book-104", "name": "الفقه الميسر في ضوء الكتاب والسنة", "author": "نخبة من العلماء", "suggestionsCount": 3, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap"},
+    {"id": "book-105", "name": "الملخص الفقهي", "author": "الفوزان", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap"},
+    {"id": "book-106", "name": "مختصر الأخضري في العبادات", "author": "الأخضري*", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[فقه مالكي، أول]"},
+    {"id": "book-107", "name": "الرسالة", "author": "ابن أبي زيد القيرواني", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[فقه مالكي، ثانٍ]"},
+    {"id": "book-108", "name": "الأصول من علم الأصول", "author": "ابن عثيمين", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap"},
+    {"id": "book-109", "name": "منظومة القواعد الفقهية", "author": "السعدي", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "مع شرح ابن عثيمين عليها"},
+    {"id": "book-110", "name": "تسهيل الفرائض", "author": "ابن عثيمين", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "مختصر واضح، ويُقرأ مع شيخ أو دروس مسجلة"},
+    {"id": "book-111", "name": "تيسير الكريم الرحمن في تفسير كلام المنان", "author": "السعدي", "suggestionsCount": 3, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "عبارته سهلة، وفي آخر آياته فوائد ولطائف. اقتُرح معه صفحتان يوميًا"},
+    {"id": "book-112", "name": "نيل المرام من تفسير آيات الأحكام", "author": "صدّيق حسن خان القِنّوجي", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap"},
+    {"id": "book-113", "name": "المحرر في علوم القرآن", "author": "مساعد الطيار", "suggestionsCount": 2, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[مبتدئ] «أنفع ما يُبدأ به»"},
+    {"id": "book-114", "name": "البرهان في علوم القرآن", "author": "الزركشي", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[متقدم]"},
+    {"id": "book-115", "name": "المفردات في غريب القرآن", "author": "الراغب الأصفهاني", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap"},
+    {"id": "book-116", "name": "الدر المصون في علوم الكتاب المكنون", "author": "السمين الحلبي", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "في الإعراب"},
+    {"id": "book-117", "name": "دراسات لأسلوب القرآن الكريم", "author": "محمد عبد الخالق عضيمة", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap"},
+    {"id": "book-118", "name": "منجد المقرئين", "author": "ابن الجزري", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[ترتيب أول]"},
+    {"id": "book-119", "name": "النشر في القراءات العشر", "author": "ابن الجزري", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[ترتيب ثانٍ]"},
+    {"id": "book-120", "name": "الكشف عن وجوه القراءات السبع", "author": "مكي بن أبي طالب", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "في التوجيه"},
+    {"id": "book-121", "name": "المغني في توجيه القراءات العشر المتواترة", "author": "محمد سالم محيسن", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[سلسلة أخرى] أول"},
+    {"id": "book-122", "name": "حجة القراءات", "author": "ابن زنجلة", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[سلسلة أخرى] ثانٍ"},
+    {"id": "book-123", "name": "القراءات وأثرها في التفسير والأحكام", "author": "محمد بن عمر بازمول", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[سلسلة أخرى] أثرها في المعنى"},
+    {"id": "book-124", "name": "مفاتح تدبر القرآن والنجاح في الحياة", "author": "خالد اللاحم", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "جعل التدبر خطوات عملية"},
+    {"id": "book-125", "name": "الأربعين النووية", "author": "النووي*", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[1] مع شرح ابن عثيمين"},
+    {"id": "book-126", "name": "رياض الصالحين", "author": "النووي", "suggestionsCount": 3, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[2] وأحدها مع شرح ابن عثيمين. وعن قراءة المتن وحده: «فيه خير كثير لكن بعض الأحاديث تحتاج إلى إيضاح»"},
+    {"id": "book-127", "name": "عمدة الأحكام", "author": "عبد الغني المقدسي", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[3]"},
+    {"id": "book-128", "name": "بلوغ المرام", "author": "ابن حجر", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[4]"},
+    {"id": "book-129", "name": "الصحيحان", "author": "البخاري ومسلم*", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[5] «فإذا أتممتها فادخل في الصحيحين» (عددتهما عنوانًا واحدًا)"},
+    {"id": "book-130", "name": "ماذا خسر العالم بانحطاط المسلمين", "author": "أبو الحسن الندوي", "suggestionsCount": 3, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "رُشّح لتجليات التاريخ على الواقع، وللفكر، ولسؤال «الكتب التي تجعل الشخص مثقفًا»"},
+    {"id": "book-131", "name": "رسالة في الطريق إلى ثقافتنا", "author": "محمود محمد شاكر", "suggestionsCount": 2, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "لمن يحب الأدب واللغة والفلسفة والفكر، ولسؤال «كيف تقرأ محمود شاكر؟»"},
+    {"id": "book-132", "name": "حصوننا مهددة من داخلها", "author": "محمد محمد حسين", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "للثقافة العامة"},
+    {"id": "book-133", "name": "السياسة الشرعية في إصلاح الراعي والرعية", "author": "ابن تيمية", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "[سياسة]"},
+    {"id": "book-134", "name": "قصة الفلسفة", "author": "ول ديورانت", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "تصور عام بأسلوب قصصي، ويُقرأ بعين ناقدة لأنه بنظرة غربية"},
+    {"id": "book-135", "name": "السنن الإلهية في الأمم والجماعات والأفراد في الشريعة الإسلامية", "author": "عبد الكريم زيدان", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap"},
+    {"id": "book-136", "name": "النبأ العظيم", "author": "محمد عبد الله دراز", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "جواب سؤال قيام الحجة بمعاني القرآن. ثم تعقّب السائل بأنه لم يُجب عن قيد سؤاله"},
+    {"id": "book-137", "name": "النبوات", "author": "ابن تيمية", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "للتوسع في السؤال نفسه"},
+    {"id": "book-138", "name": "دراسات في الحديث النبوي وتاريخ تدوينه", "author": "محمد مصطفى الأعظمي", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "جواب «حقيقة الأمور الدينية تاريخيًا»: حفظ السنة وكتابتها منذ عهد الصحابة والرد على المستشرقين"},
+    {"id": "book-139", "name": "القراءة المثمرة", "author": "عبد الكريم بكار", "suggestionsCount": 2, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "القلم في اليد، وتقييد الفوائد، والتلخيص"},
+    {"id": "book-140", "name": "معالم في طريق طلب العلم", "author": "عبد العزيز السدحان", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "كتيب صغير في منهجية القراءة"},
+    {"id": "book-141", "name": "تعظيم العلم", "author": "العصيمي", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "بداية الطلب"},
+    {"id": "book-142", "name": "حلية طالب العلم", "author": "بكر أبو زيد", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "بداية الطلب"},
+    {"id": "book-143", "name": "مدخل إلى علوم الشريعة", "author": "عبد الرحمن بن عبد العزيز العقل", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "خريطة الدراسات الإسلامية"},
+    {"id": "book-144", "name": "تحقيق النصوص ونشرها", "author": "عبد السلام هارون", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "لتعلّم قراءة المخطوطات"},
+    {"id": "book-145", "name": "العبودية", "author": "ابن تيمية", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap", "notes": "رسائل صغيرة سهلة قبل ما هو أكبر"},
+    {"id": "book-146", "name": "الوصية الصغرى", "author": "ابن تيمية", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap"},
+    {"id": "book-147", "name": "أمراض القلوب وشفاؤها", "author": "ابن تيمية", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap"},
+    {"id": "book-148", "name": "التحفة العراقية", "author": "ابن تيمية", "suggestionsCount": 1, "roadmapImage": "https://placehold.co/1600x1100/173d35/f0d7a9/png?text=Reading+Roadmap"}
+  ]
+}

@@ -28,13 +28,15 @@ input,select,button{font:inherit}input,select{width:100%;border:1px solid #dddcd
 footer{text-align:center;color:#849087;font-size:12px;padding:30px 0 0}
 @media(max-width:850px){.book-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.controls{grid-template-columns:1fr 1fr}.controls .btn{grid-column:1/-1}}
 @media(max-width:560px){.hero{padding:32px 20px}.shell{padding:16px 14px 42px}.book-grid{grid-template-columns:1fr}.controls{grid-template-columns:1fr}.controls .btn{grid-column:auto}.stat{min-width:calc(50% - 8px);flex:1}.resultline{align-items:flex-start;flex-direction:column}.category-head h2{font-size:24px}}
-/* ===== خريطة القراءة: الزر ===== */
-.rm-badge{display:inline-flex;align-items:center;gap:6px;margin-top:9px;padding:4px 12px 4px 11px;border:1px solid #d3e0d7;background:var(--soft);color:var(--green2);border-radius:999px;font-size:12px;font-weight:600;line-height:1.7;cursor:pointer;transition:background .18s,color .18s,border-color .18s,box-shadow .18s}
-.rm-badge svg{flex:none;color:#9a7536;transition:color .18s}
-.rm-badge:hover{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 6px 16px #173d3524}
-.rm-badge:hover svg{color:#f0d7a9}
-.rm-badge:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-@media(pointer:coarse){.rm-badge{padding:7px 14px 7px 13px;font-size:13px}}
+/* ===== أزرار البطاقة: خريطة القراءة + نبذة عن الكتاب ===== */
+.book-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.rm-badge,.ds-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px 4px 11px;border:1px solid #d3e0d7;background:var(--soft);color:var(--green2);border-radius:999px;font-size:12px;font-weight:600;line-height:1.7;cursor:pointer;transition:background .18s,color .18s,border-color .18s,box-shadow .18s}
+.rm-badge svg,.ds-badge svg{flex:none;color:#9a7536;transition:color .18s}
+.rm-badge:hover,.ds-badge:hover{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 6px 16px #173d3524}
+.rm-badge:hover svg,.ds-badge:hover svg{color:#f0d7a9}
+.rm-badge:focus-visible,.ds-badge:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(pointer:coarse){.rm-badge,.ds-badge{padding:7px 14px 7px 13px;font-size:13px}}
+@media(max-width:420px){.book-actions{gap:5px}.rm-badge,.ds-badge{padding:6px 10px 6px 9px;font-size:12px;gap:5px}}
 
 /* ===== خريطة القراءة: نافذة المعاينة ===== */
 html.rm-lock{overflow:hidden;scrollbar-gutter:stable}
@@ -88,6 +90,31 @@ html.rm-lock{overflow:hidden;scrollbar-gutter:stable}
 @media(max-width:560px){.rm{padding:10px}.rm-title strong{font-size:18px}.rm-card{border-radius:18px}}
 @media(max-height:520px){.rm{--rm-h:calc(100vh - 100px)}.rm.expanded{--rm-h:calc(100vh - 96px)}.rm-kicker{display:none}}
 
+/* ===== نبذة عن الكتاب: النافذة ===== */
+html.ds-lock{overflow:hidden;scrollbar-gutter:stable}
+.ds{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:16px;visibility:hidden;opacity:0;background:#0a1a17a8;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);overscroll-behavior:contain;transition:opacity .25s ease,visibility 0s linear .25s}
+.ds.open{visibility:visible;opacity:1;transition-delay:0s,0s}
+.ds-card{position:relative;display:flex;flex-direction:column;width:min(640px,100%);max-height:min(100%,720px);background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:0 30px 80px #0a1a1766;overflow:hidden;opacity:0;transform:translateY(14px) scale(.95);transition:transform .22s cubic-bezier(.4,0,.6,1),opacity .2s ease}
+.ds.open .ds-card{opacity:1;transform:none;transition:transform .38s cubic-bezier(.2,.8,.2,1),opacity .28s ease}
+.ds-card::after{content:"";position:absolute;inset:auto 0 0 0;height:44px;background:linear-gradient(#fffefa00,var(--paper));pointer-events:none;opacity:0;transition:opacity .2s}
+.ds-card.more::after{opacity:1}
+.ds-head{flex:none;display:flex;align-items:flex-start;gap:12px;padding:14px 22px 13px 12px;background:linear-gradient(#fbfaf4,var(--paper));border-bottom:1px solid var(--line)}
+.ds-title{flex:1;min-width:0}
+.ds-kicker{display:flex;align-items:center;gap:6px;color:#9a7536;font-size:12px;font-weight:600;line-height:1.7}
+.ds-title h2{margin:0;font-family:Amiri,serif;font-size:25px;line-height:1.45;font-weight:700;color:var(--green)}
+.ds-author{margin-top:2px;font-size:13px;color:var(--muted)}
+.ds-author[hidden]{display:none}
+.ds-close{appearance:none;flex:none;display:inline-grid;place-items:center;width:36px;height:36px;margin-top:2px;padding:0;border:0;border-radius:11px;background:transparent;color:var(--green2);cursor:pointer;transition:background .18s,color .18s,transform .12s}
+.ds-close:hover{background:var(--soft);color:var(--green)}
+.ds-close:active{transform:scale(.92)}
+.ds-close:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.ds-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#cfd8d2 transparent;padding:20px 26px 28px 22px;direction:rtl;text-align:right}
+.ds-body:focus-visible{outline:2px solid var(--gold);outline-offset:-4px;border-radius:0 0 18px 18px}
+.ds-body p{margin:0 0 1.1em;font-family:Amiri,serif;font-size:19px;line-height:2.1;color:#26332e;text-align:right;text-wrap:pretty;overflow-wrap:anywhere}
+.ds-body p:last-child{margin-bottom:0}
+@media(max-width:560px){.ds{padding:10px}.ds-card{border-radius:18px}.ds-head{padding:12px 16px 11px 8px}.ds-title h2{font-size:22px}.ds-body{padding:16px 18px 24px 16px}.ds-body p{font-size:18px;line-height:2.05}}
+@media(max-height:520px){.ds-kicker{display:none}.ds-title h2{font-size:20px}}
+
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
@@ -116,6 +143,19 @@ html.rm-lock{overflow:hidden;scrollbar-gutter:stable}
   <div class="empty" id="empty">لا توجد نتائج مطابقة. جرّب كلمة بحث أخرى أو اختر مجالًا مختلفًا.</div>
   <footer>أُعدّ هذا الفهرس اعتمادًا على قائمة الترشيحات المرفقة، مع الحفاظ على بياناتها وملاحظاتها.</footer>
 </main>
+<div class="ds" id="ds" role="dialog" aria-modal="true" aria-labelledby="dsTitle">
+  <div class="ds-card" id="dsCard">
+    <div class="ds-head">
+      <div class="ds-title">
+        <span class="ds-kicker"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg>نبذة عن الكتاب</span>
+        <h2 id="dsTitle"></h2>
+        <div class="ds-author" id="dsAuthor"></div>
+      </div>
+      <button type="button" class="ds-close" id="dsClose" aria-label="إغلاق" title="إغلاق (Esc)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="ds-body" id="dsBody" tabindex="0" role="region" aria-labelledby="dsTitle"></div>
+  </div>
+</div>
 <div class="rm" id="rm" role="dialog" aria-modal="true" aria-label="خريطة القراءة">
   <div class="rm-card">
     <div class="rm-head">
@@ -163,6 +203,10 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const RM_ICON='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2"/><path d="M8 19h7.5a3.5 3.5 0 0 0 0-7h-7a3.5 3.5 0 0 1 0-7h7" stroke-dasharray="2 2.6"/><path d="M18 2.5a2.6 2.6 0 0 1 2.6 2.6c0 2-2.6 4.4-2.6 4.4s-2.6-2.4-2.6-4.4A2.6 2.6 0 0 1 18 2.5z"/></svg>';
 // زر "خريطة القراءة" يظهر فقط إذا كان للكتاب roadmapImage غير فارغ
 const roadmapBadge=b=>b.roadmap?`<button type="button" class="rm-badge" data-roadmap="${esc(b.roadmap)}" aria-haspopup="dialog" aria-label="عرض خريطة القراءة لكتاب ${esc(b.title)}">${RM_ICON}<span>خريطة القراءة</span></button>`:'';
+const DS_ICON='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg>';
+// زر "نبذة عن الكتاب" يظهر فقط إذا كان للكتاب description غير فارغ في books.json
+const descBadge=b=>b.description?`<button type="button" class="ds-badge" data-description="${esc(b.description)}" aria-haspopup="dialog" aria-label="عرض نبذة عن كتاب ${esc(b.title)}">${DS_ICON}<span>نبذة عن الكتاب</span></button>`:'';
+const bookActions=b=>{const x=descBadge(b)+roadmapBadge(b);return x?`<div class="book-actions">${x}</div>`:'';};
 
 /* ---- تحويل books.json إلى البنية التي يعرضها الموقع ---- */
 function fail(kind,message){const e=new Error(message);e.kind=kind;return e;}
@@ -185,6 +229,7 @@ function adapt(json){
         author:String(m.author??''),
         count:Number(m.suggestionsCount)||0,
         notes:m.notes?String(m.notes):'',
+        description:typeof m.description==='string'?m.description.trim():'',
         roadmap:typeof m.roadmapImage==='string'?m.roadmapImage.trim():''
       };
     }).filter(Boolean);
@@ -225,7 +270,7 @@ function render(){
       ${s.notes.length?`<p class="section-note">${s.notes.map(esc).join(' ')}</p>`:''}
       <div class="book-grid">${s.books.map(b=>`
         <article class="book">
-          <div class="book-top"><div><h3>${esc(b.title)}</h3><div class="author">المؤلف: ${esc(b.author)}</div>${roadmapBadge(b)}</div><span class="votes">${b.count.toLocaleString('ar-EG')} ترشيح</span></div>
+          <div class="book-top"><div><h3>${esc(b.title)}</h3><div class="author">المؤلف: ${esc(b.author)}</div>${bookActions(b)}</div><span class="votes">${b.count.toLocaleString('ar-EG')} ترشيح</span></div>
           ${b.notes?`<p class="notes">${esc(b.notes)}</p>`:''}
         </article>`).join('')}</div>
     </section>`).join('');
@@ -464,6 +509,88 @@ loadData();
   }
   catalog.addEventListener('click',e=>{
     const b=e.target.closest('.rm-badge');
+    if(b) open(b);
+  });
+})();
+
+/* ===== نبذة عن الكتاب: نافذة مستقلة عن نافذة خريطة القراءة ===== */
+(function(){
+  const root=document.getElementById('ds');
+  const card=document.getElementById('dsCard');
+  const titleEl=document.getElementById('dsTitle');
+  const authorEl=document.getElementById('dsAuthor');
+  const body=document.getElementById('dsBody');
+  const closeBtn=document.getElementById('dsClose');
+  let isOpen=false, opener=null, closeTimer=0, downOnBackdrop=false;
+
+  // النص يُعرض بـ textContent فقط، وكل سطر في النص يصبح فقرة مستقلة
+  function fill(text){
+    body.textContent='';
+    text.split(/\r?\n+/).map(s=>s.trim()).filter(Boolean).forEach(t=>{
+      const p=document.createElement('p');p.textContent=t;body.append(p);
+    });
+  }
+  function updateMore(){card.classList.toggle('more',body.scrollHeight-body.scrollTop-body.clientHeight>6);}
+  body.addEventListener('scroll',updateMore,{passive:true});
+  window.addEventListener('resize',()=>{if(isOpen)updateMore();});
+
+  function lock(on){
+    document.documentElement.classList.toggle('ds-lock',on);
+    document.querySelectorAll('.hero,.shell').forEach(el=>{el.inert=on;});
+  }
+  function open(btn){
+    const text=(btn.dataset.description||'').trim(); if(!text) return;
+    clearTimeout(closeTimer);
+    const book=btn.closest('.book'), h=book&&book.querySelector('h3'), a=book&&book.querySelector('.author');
+    const title=h?h.textContent.trim():'';
+    opener=btn;
+    titleEl.textContent=title;
+    authorEl.textContent=a?a.textContent.trim():'';
+    authorEl.hidden=!authorEl.textContent;
+    fill(text);
+    body.scrollTop=0;
+    lock(true);
+    isOpen=true;
+    root.classList.add('open');
+    closeBtn.focus({preventScroll:true});
+    updateMore();
+  }
+  function close(){
+    if(!isOpen) return;
+    isOpen=false;
+    root.classList.remove('open');
+    lock(false);
+    if(opener&&document.contains(opener)) opener.focus({preventScroll:true});
+    closeTimer=setTimeout(()=>{body.textContent='';card.classList.remove('more');},400);
+  }
+  root.addEventListener('pointerdown',e=>{downOnBackdrop=e.target===root;});
+  root.addEventListener('click',e=>{
+    if(e.target===root){if(downOnBackdrop)close();return;}   // النقر خارج النافذة يغلقها
+    if(e.target.closest('#dsClose')) close();
+  });
+  document.addEventListener('keydown',e=>{
+    if(!isOpen) return;
+    if(e.key==='Escape'){e.preventDefault();close();return;}
+    if(e.key==='Tab'){
+      const cur=document.activeElement, order=[closeBtn,body];
+      if(!root.contains(cur)){e.preventDefault();closeBtn.focus();}
+      else if(!e.shiftKey&&cur===body){e.preventDefault();closeBtn.focus();}
+      else if(e.shiftKey&&cur===closeBtn){e.preventDefault();body.focus();}
+      return;
+    }
+    // التمرير بلوحة المفاتيح حتى لو كان التركيز على زر الإغلاق
+    if(root.contains(document.activeElement)&&!body.contains(document.activeElement)&&document.activeElement!==body){
+      const page=body.clientHeight*.9;
+      if(e.key==='ArrowDown'){e.preventDefault();body.scrollBy({top:60});}
+      else if(e.key==='ArrowUp'){e.preventDefault();body.scrollBy({top:-60});}
+      else if(e.key==='PageDown'){e.preventDefault();body.scrollBy({top:page});}
+      else if(e.key==='PageUp'){e.preventDefault();body.scrollBy({top:-page});}
+      else if(e.key==='Home'){e.preventDefault();body.scrollTo({top:0});}
+      else if(e.key==='End'){e.preventDefault();body.scrollTo({top:body.scrollHeight});}
+    }
+  });
+  catalog.addEventListener('click',e=>{
+    const b=e.target.closest('.ds-badge');
     if(b) open(b);
   });
 })();

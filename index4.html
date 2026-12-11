@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#142a27">
+<title>مكتبة الترشيحات — دليل الكتب</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
+:root{--bg:#f5f3ed;--paper:#fffefa;--ink:#1c2926;--muted:#718078;--green:#173d35;--green2:#285d4f;--gold:#c49b58;--line:#e7e3d9;--soft:#edf3ef;--shadow:0 12px 35px #20372c0b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;line-height:1.75}
+.hero{background:radial-gradient(circle at 12% 15%,#ffffff1c 0 2px,transparent 3px),linear-gradient(125deg,#102b27,#1c493d 65%,#315f4e);color:#fff;padding:42px max(22px,calc((100vw - 1180px)/2)) 36px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:360px;height:360px;border:1px solid #ffffff18;border-radius:50%;left:-100px;top:-190px;box-shadow:0 0 0 35px #ffffff08,0 0 0 70px #ffffff05}
+.eyebrow{color:#d8c39d;font-size:13px;font-weight:700;letter-spacing:.08em}.hero h1{font-family:Amiri,serif;font-size:clamp(36px,6vw,58px);line-height:1.25;margin:8px 0 6px}.hero p{margin:0;color:#e0e9e3;max-width:650px;font-size:15px}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.stat{border:1px solid #ffffff25;background:#ffffff0c;border-radius:14px;padding:9px 16px;min-width:118px}.stat strong{display:block;font-size:23px;color:#f0d7a9;line-height:1.25}.stat span{font-size:12px;color:#d7e1db}
+.shell{max-width:1180px;margin:0 auto;padding:24px 22px 60px}.toolbar{position:sticky;top:0;z-index:5;background:#f5f3edeb;backdrop-filter:blur(14px);padding:13px 0 16px;border-bottom:1px solid #e5e1d7}
+.controls{display:grid;grid-template-columns:minmax(220px,1fr) minmax(180px,.55fr) auto;gap:10px;align-items:center}
+input,select,button{font:inherit}input,select{width:100%;border:1px solid #dddcd3;background:var(--paper);border-radius:12px;padding:12px 14px;color:var(--ink);outline:none}input:focus,select:focus{border-color:#628878;box-shadow:0 0 0 3px #62887820}
+.searchbox{position:relative}.searchbox span{position:absolute;right:14px;top:9px;font-size:19px;color:#8a958e}.searchbox input{padding-right:44px}
+.btn{border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:11px 15px;cursor:pointer;color:var(--green);font-weight:600;white-space:nowrap}.btn:hover{background:var(--soft)}
+.category-strip{display:flex;gap:8px;overflow:auto;padding:13px 0 2px;scrollbar-width:thin}.chip{border:1px solid #e1ded4;background:#fffefa;border-radius:999px;padding:6px 13px;white-space:nowrap;color:#53635a;font-size:13px;cursor:pointer}.chip.active{background:var(--green);border-color:var(--green);color:white}
+.resultline{display:flex;justify-content:space-between;gap:12px;align-items:center;color:var(--muted);font-size:13px;padding:18px 0 12px}.resultline b{color:var(--green)}
+.category{margin-top:18px;scroll-margin-top:145px}.category-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.category-head h2{font-family:Amiri,serif;font-size:27px;color:var(--green);margin:0}.category-count{font-size:12px;color:var(--muted);background:#e9e8df;padding:3px 10px;border-radius:99px}
+.book-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.book{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 17px;box-shadow:var(--shadow);display:flex;flex-direction:column;min-height:165px;transition:transform .18s,border-color .18s}.book:hover{transform:translateY(-2px);border-color:#b9c9bd}
+.book-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.book h3{font-family:Amiri,serif;font-size:21px;line-height:1.45;margin:0;color:#203d33}.author{color:#79857d;font-size:13px;margin-top:3px}.votes{flex:none;background:#f4eee1;color:#8c6935;border-radius:10px;padding:3px 8px;font-size:12px;font-weight:700}.notes{font-size:13px;color:#59675f;margin:12px 0 0;padding-top:10px;border-top:1px solid #efede6;line-height:1.8}.notes:empty{display:none}
+.section-note{font-size:13px;color:#6c766f;margin:0 0 12px}.empty{display:none;text-align:center;padding:45px 15px;color:var(--muted);background:#fffefa;border:1px dashed #d7d5ca;border-radius:16px}
+footer{text-align:center;color:#849087;font-size:12px;padding:30px 0 0}
+@media(max-width:850px){.book-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.controls{grid-template-columns:1fr 1fr}.controls .btn{grid-column:1/-1}}
+@media(max-width:560px){.hero{padding:32px 20px}.shell{padding:16px 14px 42px}.book-grid{grid-template-columns:1fr}.controls{grid-template-columns:1fr}.controls .btn{grid-column:auto}.stat{min-width:calc(50% - 8px);flex:1}.resultline{align-items:flex-start;flex-direction:column}.category-head h2{font-size:24px}}
+/* ===== أزرار البطاقة: خريطة القراءة + نبذة عن الكتاب ===== */
+.book-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.rm-badge,.ds-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px 4px 11px;border:1px solid #d3e0d7;background:var(--soft);color:var(--green2);border-radius:999px;font-size:12px;font-weight:600;line-height:1.7;cursor:pointer;transition:background .18s,color .18s,border-color .18s,box-shadow .18s}
+.rm-badge svg,.ds-badge svg{flex:none;color:#9a7536;transition:color .18s}
+.rm-badge:hover,.ds-badge:hover{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 6px 16px #173d3524}
+.rm-badge:hover svg,.ds-badge:hover svg{color:#f0d7a9}
+.rm-badge:focus-visible,.ds-badge:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(pointer:coarse){.rm-badge,.ds-badge{padding:7px 14px 7px 13px;font-size:13px}}
+@media(max-width:420px){.book-actions{gap:5px}.rm-badge,.ds-badge{padding:6px 10px 6px 9px;font-size:12px;gap:5px}}
+
+/* ===== خريطة القراءة: نافذة المعاينة ===== */
+html.rm-lock{overflow:hidden;scrollbar-gutter:stable}
+.rm{--rm-w:min(720px,calc(100vw - 34px));--rm-h:min(560px,calc(100vh - 190px));position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:16px;visibility:hidden;opacity:0;background:#0a1a17a8;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);overscroll-behavior:contain;transition:opacity .25s ease,visibility 0s linear .25s}
+@supports(height:1dvh){.rm{--rm-h:min(560px,calc(100dvh - 190px))}}
+.rm.open{visibility:visible;opacity:1;transition-delay:0s,0s}
+.rm.expanded{--rm-w:calc(100vw - 34px);--rm-h:calc(100vh - 112px)}
+@supports(height:1dvh){.rm.expanded{--rm-h:calc(100dvh - 112px)}}
+.rm-card{position:relative;display:flex;flex-direction:column;width:max-content;min-width:min(360px,100%);max-width:100%;max-height:100%;background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:0 30px 80px #0a1a1766;overflow:hidden;opacity:0;transform:translateY(14px) scale(.95);transition:transform .22s cubic-bezier(.4,0,.6,1),opacity .2s ease}
+.rm.open .rm-card{opacity:1;transform:none;transition:transform .38s cubic-bezier(.2,.8,.2,1),opacity .28s ease}
+
+.rm-head{display:flex;align-items:center;gap:10px;padding:9px 18px 9px 9px;border-bottom:1px solid var(--line)}
+.rm-title{flex:1;min-width:0;contain:inline-size}
+.rm-kicker{display:flex;align-items:center;gap:6px;color:#9a7536;font-size:12px;font-weight:600;line-height:1.6}
+.rm-title strong{display:block;font-family:Amiri,serif;font-size:20px;line-height:1.45;font-weight:700;color:var(--green);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rm-tools{display:flex;gap:4px;flex:none}
+
+.rm-btn{appearance:none;display:inline-grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:11px;background:transparent;color:var(--green2);cursor:pointer;transition:background .18s,color .18s,transform .12s,opacity .18s}
+.rm-btn:hover{background:var(--soft);color:var(--green)}
+.rm-btn:active{transform:scale(.92)}
+.rm-btn:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.rm-btn[aria-disabled=true]{opacity:.35;cursor:default}
+.rm-btn .ico-exit{display:none}
+.rm-btn.is-on .ico-enter{display:none}
+.rm-btn.is-on .ico-exit{display:block}
+
+.rm-view{position:relative;display:grid;place-items:center;min-width:0;min-height:190px;overflow:hidden;background:#ece9df;touch-action:none}
+.rm-img{display:block;max-width:var(--rm-w);max-height:var(--rm-h);width:auto;height:auto;background:var(--paper);opacity:0;transform-origin:50% 50%;transition:opacity .3s ease,max-width .3s ease,max-height .3s ease;cursor:zoom-in;-webkit-user-drag:none;-webkit-user-select:none;user-select:none}
+.rm-img.ready{opacity:1}
+.rm-img.smooth{transition:opacity .3s ease,max-width .3s ease,max-height .3s ease,transform .3s cubic-bezier(.2,.8,.2,1)}
+.rm-view.zoomed .rm-img{cursor:grab}
+.rm-view.dragging .rm-img{cursor:grabbing}
+.rm-spin,.rm-error{display:none;position:absolute;inset:0;margin:auto}
+.rm-spin{width:32px;height:32px;border-radius:50%;border:2px solid #173d3522;border-top-color:var(--green2);animation:rmspin .8s linear infinite}
+.rm.loading .rm-spin{display:block}
+.rm-error{width:max-content;max-width:min(80vw,320px);height:max-content;flex-direction:column;gap:4px;align-items:center;text-align:center;color:var(--green);font-weight:600}
+.rm-error small{font-size:13px;font-weight:400;color:var(--muted)}
+.rm.error .rm-error{display:flex}
+@keyframes rmspin{to{transform:rotate(360deg)}}
+
+.rm-zoom{position:absolute;inset-inline:0;bottom:10px;margin-inline:auto;width:max-content;display:flex;align-items:center;gap:1px;padding:3px;direction:ltr;border-radius:13px;background:#fffefaeb;border:1px solid var(--line);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 6px 18px #20372c26}
+.rm-zoom .rm-btn{width:32px;height:32px;border-radius:9px}
+.rm-level{width:58px!important;font-size:12.5px;font-weight:600;letter-spacing:.02em}
+
+.load-error{text-align:center;padding:38px 20px;margin-top:18px;background:var(--paper);border:1px dashed #d8bfae;border-radius:16px}
+.load-error strong{display:block;font-family:Amiri,serif;font-size:23px;color:#7a3b25;margin-bottom:6px}
+.load-error p{margin:4px auto;max-width:560px;font-size:14px;color:#59675f}
+.load-error code{display:inline-block;direction:ltr;unicode-bidi:isolate;background:#f4eee1;border-radius:6px;padding:0 6px;font-size:12px;color:#6b5330}
+.load-error .btn{margin-top:14px}
+
+@media(max-width:560px){.rm{padding:10px}.rm-title strong{font-size:18px}.rm-card{border-radius:18px}}
+@media(max-height:520px){.rm{--rm-h:calc(100vh - 100px)}.rm.expanded{--rm-h:calc(100vh - 96px)}.rm-kicker{display:none}}
+
+/* ===== نبذة عن الكتاب: النافذة ===== */
+html.ds-lock{overflow:hidden;scrollbar-gutter:stable}
+.ds{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:16px;visibility:hidden;opacity:0;background:#0a1a17a8;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);overscroll-behavior:contain;transition:opacity .25s ease,visibility 0s linear .25s}
+.ds.open{visibility:visible;opacity:1;transition-delay:0s,0s}
+.ds-card{position:relative;display:flex;flex-direction:column;width:min(640px,100%);max-height:min(100%,720px);background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:0 30px 80px #0a1a1766;overflow:hidden;opacity:0;transform:translateY(14px) scale(.95);transition:transform .22s cubic-bezier(.4,0,.6,1),opacity .2s ease}
+.ds.open .ds-card{opacity:1;transform:none;transition:transform .38s cubic-bezier(.2,.8,.2,1),opacity .28s ease}
+.ds-card::after{content:"";position:absolute;inset:auto 0 0 0;height:44px;background:linear-gradient(#fffefa00,var(--paper));pointer-events:none;opacity:0;transition:opacity .2s}
+.ds-card.more::after{opacity:1}
+.ds-head{flex:none;display:flex;align-items:flex-start;gap:12px;padding:14px 22px 13px 12px;background:linear-gradient(#fbfaf4,var(--paper));border-bottom:1px solid var(--line)}
+.ds-title{flex:1;min-width:0}
+.ds-kicker{display:flex;align-items:center;gap:6px;color:#9a7536;font-size:12px;font-weight:600;line-height:1.7}
+.ds-title h2{margin:0;font-family:Amiri,serif;font-size:25px;line-height:1.45;font-weight:700;color:var(--green)}
+.ds-author{margin-top:2px;font-size:13px;color:var(--muted)}
+.ds-author[hidden]{display:none}
+.ds-close{appearance:none;flex:none;display:inline-grid;place-items:center;width:36px;height:36px;margin-top:2px;padding:0;border:0;border-radius:11px;background:transparent;color:var(--green2);cursor:pointer;transition:background .18s,color .18s,transform .12s}
+.ds-close:hover{background:var(--soft);color:var(--green)}
+.ds-close:active{transform:scale(.92)}
+.ds-close:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.ds-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#cfd8d2 transparent;padding:20px 26px 28px 22px;direction:rtl;text-align:right}
+.ds-body:focus-visible{outline:2px solid var(--gold);outline-offset:-4px;border-radius:0 0 18px 18px}
+.ds-body p{margin:0 0 1.1em;font-family:Amiri,serif;font-size:19px;line-height:2.1;color:#26332e;text-align:right;text-wrap:pretty;overflow-wrap:anywhere}
+.ds-body p:last-child{margin-bottom:0}
+@media(max-width:560px){.ds{padding:10px}.ds-card{border-radius:18px}.ds-head{padding:12px 16px 11px 8px}.ds-title h2{font-size:22px}.ds-body{padding:16px 18px 24px 16px}.ds-body p{font-size:18px;line-height:2.05}}
+@media(max-height:520px){.ds-kicker{display:none}.ds-title h2{font-size:20px}}
+
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="eyebrow">دليل معرفي للقراءة والاطلاع</div>
+  <h1>مكتبة الترشيحات</h1>
+  <p>فهرس منظم للكتب المقترحة في مجالات العلم والمعرفة، مع أسماء المؤلفين وعدد الترشيحات والملاحظات الواردة مع كل كتاب.</p>
+  <div class="stats">
+    <div class="stat"><strong id="bookTotal">—</strong><span>كتابًا</span></div>
+    <div class="stat"><strong id="categoryTotal">—</strong><span>مجالًا</span></div>
+    <div class="stat"><strong id="recommendTotal">—</strong><span>ترشيحًا مسجلًا</span></div>
+  </div>
+</header>
+<main class="shell">
+  <section class="toolbar" aria-label="البحث والتصفية">
+    <div class="controls">
+      <div class="searchbox"><span>⌕</span><input id="search" type="search" placeholder="ابحث باسم الكتاب أو المؤلف أو الملاحظات..." autocomplete="off"></div>
+      <select id="categorySelect" aria-label="اختر المجال"><option value="">كل المجالات</option></select>
+      <button class="btn" id="sortBtn" type="button">الترتيب: حسب الترشيحات ↓</button>
+    </div>
+    <nav class="category-strip" id="chips" aria-label="التنقل بين المجالات"></nav>
+  </section>
+  <div class="resultline"><span id="resultCount">جارٍ تحميل الفهرس...</span><span>يمكنك البحث بالعربية أو تصفح المجالات</span></div>
+  <div id="catalog"></div>
+  <div class="empty" id="empty">لا توجد نتائج مطابقة. جرّب كلمة بحث أخرى أو اختر مجالًا مختلفًا.</div>
+  <footer>أُعدّ هذا الفهرس اعتمادًا على قائمة الترشيحات المرفقة، مع الحفاظ على بياناتها وملاحظاتها.</footer>
+</main>
+<div class="rm" id="rm" role="dialog" aria-modal="true" aria-label="خريطة القراءة">
+  <div class="rm-card">
+    <div class="rm-head">
+      <div class="rm-title">
+        <span class="rm-kicker"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2"/><path d="M8 19h7.5a3.5 3.5 0 0 0 0-7h-7a3.5 3.5 0 0 1 0-7h7" stroke-dasharray="2 2.6"/><path d="M18 2.5a2.6 2.6 0 0 1 2.6 2.6c0 2-2.6 4.4-2.6 4.4s-2.6-2.4-2.6-4.4A2.6 2.6 0 0 1 18 2.5z"/></svg>خريطة القراءة</span>
+        <strong id="rmBook"></strong>
+      </div>
+      <div class="rm-tools">
+        <button type="button" class="rm-btn" id="rmExpand" data-act="expand" aria-label="تكبير النافذة" title="تكبير النافذة (F)">
+          <svg class="ico-enter" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+          <svg class="ico-exit" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>
+        </button>
+        <button type="button" class="rm-btn" id="rmClose" data-act="close" aria-label="إغلاق" title="إغلاق (Esc)">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="rm-view" id="rmStage">
+      <img class="rm-img" id="rmImg" alt="خريطة القراءة" draggable="false" decoding="async">
+      <div class="rm-spin" aria-hidden="true"></div>
+      <div class="rm-error" role="alert">تعذّر تحميل خريطة القراءة.<small>تحقّق من الاتصال بالإنترنت ثم أعد المحاولة.</small></div>
+      <div class="rm-zoom" role="group" aria-label="التحكم في التكبير">
+        <button type="button" class="rm-btn" id="rmOut" data-act="out" aria-label="تصغير" title="تصغير (-)"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+        <button type="button" class="rm-btn rm-level" id="rmLevel" data-act="fit" aria-label="إعادة الصورة لحجمها الأصلي في النافذة" title="إعادة الضبط (0)">١٠٠٪</button>
+        <button type="button" class="rm-btn" id="rmIn" data-act="in" aria-label="تكبير" title="تكبير (+)"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="ds" id="ds" role="dialog" aria-modal="true" aria-labelledby="dsTitle">
+  <div class="ds-card" id="dsCard">
+    <div class="ds-head">
+      <div class="ds-title">
+        <span class="ds-kicker"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg>نبذة عن الكتاب</span>
+        <h2 id="dsTitle"></h2>
+        <div class="ds-author" id="dsAuthor"></div>
+      </div>
+      <button type="button" class="ds-close" id="dsClose" aria-label="إغلاق" title="إغلاق (Esc)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="ds-body" id="dsBody" tabindex="0" role="region" aria-labelledby="dsTitle"></div>
+  </div>
+</div>
+<script>
+/* ===== مصدر البيانات: books.json (بجانب index.html) ===== */
+const DATA_URL = 'books.json';
+const catalog = document.getElementById('catalog');
+const search = document.getElementById('search');
+const select = document.getElementById('categorySelect');
+const chips = document.getElementById('chips');
+const resultCount = document.getElementById('resultCount');
+const empty = document.getElementById('empty');
+let DATA = [];
+let allBooks = [];
+let selected = '';
+let sortHigh = true;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const RM_ICON='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2"/><path d="M8 19h7.5a3.5 3.5 0 0 0 0-7h-7a3.5 3.5 0 0 1 0-7h7" stroke-dasharray="2 2.6"/><path d="M18 2.5a2.6 2.6 0 0 1 2.6 2.6c0 2-2.6 4.4-2.6 4.4s-2.6-2.4-2.6-4.4A2.6 2.6 0 0 1 18 2.5z"/></svg>';
+// زر "خريطة القراءة" يظهر فقط إذا كان للكتاب roadmapImage غير فارغ
+const roadmapBadge=b=>b.roadmap?`<button type="button" class="rm-badge" data-roadmap="${esc(b.roadmap)}" aria-haspopup="dialog" aria-label="عرض خريطة القراءة لكتاب ${esc(b.title)}">${RM_ICON}<span>خريطة القراءة</span></button>`:'';
+const DS_ICON='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg>';
+// زر "نبذة عن الكتاب" يظهر فقط إذا كان للكتاب description غير فارغ في books.json
+const descBadge=b=>b.description?`<button type="button" class="ds-badge" data-description="${esc(b.description)}" aria-haspopup="dialog" aria-label="عرض نبذة عن كتاب ${esc(b.title)}">${DS_ICON}<span>نبذة عن الكتاب</span></button>`:'';
+const bookActions=b=>{const x=roadmapBadge(b)+descBadge(b);return x?`<div class="book-actions">${x}</div>`:'';};
+
+/* ---- تحويل books.json إلى البنية التي يعرضها الموقع ---- */
+function fail(kind,message){const e=new Error(message);e.kind=kind;return e;}
+function adapt(json){
+  if(!json||!Array.isArray(json.categories)||!Array.isArray(json.books)) throw fail('structure','المفتاحان categories و books مطلوبان');
+  const byId=new Map();
+  json.books.forEach((b,i)=>{
+    if(!b||b.id==null||b.id===''){console.warn(`books.json: الكتاب رقم ${i+1} بلا id وتم تجاهله`);return;}
+    if(byId.has(b.id)) console.warn(`books.json: المعرّف مكرر: ${b.id}`);
+    byId.set(b.id,b);
+  });
+  return json.categories.map(c=>{
+    const over=c.bookOverrides||{};
+    const books=(c.bookIds||[]).map(id=>{
+      const b=byId.get(id);
+      if(!b){console.warn(`books.json: القسم «${c.name}» يشير إلى كتاب غير موجود: ${id}`);return null;}
+      const m={...b,...(over[id]||{})};
+      return{
+        title:String(m.name??''),
+        author:String(m.author??''),
+        count:Number(m.suggestionsCount)||0,
+        notes:m.notes?String(m.notes):'',
+        description:typeof m.description==='string'?m.description.trim():'',
+        roadmap:typeof m.roadmapImage==='string'?m.roadmapImage.trim():''
+      };
+    }).filter(Boolean);
+    const notes=Array.isArray(c.notes)?c.notes:(c.notes?[c.notes]:[]);
+    return{category:String(c.name??''),notes:notes.map(String),books};
+  });
+}
+
+/* ---- تهيئة الواجهة بعد تحميل البيانات ---- */
+function setup(){
+  allBooks=DATA.flatMap(s=>s.books);
+  document.getElementById('bookTotal').textContent=allBooks.length.toLocaleString('ar-EG');
+  document.getElementById('categoryTotal').textContent=DATA.length.toLocaleString('ar-EG');
+  document.getElementById('recommendTotal').textContent=allBooks.reduce((n,b)=>n+b.count,0).toLocaleString('ar-EG');
+  selected='';
+  select.length=1;select.value='';
+  chips.textContent='';
+  DATA.forEach(s=>{
+    const o=document.createElement('option');o.value=s.category;o.textContent=s.category;select.append(o);
+    const c=document.createElement('button');c.className='chip';c.type='button';c.textContent=s.category;
+    c.addEventListener('click',()=>{selected=selected===s.category?'':s.category;select.value=selected;render();});
+    chips.append(c);
+  });
+}
+function render(){
+  const q=search.value.trim().toLocaleLowerCase();
+  const filtered=DATA.map(s=>({...s,books:s.books.filter(b=>{
+    const matchCategory=!selected||s.category===selected;
+    const hay=[b.title,b.author,b.notes,s.category].join(' ').toLocaleLowerCase();
+    return matchCategory&&(!q||hay.includes(q));
+  }).sort((a,b)=>sortHigh?b.count-a.count:a.count-b.count)})).filter(s=>s.books.length);
+  const count=filtered.reduce((n,s)=>n+s.books.length,0);
+  resultCount.innerHTML=`عرض <b>${count.toLocaleString('ar-EG')}</b> من أصل <b>${allBooks.length.toLocaleString('ar-EG')}</b> كتاب`;
+  empty.style.display=count?'none':'block';
+  catalog.innerHTML=filtered.map(s=>`
+    <section class="category">
+      <div class="category-head"><h2>${esc(s.category)}</h2><span class="category-count">${s.books.length.toLocaleString('ar-EG')} كتاب</span></div>
+      ${s.notes.length?`<p class="section-note">${s.notes.map(esc).join(' ')}</p>`:''}
+      <div class="book-grid">${s.books.map(b=>`
+        <article class="book">
+          <div class="book-top"><div><h3>${esc(b.title)}</h3><div class="author">المؤلف: ${esc(b.author)}</div>${bookActions(b)}</div><span class="votes">${b.count.toLocaleString('ar-EG')} ترشيح</span></div>
+          ${b.notes?`<p class="notes">${esc(b.notes)}</p>`:''}
+        </article>`).join('')}</div>
+    </section>`).join('');
+  [...chips.children].forEach(c=>{c.classList.toggle('active',c.textContent===selected);});
+}
+search.addEventListener('input',render);
+select.addEventListener('change',()=>{selected=select.value;render();});
+document.getElementById('sortBtn').addEventListener('click',e=>{sortHigh=!sortHigh;e.currentTarget.textContent=sortHigh?'الترتيب: حسب الترشيحات ↓':'الترتيب: حسب الترشيحات ↑';render();});
+
+/* ---- جلب books.json مع رسائل خطأ واضحة ---- */
+function showLoadError(err){
+  let title='تعذّر تحميل الفهرس',lines=[];
+  if(err.kind==='http'){
+    lines.push(`لم يتم العثور على الملف <code>${esc(DATA_URL)}</code> (الاستجابة: ${esc(err.status)}).`,'تأكد أنه موجود بجانب <code>index.html</code> في المجلد نفسه.');
+  }else if(err.kind==='parse'){
+    lines.push(`الملف <code>${esc(DATA_URL)}</code> يحتوي على خطأ في صيغة JSON، وغالبًا فاصلة ناقصة أو زائدة.`,`<code>${esc(err.message)}</code>`);
+  }else if(err.kind==='structure'){
+    lines.push(`بنية الملف <code>${esc(DATA_URL)}</code> غير مكتملة: ${esc(err.message)}.`);
+  }else{
+    lines.push(`تعذّر الوصول إلى الملف <code>${esc(DATA_URL)}</code>.`);
+    if(location.protocol==='file:') lines.push('يبدو أن الصفحة مفتوحة مباشرة من الجهاز. شغّلها عبر خادم محلي (مثل <code>python3 -m http.server</code>) أو عبر استضافة ثابتة مثل GitHub Pages.');
+    else lines.push('تحقق من اتصالك بالإنترنت ثم أعد المحاولة.');
+  }
+  document.getElementById('bookTotal').textContent='—';
+  document.getElementById('categoryTotal').textContent='—';
+  document.getElementById('recommendTotal').textContent='—';
+  resultCount.textContent='تعذّر تحميل الفهرس';
+  empty.style.display='none';
+  catalog.innerHTML=`<div class="load-error" role="alert"><strong>${title}</strong>${lines.map(l=>`<p>${l}</p>`).join('')}<button type="button" class="btn" id="retryLoad">إعادة المحاولة</button></div>`;
+  document.getElementById('retryLoad').addEventListener('click',loadData);
+}
+async function loadData(){
+  resultCount.textContent='جارٍ تحميل الفهرس...';
+  catalog.textContent='';
+  try{
+    let res;
+    try{res=await fetch(DATA_URL,{cache:'no-cache'});}
+    catch(_){throw fail('network','network');}
+    if(!res.ok){const e=fail('http','http');e.status=res.status;throw e;}
+    let json;
+    try{json=await res.json();}
+    catch(pe){throw fail('parse',pe.message);}
+    DATA=adapt(json);
+    setup();
+    render();
+  }catch(err){
+    console.error('books.json:',err);
+    showLoadError(err.kind?err:fail('network',String(err)));
+  }
+}
+loadData();
+
+/* ===== معاينة خريطة القراءة: نافذة مركزية مع تكبير وسحب ===== */
+(function(){
+  const root=document.getElementById('rm');
+  const stage=document.getElementById('rmStage');
+  const img=document.getElementById('rmImg');
+  const bookEl=document.getElementById('rmBook');
+  const levelEl=document.getElementById('rmLevel');
+  const btnIn=document.getElementById('rmIn');
+  const btnOut=document.getElementById('rmOut');
+  const btnExpand=document.getElementById('rmExpand');
+  const btnClose=document.getElementById('rmClose');
+  const MIN=1, DOUBLE=2.5;
+  let scale=1, tx=0, ty=0, maxScale=6;
+  let isOpen=false, expanded=false, opener=null, closeTimer=0, multi=false, pinch=null, downOnBackdrop=false;
+  let lastTap={t:0,x:0,y:0};
+  const pointers=new Map();
+
+  function geo(){
+    const r=stage.getBoundingClientRect();
+    return{cx:r.left+r.width/2,cy:r.top+r.height/2,fw:stage.clientWidth,fh:stage.clientHeight,w:img.offsetWidth,h:img.offsetHeight};
+  }
+  function clamp(){
+    const g=geo(), mx=Math.max(0,(g.w*scale-g.fw)/2), my=Math.max(0,(g.h*scale-g.fh)/2);
+    tx=Math.min(mx,Math.max(-mx,tx)); ty=Math.min(my,Math.max(-my,ty));
+  }
+  function apply(smooth){
+    clamp();
+    img.classList.toggle('smooth',!!smooth);
+    img.style.transform=`translate3d(${tx}px,${ty}px,0) scale(${scale})`;
+    levelEl.textContent=Math.round(scale*100).toLocaleString('ar-EG')+'٪';
+    btnOut.setAttribute('aria-disabled',scale<=MIN+.001);
+    btnIn.setAttribute('aria-disabled',scale>=maxScale-.001);
+    stage.classList.toggle('zoomed',scale>1.001);
+  }
+  // تكبير حول النقطة (px,py) بحيث تبقى تحت الإصبع أو المؤشر
+  function setZoom(ns,px,py){
+    ns=Math.min(maxScale,Math.max(MIN,ns)); if(ns<1.02) ns=1;
+    const g=geo(), k=ns/scale, dx=px-g.cx, dy=py-g.cy;
+    tx=dx-k*(dx-tx); ty=dy-k*(dy-ty); scale=ns;
+  }
+  function zoomBy(f,smooth){const g=geo();setZoom(scale*f,g.cx,g.cy);apply(smooth);}
+  function reset(smooth){scale=1;tx=0;ty=0;apply(smooth);}
+  function toggleZoom(x,y){
+    if(scale>1.05) reset(true); else {setZoom(Math.min(DOUBLE,maxScale),x,y);apply(true);}
+  }
+
+  /* ---- المؤشر: سحب، قرص بإصبعين، نقر مزدوج ---- */
+  stage.addEventListener('pointerdown',e=>{
+    if(e.pointerType==='mouse'&&e.button!==0) return;
+    try{stage.setPointerCapture(e.pointerId);}catch(_){}
+    pointers.set(e.pointerId,{x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,t:performance.now(),moved:false});
+    img.classList.remove('smooth');
+    if(pointers.size>=2){multi=true;pinch=null;}
+  });
+  stage.addEventListener('pointermove',e=>{
+    const p=pointers.get(e.pointerId); if(!p) return;
+    const ox=p.x, oy=p.y; p.x=e.clientX; p.y=e.clientY;
+    if(!p.moved&&Math.hypot(p.x-p.sx,p.y-p.sy)>6) p.moved=true;
+    if(pointers.size===1){
+      if(scale>1.001){tx+=p.x-ox;ty+=p.y-oy;apply();if(p.moved)stage.classList.add('dragging');}
+    }else if(pointers.size===2){
+      const [a,b]=[...pointers.values()];
+      const d=Math.hypot(a.x-b.x,a.y-b.y), mx=(a.x+b.x)/2, my=(a.y+b.y)/2;
+      if(pinch&&pinch.d>0){
+        setZoom(scale*d/pinch.d,mx,my);
+        tx+=mx-pinch.mx; ty+=my-pinch.my;
+        apply();
+      }
+      pinch={d,mx,my};
+    }
+  });
+  function endPointer(e){
+    const p=pointers.get(e.pointerId); if(!p) return;
+    pointers.delete(e.pointerId);
+    stage.classList.remove('dragging');
+    if(e.type==='pointerup'&&!multi&&!p.moved&&performance.now()-p.t<350) onTap(e.clientX,e.clientY);
+    if(pointers.size===0) multi=false;
+    pinch=null;
+  }
+  stage.addEventListener('pointerup',endPointer);
+  stage.addEventListener('pointercancel',endPointer);
+  stage.addEventListener('dragstart',e=>e.preventDefault());
+  function onTap(x,y){
+    const now=performance.now();
+    if(now-lastTap.t<320&&Math.hypot(x-lastTap.x,y-lastTap.y)<30){lastTap.t=0;toggleZoom(x,y);}
+    else lastTap={t:now,x,y};
+  }
+  stage.addEventListener('wheel',e=>{
+    e.preventDefault();
+    let dy=e.deltaY; if(e.deltaMode===1) dy*=16;
+    setZoom(scale*Math.exp(-dy*(e.ctrlKey?.01:.0016)),e.clientX,e.clientY);
+    apply();
+  },{passive:false});
+
+  /* ---- الأزرار والنقر على الخلفية ---- */
+  root.addEventListener('pointerdown',e=>{downOnBackdrop=e.target===root;});
+  root.addEventListener('click',e=>{
+    if(e.target===root){ if(downOnBackdrop) close(); return; }   // النقر خارج النافذة يغلقها
+    const b=e.target.closest('[data-act]'); if(!b) return;
+    if(b.getAttribute('aria-disabled')==='true') return;
+    const a=b.dataset.act;
+    if(a==='in') zoomBy(1.4,true);
+    else if(a==='out') zoomBy(1/1.4,true);
+    else if(a==='fit') reset(true);
+    else if(a==='expand') setExpanded(!expanded);
+    else if(a==='close') close();
+  });
+
+  /* ---- تكبير النافذة نفسها (اختياري) ---- */
+  function setExpanded(on){
+    expanded=on;
+    scale=1;tx=0;ty=0;apply(false);
+    root.classList.toggle('expanded',on);
+    btnExpand.classList.toggle('is-on',on);
+    btnExpand.setAttribute('aria-label',on?'تصغير النافذة':'تكبير النافذة');
+    btnExpand.title=on?'تصغير النافذة (F)':'تكبير النافذة (F)';
+    setTimeout(()=>{if(isOpen)apply();},340);   // إعادة الحساب بعد انتهاء الحركة
+  }
+  window.addEventListener('resize',()=>{if(isOpen)apply();});
+
+  /* ---- لوحة المفاتيح ---- */
+  document.addEventListener('keydown',e=>{
+    if(!isOpen) return;
+    if(e.key==='Escape'){e.preventDefault();close();return;}
+    if(e.key==='Tab'){
+      const f=[...root.querySelectorAll('button')];
+      const first=f[0], last=f[f.length-1], cur=document.activeElement;
+      if(!root.contains(cur)||(!e.shiftKey&&cur===last)){e.preventDefault();first.focus();}
+      else if(e.shiftKey&&cur===first){e.preventDefault();last.focus();}
+      return;
+    }
+    if(e.ctrlKey||e.metaKey||e.altKey) return;
+    const c=e.code, step=60;
+    if(c==='Equal'||c==='NumpadAdd'||e.key==='+'){e.preventDefault();zoomBy(1.4,true);}
+    else if(c==='Minus'||c==='NumpadSubtract'||e.key==='-'){e.preventDefault();zoomBy(1/1.4,true);}
+    else if(c==='Digit0'||c==='Numpad0'){e.preventDefault();reset(true);}
+    else if(c==='KeyF'){e.preventDefault();setExpanded(!expanded);}
+    else if(scale>1.001&&e.key.startsWith('Arrow')){
+      e.preventDefault();
+      if(e.key==='ArrowLeft') tx+=step; else if(e.key==='ArrowRight') tx-=step;
+      else if(e.key==='ArrowUp') ty+=step; else ty-=step;
+      apply(true);
+    }
+  });
+
+  /* ---- فتح وإغلاق ---- */
+  function lock(on){
+    document.documentElement.classList.toggle('rm-lock',on);
+    document.querySelectorAll('.hero,.shell').forEach(el=>{el.inert=on;});
+  }
+  function open(btn){
+    const src=btn.dataset.roadmap; if(!src) return;
+    clearTimeout(closeTimer);
+    const card=btn.closest('.book'), h=card&&card.querySelector('h3'), title=h?h.textContent.trim():'';
+    opener=btn;
+    bookEl.textContent=title;
+    root.setAttribute('aria-label','خريطة القراءة: '+title);
+    scale=1;tx=0;ty=0;maxScale=6;pointers.clear();multi=false;pinch=null;expanded=false;
+    root.classList.remove('expanded','error');root.classList.add('loading');
+    btnExpand.classList.remove('is-on');btnExpand.setAttribute('aria-label','تكبير النافذة');btnExpand.title='تكبير النافذة (F)';
+    img.classList.remove('smooth','ready');img.style.transform='';
+    img.alt='خريطة القراءة: '+title;
+    img.onload=()=>{
+      root.classList.remove('loading');
+      maxScale=Math.min(8,Math.max(4,img.naturalWidth/Math.max(1,img.offsetWidth)*2));
+      img.classList.add('ready');apply();
+    };
+    img.onerror=()=>{root.classList.remove('loading');root.classList.add('error');console.warn('تعذّر تحميل خريطة القراءة:',src);};
+    img.src=src;
+    lock(true);
+    isOpen=true;
+    root.classList.add('open');
+    apply();
+    btnClose.focus({preventScroll:true});
+  }
+  function close(){
+    if(!isOpen) return;
+    isOpen=false;
+    pointers.clear();stage.classList.remove('dragging');
+    root.classList.remove('open');
+    lock(false);
+    if(opener&&document.contains(opener)) opener.focus({preventScroll:true});
+    closeTimer=setTimeout(()=>{img.onload=img.onerror=null;img.removeAttribute('src');img.style.transform='';root.classList.remove('loading','error','expanded');},400);
+  }
+  catalog.addEventListener('click',e=>{
+    const b=e.target.closest('.rm-badge');
+    if(b) open(b);
+  });
+})();
+
+/* ===== نبذة عن الكتاب: نافذة مستقلة عن نافذة خريطة القراءة ===== */
+(function(){
+  const root=document.getElementById('ds');
+  const card=document.getElementById('dsCard');
+  const titleEl=document.getElementById('dsTitle');
+  const authorEl=document.getElementById('dsAuthor');
+  const body=document.getElementById('dsBody');
+  const closeBtn=document.getElementById('dsClose');
+  let isOpen=false, opener=null, closeTimer=0, downOnBackdrop=false;
+
+  // النص يُعرض بـ textContent فقط، وكل سطر في النص يصبح فقرة مستقلة
+  function fill(text){
+    body.textContent='';
+    text.split(/\r?\n+/).map(s=>s.trim()).filter(Boolean).forEach(t=>{
+      const p=document.createElement('p');p.textContent=t;body.append(p);
+    });
+  }
+  function updateMore(){card.classList.toggle('more',body.scrollHeight-body.scrollTop-body.clientHeight>6);}
+  body.addEventListener('scroll',updateMore,{passive:true});
+  window.addEventListener('resize',()=>{if(isOpen)updateMore();});
+
+  function lock(on){
+    document.documentElement.classList.toggle('ds-lock',on);
+    document.querySelectorAll('.hero,.shell').forEach(el=>{el.inert=on;});
+  }
+  function open(btn){
+    const text=(btn.dataset.description||'').trim(); if(!text) return;
+    clearTimeout(closeTimer);
+    const book=btn.closest('.book'), h=book&&book.querySelector('h3'), a=book&&book.querySelector('.author');
+    const title=h?h.textContent.trim():'';
+    opener=btn;
+    titleEl.textContent=title;
+    authorEl.textContent=a?a.textContent.trim():'';
+    authorEl.hidden=!authorEl.textContent;
+    fill(text);
+    body.scrollTop=0;
+    lock(true);
+    isOpen=true;
+    root.classList.add('open');
+    closeBtn.focus({preventScroll:true});
+    updateMore();
+  }
+  function close(){
+    if(!isOpen) return;
+    isOpen=false;
+    root.classList.remove('open');
+    lock(false);
+    if(opener&&document.contains(opener)) opener.focus({preventScroll:true});
+    closeTimer=setTimeout(()=>{body.textContent='';card.classList.remove('more');},400);
+  }
+  root.addEventListener('pointerdown',e=>{downOnBackdrop=e.target===root;});
+  root.addEventListener('click',e=>{
+    if(e.target===root){if(downOnBackdrop)close();return;}   // النقر خارج النافذة يغلقها
+    if(e.target.closest('#dsClose')) close();
+  });
+  document.addEventListener('keydown',e=>{
+    if(!isOpen) return;
+    if(e.key==='Escape'){e.preventDefault();close();return;}
+    if(e.key==='Tab'){
+      const cur=document.activeElement, order=[closeBtn,body];
+      if(!root.contains(cur)){e.preventDefault();closeBtn.focus();}
+      else if(!e.shiftKey&&cur===body){e.preventDefault();closeBtn.focus();}
+      else if(e.shiftKey&&cur===closeBtn){e.preventDefault();body.focus();}
+      return;
+    }
+    // التمرير بلوحة المفاتيح حتى لو كان التركيز على زر الإغلاق
+    if(root.contains(document.activeElement)&&!body.contains(document.activeElement)&&document.activeElement!==body){
+      const page=body.clientHeight*.9;
+      if(e.key==='ArrowDown'){e.preventDefault();body.scrollBy({top:60});}
+      else if(e.key==='ArrowUp'){e.preventDefault();body.scrollBy({top:-60});}
+      else if(e.key==='PageDown'){e.preventDefault();body.scrollBy({top:page});}
+      else if(e.key==='PageUp'){e.preventDefault();body.scrollBy({top:-page});}
+      else if(e.key==='Home'){e.preventDefault();body.scrollTo({top:0});}
+      else if(e.key==='End'){e.preventDefault();body.scrollTo({top:body.scrollHeight});}
+    }
+  });
+  catalog.addEventListener('click',e=>{
+    const b=e.target.closest('.ds-badge');
+    if(b) open(b);
+  });
+})();
+</script>
+</body>
+</html>
