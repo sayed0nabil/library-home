@@ -28,6 +28,66 @@ input,select,button{font:inherit}input,select{width:100%;border:1px solid #dddcd
 footer{text-align:center;color:#849087;font-size:12px;padding:30px 0 0}
 @media(max-width:850px){.book-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.controls{grid-template-columns:1fr 1fr}.controls .btn{grid-column:1/-1}}
 @media(max-width:560px){.hero{padding:32px 20px}.shell{padding:16px 14px 42px}.book-grid{grid-template-columns:1fr}.controls{grid-template-columns:1fr}.controls .btn{grid-column:auto}.stat{min-width:calc(50% - 8px);flex:1}.resultline{align-items:flex-start;flex-direction:column}.category-head h2{font-size:24px}}
+/* ===== خريطة القراءة: الزر ===== */
+.rm-badge{display:inline-flex;align-items:center;gap:6px;margin-top:9px;padding:4px 12px 4px 11px;border:1px solid #d3e0d7;background:var(--soft);color:var(--green2);border-radius:999px;font-size:12px;font-weight:600;line-height:1.7;cursor:pointer;transition:background .18s,color .18s,border-color .18s,box-shadow .18s}
+.rm-badge svg{flex:none;color:#9a7536;transition:color .18s}
+.rm-badge:hover{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 6px 16px #173d3524}
+.rm-badge:hover svg{color:#f0d7a9}
+.rm-badge:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(pointer:coarse){.rm-badge{padding:7px 14px 7px 13px;font-size:13px}}
+
+/* ===== خريطة القراءة: نافذة المعاينة ===== */
+html.rm-lock{overflow:hidden;scrollbar-gutter:stable}
+.rm{--rm-w:min(720px,calc(100vw - 34px));--rm-h:min(560px,calc(100vh - 190px));position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:16px;visibility:hidden;opacity:0;background:#0a1a17a8;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);overscroll-behavior:contain;transition:opacity .25s ease,visibility 0s linear .25s}
+@supports(height:1dvh){.rm{--rm-h:min(560px,calc(100dvh - 190px))}}
+.rm.open{visibility:visible;opacity:1;transition-delay:0s,0s}
+.rm.expanded{--rm-w:calc(100vw - 34px);--rm-h:calc(100vh - 112px)}
+@supports(height:1dvh){.rm.expanded{--rm-h:calc(100dvh - 112px)}}
+.rm-card{position:relative;display:flex;flex-direction:column;width:max-content;min-width:min(360px,100%);max-width:100%;max-height:100%;background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:0 30px 80px #0a1a1766;overflow:hidden;opacity:0;transform:translateY(14px) scale(.95);transition:transform .22s cubic-bezier(.4,0,.6,1),opacity .2s ease}
+.rm.open .rm-card{opacity:1;transform:none;transition:transform .38s cubic-bezier(.2,.8,.2,1),opacity .28s ease}
+
+.rm-head{display:flex;align-items:center;gap:10px;padding:9px 18px 9px 9px;border-bottom:1px solid var(--line)}
+.rm-title{flex:1;min-width:0;contain:inline-size}
+.rm-kicker{display:flex;align-items:center;gap:6px;color:#9a7536;font-size:12px;font-weight:600;line-height:1.6}
+.rm-title strong{display:block;font-family:Amiri,serif;font-size:20px;line-height:1.45;font-weight:700;color:var(--green);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rm-tools{display:flex;gap:4px;flex:none}
+
+.rm-btn{appearance:none;display:inline-grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:11px;background:transparent;color:var(--green2);cursor:pointer;transition:background .18s,color .18s,transform .12s,opacity .18s}
+.rm-btn:hover{background:var(--soft);color:var(--green)}
+.rm-btn:active{transform:scale(.92)}
+.rm-btn:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.rm-btn[aria-disabled=true]{opacity:.35;cursor:default}
+.rm-btn .ico-exit{display:none}
+.rm-btn.is-on .ico-enter{display:none}
+.rm-btn.is-on .ico-exit{display:block}
+
+.rm-view{position:relative;display:grid;place-items:center;min-width:0;min-height:190px;overflow:hidden;background:#ece9df;touch-action:none}
+.rm-img{display:block;max-width:var(--rm-w);max-height:var(--rm-h);width:auto;height:auto;background:var(--paper);opacity:0;transform-origin:50% 50%;transition:opacity .3s ease,max-width .3s ease,max-height .3s ease;cursor:zoom-in;-webkit-user-drag:none;-webkit-user-select:none;user-select:none}
+.rm-img.ready{opacity:1}
+.rm-img.smooth{transition:opacity .3s ease,max-width .3s ease,max-height .3s ease,transform .3s cubic-bezier(.2,.8,.2,1)}
+.rm-view.zoomed .rm-img{cursor:grab}
+.rm-view.dragging .rm-img{cursor:grabbing}
+.rm-spin,.rm-error{display:none;position:absolute;inset:0;margin:auto}
+.rm-spin{width:32px;height:32px;border-radius:50%;border:2px solid #173d3522;border-top-color:var(--green2);animation:rmspin .8s linear infinite}
+.rm.loading .rm-spin{display:block}
+.rm-error{width:max-content;max-width:min(80vw,320px);height:max-content;flex-direction:column;gap:4px;align-items:center;text-align:center;color:var(--green);font-weight:600}
+.rm-error small{font-size:13px;font-weight:400;color:var(--muted)}
+.rm.error .rm-error{display:flex}
+@keyframes rmspin{to{transform:rotate(360deg)}}
+
+.rm-zoom{position:absolute;inset-inline:0;bottom:10px;margin-inline:auto;width:max-content;display:flex;align-items:center;gap:1px;padding:3px;direction:ltr;border-radius:13px;background:#fffefaeb;border:1px solid var(--line);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 6px 18px #20372c26}
+.rm-zoom .rm-btn{width:32px;height:32px;border-radius:9px}
+.rm-level{width:58px!important;font-size:12.5px;font-weight:600;letter-spacing:.02em}
+
+.load-error{text-align:center;padding:38px 20px;margin-top:18px;background:var(--paper);border:1px dashed #d8bfae;border-radius:16px}
+.load-error strong{display:block;font-family:Amiri,serif;font-size:23px;color:#7a3b25;margin-bottom:6px}
+.load-error p{margin:4px auto;max-width:560px;font-size:14px;color:#59675f}
+.load-error code{display:inline-block;direction:ltr;unicode-bidi:isolate;background:#f4eee1;border-radius:6px;padding:0 6px;font-size:12px;color:#6b5330}
+.load-error .btn{margin-top:14px}
+
+@media(max-width:560px){.rm{padding:10px}.rm-title strong{font-size:18px}.rm-card{border-radius:18px}}
+@media(max-height:520px){.rm{--rm-h:calc(100vh - 100px)}.rm.expanded{--rm-h:calc(100vh - 96px)}.rm-kicker{display:none}}
+
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
@@ -56,28 +116,99 @@ footer{text-align:center;color:#849087;font-size:12px;padding:30px 0 0}
   <div class="empty" id="empty">لا توجد نتائج مطابقة. جرّب كلمة بحث أخرى أو اختر مجالًا مختلفًا.</div>
   <footer>أُعدّ هذا الفهرس اعتمادًا على قائمة الترشيحات المرفقة، مع الحفاظ على بياناتها وملاحظاتها.</footer>
 </main>
+<div class="rm" id="rm" role="dialog" aria-modal="true" aria-label="خريطة القراءة">
+  <div class="rm-card">
+    <div class="rm-head">
+      <div class="rm-title">
+        <span class="rm-kicker"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2"/><path d="M8 19h7.5a3.5 3.5 0 0 0 0-7h-7a3.5 3.5 0 0 1 0-7h7" stroke-dasharray="2 2.6"/><path d="M18 2.5a2.6 2.6 0 0 1 2.6 2.6c0 2-2.6 4.4-2.6 4.4s-2.6-2.4-2.6-4.4A2.6 2.6 0 0 1 18 2.5z"/></svg>خريطة القراءة</span>
+        <strong id="rmBook"></strong>
+      </div>
+      <div class="rm-tools">
+        <button type="button" class="rm-btn" id="rmExpand" data-act="expand" aria-label="تكبير النافذة" title="تكبير النافذة (F)">
+          <svg class="ico-enter" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+          <svg class="ico-exit" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>
+        </button>
+        <button type="button" class="rm-btn" id="rmClose" data-act="close" aria-label="إغلاق" title="إغلاق (Esc)">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="rm-view" id="rmStage">
+      <img class="rm-img" id="rmImg" alt="خريطة القراءة" draggable="false" decoding="async">
+      <div class="rm-spin" aria-hidden="true"></div>
+      <div class="rm-error" role="alert">تعذّر تحميل خريطة القراءة.<small>تحقّق من الاتصال بالإنترنت ثم أعد المحاولة.</small></div>
+      <div class="rm-zoom" role="group" aria-label="التحكم في التكبير">
+        <button type="button" class="rm-btn" id="rmOut" data-act="out" aria-label="تصغير" title="تصغير (-)"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+        <button type="button" class="rm-btn rm-level" id="rmLevel" data-act="fit" aria-label="إعادة الصورة لحجمها الأصلي في النافذة" title="إعادة الضبط (0)">١٠٠٪</button>
+        <button type="button" class="rm-btn" id="rmIn" data-act="in" aria-label="تكبير" title="تكبير (+)"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+      </div>
+    </div>
+  </div>
+</div>
 <script>
-const DATA = [{"category": "السيرة النبوية", "books": [{"title": "الرحيق المختوم", "author": "المباركفوري", "count": 14, "notes": "13 ترشيحًا وتأييد لاقتراح سائل. «مرتّب سهل جامع لأحداث السيرة من المولد إلى الوفاة». الأكثر ترشيحًا للمبتدئين"}, {"title": "السيرة النبوية الصحيحة", "author": "أكرم ضياء العمري", "count": 4, "notes": "رُشّح للسيرة عمومًا ولصفات النبي ﷺ"}, {"title": "زاد المعاد", "author": "ابن القيم", "count": 1, "notes": "تأييد لاقتراح سائل بقراءته بعد الرحيق («ممتاز»)"}, {"title": "اللؤلؤ المكنون في سيرة النبي المأمون ﷺ", "author": "موسى بن راشد العازمي", "count": 1, "notes": "لخريج شريعة يميل للسيرة"}, {"title": "شرح شمائل النبي ﷺ", "author": "عبد الرزاق بن عبد المحسن البدر", "count": 1, "notes": "لمن سأل عن صفات النبي ﷺ"}, {"title": "روضة الأنوار في سيرة النبي المختار", "author": "المباركفوري", "count": 1, "notes": "لفتاة عمرها 14 سنة غير معتادة على القراءة"}], "notes": ["| -------------------------------------- | ------------------------------ | --------- | ------------------------------------------------------------------------------------------------------------- |"]}, {"category": "قصص الصحابة وسيرهم", "books": [{"title": "بدريون", "author": "سليمان بن حمد العودة", "count": 10, "notes": "الأكثر ترشيحًا في هذا الباب"}, {"title": "عصر الخلافة الراشدة", "author": "أكرم ضياء العمري", "count": 4, "notes": "رُشّح «لسير الصحابة»، ومرة للتاريخ"}], "notes": ["| ------------------- | -------------------- | --------- | ---------------------------------- |"]}, {"category": "قصص الأنبياء", "books": [{"title": "قصص الأنبياء", "author": "ابن كثير", "count": 1, "notes": ""}], "notes": ["| ------------ | -------- | --------- | ------- |"]}, {"category": "التاريخ", "books": [{"title": "دول الإسلام", "author": "الذهبي", "count": 10, "notes": "الكتاب التاريخي الأول في أكثر القوائم"}, {"title": "التاريخ الإسلامي الوجيز", "author": "محمد سهيل طقوش", "count": 2, "notes": "[مبتدئ] مجلد واحد من البعثة إلى سقوط الخلافة العثمانية بأسلوب معاصر سهل"}, {"title": "حقبة من التاريخ", "author": "عثمان الخميس", "count": 2, "notes": "يبدأ من وفاة النبي ﷺ فيصل بين قصص الصحابة والتاريخ"}, {"title": "التاريخ الإسلامي", "author": "محمود شاكر", "count": 2, "notes": "من الراشدين إلى العثمانيين جزءًا جزءًا، وجزؤه الرابع (العهد الأموي) رُشّح لتاريخ الأمويين"}, {"title": "تاريخ الخلفاء", "author": "السيوطي", "count": 1, "notes": ""}, {"title": "منهج كتابة التاريخ الإسلامي", "author": "محمد بن صامل السلمي", "count": 1, "notes": "رُشّح لسائلة تقرأ في التاريخ"}, {"title": "أطلس تاريخ الدولة الأموية", "author": "سامي المغلوث", "count": 1, "notes": "[الأمويون، مبتدئ] سهل ومصوّر بالخرائط"}, {"title": "الدولة الأموية والأحداث التي سبقتها ومهدت لها", "author": "يوسف العش", "count": 1, "notes": "[الأمويون، للتعمق]"}, {"title": "حسن المحاضرة في تاريخ مصر والقاهرة", "author": "السيوطي", "count": 1, "notes": "[مصر والقاهرة] «أجمع كتاب» في هذا الباب"}, {"title": "معالم تاريخ المغرب والأندلس", "author": "حسين مؤنس", "count": 1, "notes": "[المغرب] موجز جامع من الفتح إلى العصر الحديث"}, {"title": "التاريخ الأندلسي", "author": "عبد الرحمن علي الحجي", "count": 1, "notes": "[المغرب والأندلس] يُقرأ بعد كتاب مؤنس"}], "notes": ["| --------------------------------------------- | -------------------- | --------- | ----------------------------------------------------------------------------------------- |", "ورُشّح «ماذا خسر العالم بانحطاط المسلمين» لتجليات التاريخ على الواقع (انظر قسم الفكر)."]}, {"category": "التراجم وسير الأعلام", "books": [{"title": "نزهة الفضلاء تهذيب سير أعلام النبلاء", "author": "محمد بن حسن موسى الشريف", "count": 2, "notes": ""}], "notes": ["| ------------------------------------ | ----------------------- | --------- | ------- |"]}, {"category": "العقيدة", "books": [{"title": "عقيدة أهل السنة والجماعة", "author": "ابن عثيمين", "count": 7, "notes": "[مبتدئ] أول كتاب في «طريقة الكتب»"}, {"title": "شرح ثلاثة الأصول", "author": "ابن عثيمين", "count": 4, "notes": "[مبتدئ]"}, {"title": "ثلاثة الأصول (متن)", "author": "محمد بن عبد الوهاب*", "count": 1, "notes": "[مبتدئ] أول المتون في الترتيب المقترح"}, {"title": "شرح العقيدة الواسطية", "author": "ابن عثيمين", "count": 7, "notes": "[متوسط]"}, {"title": "كتاب التوحيد (متن)", "author": "محمد بن عبد الوهاب*", "count": 1, "notes": "[متوسط] ثاني المتون"}, {"title": "العقيدة الواسطية (متن)", "author": "ابن تيمية*", "count": 1, "notes": "[متوسط] ثالث المتون"}, {"title": "القول السديد في مقاصد التوحيد", "author": "السعدي", "count": 1, "notes": "[متوسط] شرح مختصر لكتاب التوحيد يرسّخ التوحيد في القلب والعمل"}, {"title": "معارج القبول بشرح سلم الوصول", "author": "حافظ الحكمي", "count": 2, "notes": "[متوسط] ثالث كتب «طريقة الكتب»"}, {"title": "الحموية (متن)", "author": "ابن تيمية*", "count": 1, "notes": "[متوسط] بعد الواسطية"}, {"title": "التدمرية (متن)", "author": "ابن تيمية*", "count": 1, "notes": "[متوسط] بعد الواسطية"}, {"title": "العقيدة الطحاوية بشرح ابن أبي العز", "author": "الطحاوي*", "count": 1, "notes": "[متوسط] آخر المتون في الترتيب"}, {"title": "درء تعارض العقل والنقل", "author": "ابن تيمية", "count": 1, "notes": "[متقدم]"}, {"title": "منهاج السنة النبوية", "author": "ابن تيمية", "count": 1, "notes": "[متقدم]"}, {"title": "بيان تلبيس الجهمية", "author": "ابن تيمية", "count": 1, "notes": "[متقدم]"}, {"title": "الصواعق المرسلة", "author": "ابن القيم", "count": 1, "notes": "[متقدم]"}, {"title": "شرح أصول اعتقاد أهل السنة والجماعة", "author": "اللالكائي", "count": 1, "notes": "[متقدم] من كتب الآثار"}, {"title": "الإبانة الكبرى", "author": "ابن بطة العكبري", "count": 2, "notes": "[متقدم]"}, {"title": "شرح السنة", "author": "المزني", "count": 1, "notes": "[كتب السلف، أول] ذكره معلّق آخر لا صاحب المنشور"}, {"title": "أصول السنة", "author": "الحميدي", "count": 1, "notes": "[كتب السلف، أول]"}, {"title": "مقدمة الرسالة", "author": "ابن أبي زيد القيرواني", "count": 1, "notes": "[كتب السلف، أول] العنوان كما ورد"}, {"title": "أصول السنة", "author": "الإمام أحمد", "count": 1, "notes": "[كتب السلف، أول]"}, {"title": "عقيدة الرازيين", "author": "أبو حاتم وأبو زرعة*", "count": 1, "notes": "[كتب السلف، أول]"}, {"title": "خلق أفعال العباد", "author": "البخاري", "count": 1, "notes": "[كتب السلف، ثانٍ]"}, {"title": "السنة", "author": "عبد الله بن أحمد", "count": 1, "notes": "[كتب السلف، ثانٍ]"}, {"title": "السنة", "author": "ابن أبي عاصم", "count": 1, "notes": "[كتب السلف، ثانٍ]"}, {"title": "مسائل حرب الكرماني", "author": "حرب الكرماني", "count": 1, "notes": "[كتب السلف، ثانٍ]"}, {"title": "الإبانة الصغرى", "author": "ابن بطة العكبري", "count": 1, "notes": "[كتب السلف، ثانٍ]"}], "notes": ["| ---------------------------------- | --------------------- | --------- | ------------------------------------------------------------- |", "وقد نصّ الرد الخاص بترتيب العقيدة على الجمع بين الطريقين: «تحفظ المتن وتقرأ شرحه»."]}, {"category": "الفرق والمذاهب (ومنها سؤال الأشاعرة والسلفية)", "books": [{"title": "دراسات في الأهواء والفرق والبدع وموقف السلف منها", "author": "ناصر العقل", "count": 1, "notes": "رُشّح لسؤال «الفرق والمذاهب المعاصرة»"}, {"title": "موقف ابن تيمية من الأشاعرة", "author": "عبد الرحمن بن صالح المحمود", "count": 1, "notes": "عرض أقوالهم من كتبهم وناقشها بإنصاف، لمن يشكو التشتت بين الأشاعرة والسلفية"}], "notes": ["| ------------------------------------------------ | -------------------------- | --------- | -------------------------------------------------------------------------- |"]}, {"category": "الرقائق وتزكية النفس", "books": [{"title": "الداء والدواء", "author": "ابن القيم", "count": 14, "notes": "أول كتاب في الرقائق عند أكثر المرشِّحين، ورُشّح لترقيق القلب، ولمن أعجبه «صيد الخاطر»"}, {"title": "الفوائد", "author": "ابن القيم", "count": 2, "notes": "رُشّح أول كتاب في الرقائق، وبعد «الجواب الكافي»"}, {"title": "لطائف المعارف", "author": "ابن رجب", "count": 1, "notes": "لمن قرأ «الجواب الكافي»"}, {"title": "مختصر منهاج القاصدين", "author": "ابن قدامة", "count": 1, "notes": "تأييد لاقتراح سائل في التزكية («رائع»)"}, {"title": "طريق الهجرتين", "author": "ابن القيم", "count": 1, "notes": "ذكره معلّق آخر لمن أعجبه «صيد الخاطر»"}, {"title": "الرقة والبكاء", "author": "ابن أبي الدنيا", "count": 1, "notes": "ذكره معلّق آخر، ويُركَّز على المتون دون الأسانيد"}, {"title": "الرقة والبكاء", "author": "ابن قدامة المقدسي", "count": 1, "notes": "ذكره معلّق آخر، فيه قصص مؤثرة"}, {"title": "أين نحن من هؤلاء", "author": "عبد الملك القاسم", "count": 1, "notes": "ذكره معلّق آخر، خمسة أجزاء، ويُركَّز على باب «اللهم سلِّم»"}, {"title": "رهبان الليل", "author": "السيد العفاني", "count": 1, "notes": "ذكره معلّق آخر"}], "notes": ["| -------------------- | ----------------- | --------- | ------------------------------------------------------------------------------------- |"]}, {"category": "التوبة", "books": [{"title": "كتاب التوابين", "author": "ابن قدامة المقدسي", "count": 1, "notes": "أخبار التائبين من الأمم السابقة والصحابة ومن بعدهم"}, {"title": "منزلة التوبة من «مدارج السالكين»", "author": "ابن القيم", "count": 1, "notes": "«من أعمق ما كُتب في حقيقتها وشروطها»"}], "notes": ["| -------------------------------- | ----------------- | --------- | -------------------------------------------------- |"]}, {"category": "التوكل والأخذ بالأسباب", "books": [{"title": "جامع العلوم والحكم (شرح حديث «لو أنكم توكلون على الله حق توكله»)", "author": "ابن رجب", "count": 1, "notes": "الأخذ بالأسباب من تمام التوكل"}, {"title": "مدارج السالكين (منزلة التوكل)", "author": "ابن القيم", "count": 1, "notes": ""}], "notes": ["| ---------------------------------------------------------------- | --------- | --------- | ----------------------------- |"]}, {"category": "الغضب", "books": [{"title": "جامع العلوم والحكم (شرح حديث «لا تغضب»)", "author": "ابن رجب", "count": 1, "notes": ""}, {"title": "كتاب ذم الغضب والحقد والحسد (في مختصر منهاج القاصدين)", "author": "ابن قدامة", "count": 1, "notes": "علاج الغضب قبل وقوعه وبعده"}], "notes": ["| ----------------------------------------------------- | --------- | --------- | -------------------------- |"]}, {"category": "الهمّ والاكتئاب والأمراض النفسية", "books": [{"title": "علاج الهموم", "author": "محمد صالح المنجد", "count": 1, "notes": "رسالة صغيرة"}, {"title": "زاد المعاد (علاج الهم والحزن)", "author": "ابن القيم", "count": 1, "notes": "ونُبّه إلى الاستعانة بطبيب مختص في الاكتئاب الحقيقي"}], "notes": ["| ----------------------------- | ---------------- | --------- | --------------------------------------------------- |"]}, {"category": "الهمة وضعف الحفظ", "books": [{"title": "علو الهمة", "author": "محمد إسماعيل المقدم", "count": 2, "notes": ""}, {"title": "صيد الخاطر", "author": "ابن الجوزي", "count": 1, "notes": "خاطرة كل يوم مع «علو الهمة»"}, {"title": "الحث على حفظ العلم وذكر كبار الحفاظ", "author": "ابن الجوزي", "count": 1, "notes": ""}], "notes": ["| ----------------------------------- | ------------------- | --------- | --------------------------- |"]}, {"category": "كتب جامعة «من كل روضة زهرة»", "books": [{"title": "صيد الخاطر", "author": "ابن الجوزي", "count": 1, "notes": "وله ترشيحان آخران: الهمة، والثقافة العامة"}, {"title": "بدائع الفوائد", "author": "ابن القيم", "count": 1, "notes": ""}, {"title": "عيون الأخبار", "author": "ابن قتيبة", "count": 1, "notes": ""}], "notes": ["| ------------- | ---------- | --------- | ----------------------------------------- |"]}, {"category": "الأدب", "books": [{"title": "وحي القلم", "author": "مصطفى صادق الرافعي", "count": 9, "notes": "«من أعلى النثر العربي وأقربه إلى الذوق». ورُشّح مرة للثقافة العامة"}, {"title": "روضة العقلاء ونزهة الفضلاء", "author": "ابن حبان البستي", "count": 8, "notes": ""}, {"title": "صور وخواطر", "author": "علي الطنطاوي", "count": 2, "notes": "أسلوب سهل وجميل، ولتحسين الكتابة والإنشاء"}, {"title": "جواهر الأدب في أدبيات وإنشاء لغة العرب", "author": "الهاشمي", "count": 2, "notes": "للإنشاء، ومعه الكتابة اليومية («الإنشاء لا يأتي إلا بالمران»)"}, {"title": "شرح ديوان المتنبي", "author": "عبد الرحمن البرقوقي", "count": 1, "notes": "[شعر، مبتدئ] شرحه سهل"}, {"title": "تاريخ الأدب العربي", "author": "أحمد حسن الزيات", "count": 1, "notes": "[تاريخ الأدب]"}, {"title": "تاريخ آداب العرب", "author": "الرافعي", "count": 1, "notes": "[تاريخ الأدب] يلي كتاب الزيات"}, {"title": "البخلاء", "author": "الجاحظ", "count": 1, "notes": "[الجاحظ، أول] «أخفّها وأمتعها»"}, {"title": "البيان والتبيين", "author": "الجاحظ", "count": 1, "notes": "[الجاحظ، ثانٍ]"}, {"title": "الحيوان", "author": "الجاحظ", "count": 1, "notes": "[الجاحظ، ثالث] وقيل: لا تؤخذ آراء المعتزلة من كتبه"}, {"title": "الآداب الشرعية", "author": "ابن مفلح", "count": 1, "notes": ""}, {"title": "الأخلاق والسير في مداواة النفوس", "author": "ابن حزم", "count": 1, "notes": ""}], "notes": ["| -------------------------------------- | ------------------- | --------- | ------------------------------------------------------------------ |"]}, {"category": "اللغة العربية (عامة والمفردات)", "books": [{"title": "ملخص قواعد اللغة العربية", "author": "فؤاد نعمة", "count": 7, "notes": ""}, {"title": "المعجم الوسيط", "author": "مجمع اللغة العربية*", "count": 1, "notes": "يُرجع إليه في معاني المفردات الجديدة"}], "notes": ["| ------------------------ | -------------------- | --------- | ------------------------------------ |"]}, {"category": "النحو", "books": [{"title": "الآجرومية مع التحفة السنية", "author": "ابن آجروم*، وشرحها لمحمد محيي الدين عبد الحميد", "count": 3, "notes": "[مبتدئ]"}, {"title": "شرح الآجرومية", "author": "ابن عثيمين", "count": 1, "notes": "[مبتدئ] يضبط أبواب النحو كلها، ويكفي عن الجمع بينه وبين «الدروس النحوية» أول الأمر"}, {"title": "الدروس النحوية", "author": "حفني ناصف وآخرون*", "count": 1, "notes": "[مبتدئ] للتمارين بعد إتمام الشرح"}, {"title": "التطبيق النحوي", "author": "عبده الراجحي", "count": 2, "notes": "[تمرين] يدرّب على تطبيق القواعد، لمن فهم النحو ولا يحسن الكتابة"}, {"title": "شرح قطر الندى", "author": "ابن هشام", "count": 2, "notes": "[متوسط]"}, {"title": "شرح ابن عقيل على الألفية", "author": "ابن عقيل", "count": 2, "notes": "[متوسط]"}, {"title": "أوضح المسالك", "author": "ابن هشام*", "count": 1, "notes": "[متوسط] بعد ابن عقيل"}, {"title": "مغني اللبيب", "author": "ابن هشام", "count": 1, "notes": "[متقدم]"}, {"title": "شرح الأشموني مع حاشية الصبان", "author": "الأشموني والصبان*", "count": 1, "notes": "[متقدم]"}, {"title": "كتاب سيبويه", "author": "سيبويه*", "count": 1, "notes": "[غاية المتقدم]"}], "notes": ["| ---------------------------- | ----------------------------------------------- | --------- | ---------------------------------------------------------------------------------- |"]}, {"category": "الصرف", "books": [{"title": "شذا العرف في فن الصرف", "author": "الحملاوي", "count": 3, "notes": "يبدأ بعد شوط في النحو"}, {"title": "التطبيق الصرفي", "author": "عبده الراجحي", "count": 1, "notes": "[تمرين] يسبق «شذا العرف»"}], "notes": ["| --------------------- | ------------ | --------- | ------------------------ |"]}, {"category": "البلاغة", "books": [{"title": "البلاغة الواضحة", "author": "علي الجارم ومصطفى أمين", "count": 2, "notes": "[مبتدئ] فيها تمارين بعد كل درس"}, {"title": "جواهر البلاغة", "author": "الهاشمي", "count": 2, "notes": "[متوسط]"}, {"title": "مختصر المعاني", "author": "التفتازاني", "count": 1, "notes": "[متقدم]"}], "notes": ["| --------------- | ---------------------- | --------- | ------------------------------ |"]}, {"category": "العروض", "books": [{"title": "ميزان الذهب في صناعة شعر العرب", "author": "الهاشمي", "count": 2, "notes": ""}], "notes": ["| ------------------------------ | ------- | --------- | ------- |"]}, {"category": "الإملاء", "books": [{"title": "قواعد الإملاء", "author": "عبد السلام هارون", "count": 1, "notes": ""}], "notes": ["| ------------- | ---------------- | --------- | ------- |"]}, {"category": "الفقه", "books": [{"title": "الفقه الميسر في ضوء الكتاب والسنة", "author": "نخبة من العلماء", "count": 3, "notes": ""}, {"title": "الملخص الفقهي", "author": "الفوزان", "count": 1, "notes": ""}, {"title": "مختصر الأخضري في العبادات", "author": "الأخضري*", "count": 1, "notes": "[فقه مالكي، أول]"}, {"title": "الرسالة", "author": "ابن أبي زيد القيرواني", "count": 1, "notes": "[فقه مالكي، ثانٍ]"}], "notes": ["| --------------------------------- | --------------------- | --------- | ----------------- |"]}, {"category": "أصول الفقه والقواعد الفقهية", "books": [{"title": "الأصول من علم الأصول", "author": "ابن عثيمين", "count": 1, "notes": ""}, {"title": "منظومة القواعد الفقهية", "author": "السعدي", "count": 1, "notes": "مع شرح ابن عثيمين عليها"}], "notes": ["| ---------------------- | ---------- | --------- | ----------------------- |"]}, {"category": "الفرائض", "books": [{"title": "تسهيل الفرائض", "author": "ابن عثيمين", "count": 1, "notes": "مختصر واضح، ويُقرأ مع شيخ أو دروس مسجلة"}], "notes": ["| ------------- | ---------- | --------- | --------------------------------------- |"]}, {"category": "التفسير وآيات الأحكام", "books": [{"title": "تيسير الكريم الرحمن في تفسير كلام المنان", "author": "السعدي", "count": 3, "notes": "عبارته سهلة، وفي آخر آياته فوائد ولطائف. اقتُرح معه صفحتان يوميًا"}, {"title": "نيل المرام من تفسير آيات الأحكام", "author": "صدّيق حسن خان القِنّوجي", "count": 1, "notes": ""}], "notes": ["| ---------------------------------------- | ----------------------- | --------- | ----------------------------------------------------------------- |"]}, {"category": "علوم القرآن ولغته", "books": [{"title": "المحرر في علوم القرآن", "author": "مساعد الطيار", "count": 2, "notes": "[مبتدئ] «أنفع ما يُبدأ به»"}, {"title": "البرهان في علوم القرآن", "author": "الزركشي", "count": 1, "notes": "[متقدم]"}, {"title": "المفردات في غريب القرآن", "author": "الراغب الأصفهاني", "count": 1, "notes": ""}, {"title": "الدر المصون في علوم الكتاب المكنون", "author": "السمين الحلبي", "count": 1, "notes": "في الإعراب"}, {"title": "دراسات لأسلوب القرآن الكريم", "author": "محمد عبد الخالق عضيمة", "count": 1, "notes": ""}], "notes": ["| ---------------------------------- | --------------------- | --------- | -------------------------- |"]}, {"category": "القراءات", "books": [{"title": "منجد المقرئين", "author": "ابن الجزري", "count": 1, "notes": "[ترتيب أول]"}, {"title": "النشر في القراءات العشر", "author": "ابن الجزري", "count": 1, "notes": "[ترتيب ثانٍ]"}, {"title": "الكشف عن وجوه القراءات السبع", "author": "مكي بن أبي طالب", "count": 1, "notes": "في التوجيه"}, {"title": "المغني في توجيه القراءات العشر المتواترة", "author": "محمد سالم محيسن", "count": 1, "notes": "[سلسلة أخرى] أول"}, {"title": "حجة القراءات", "author": "ابن زنجلة", "count": 1, "notes": "[سلسلة أخرى] ثانٍ"}, {"title": "القراءات وأثرها في التفسير والأحكام", "author": "محمد بن عمر بازمول", "count": 1, "notes": "[سلسلة أخرى] أثرها في المعنى"}], "notes": ["| ---------------------------------------- | ------------------ | --------- | ---------------------------- |"]}, {"category": "تدبر القرآن", "books": [{"title": "مفاتح تدبر القرآن والنجاح في الحياة", "author": "خالد اللاحم", "count": 1, "notes": "جعل التدبر خطوات عملية"}], "notes": ["| ----------------------------------- | ----------- | --------- | ---------------------- |"]}, {"category": "الحديث", "books": [{"title": "الأربعين النووية", "author": "النووي*", "count": 1, "notes": "[1] مع شرح ابن عثيمين"}, {"title": "رياض الصالحين", "author": "النووي", "count": 3, "notes": "[2] وأحدها مع شرح ابن عثيمين. وعن قراءة المتن وحده: «فيه خير كثير لكن بعض الأحاديث تحتاج إلى إيضاح»"}, {"title": "عمدة الأحكام", "author": "عبد الغني المقدسي", "count": 1, "notes": "[3]"}, {"title": "بلوغ المرام", "author": "ابن حجر", "count": 1, "notes": "[4]"}, {"title": "الصحيحان", "author": "البخاري ومسلم*", "count": 1, "notes": "[5] «فإذا أتممتها فادخل في الصحيحين» (عددتهما عنوانًا واحدًا)"}], "notes": ["| ---------------- | ----------------- | --------- | --------------------------------------------------------------------------------------------------- |"]}, {"category": "الفكر والثقافة العامة والسياسة", "books": [{"title": "ماذا خسر العالم بانحطاط المسلمين", "author": "أبو الحسن الندوي", "count": 3, "notes": "رُشّح لتجليات التاريخ على الواقع، وللفكر، ولسؤال «الكتب التي تجعل الشخص مثقفًا»"}, {"title": "رسالة في الطريق إلى ثقافتنا", "author": "محمود محمد شاكر", "count": 2, "notes": "لمن يحب الأدب واللغة والفلسفة والفكر، ولسؤال «كيف تقرأ محمود شاكر؟»"}, {"title": "حصوننا مهددة من داخلها", "author": "محمد محمد حسين", "count": 1, "notes": "للثقافة العامة"}, {"title": "السياسة الشرعية في إصلاح الراعي والرعية", "author": "ابن تيمية", "count": 1, "notes": "[سياسة]"}], "notes": ["| --------------------------------------- | ---------------- | --------- | ------------------------------------------------------------------------------- |", "ورُشّح للثقافة العامة أيضًا «وحي القلم» و«صيد الخاطر» (مرة لكل منهما)."]}, {"category": "الفلسفة", "books": [{"title": "قصة الفلسفة", "author": "ول ديورانت", "count": 1, "notes": "تصور عام بأسلوب قصصي، ويُقرأ بعين ناقدة لأنه بنظرة غربية"}], "notes": ["| ----------- | ---------- | --------- | -------------------------------------------------------- |"]}, {"category": "السنن الكونية", "books": [{"title": "السنن الإلهية في الأمم والجماعات والأفراد في الشريعة الإسلامية", "author": "عبد الكريم زيدان", "count": 1, "notes": ""}], "notes": ["| -------------------------------------------------------------- | ---------------- | --------- | ------- |"]}, {"category": "قيام الحجة وتوثيق الدين (سؤالان)", "books": [{"title": "النبأ العظيم", "author": "محمد عبد الله دراز", "count": 1, "notes": "جواب سؤال قيام الحجة بمعاني القرآن. ثم تعقّب السائل بأنه لم يُجب عن قيد سؤاله"}, {"title": "النبوات", "author": "ابن تيمية", "count": 1, "notes": "للتوسع في السؤال نفسه"}, {"title": "دراسات في الحديث النبوي وتاريخ تدوينه", "author": "محمد مصطفى الأعظمي", "count": 1, "notes": "جواب «حقيقة الأمور الدينية تاريخيًا»: حفظ السنة وكتابتها منذ عهد الصحابة والرد على المستشرقين"}], "notes": ["| ------------------------------------- | ------------------ | --------- | --------------------------------------------------------------------------------------------- |"]}, {"category": "طلب العلم ومنهجية القراءة", "books": [{"title": "القراءة المثمرة", "author": "عبد الكريم بكار", "count": 2, "notes": "القلم في اليد، وتقييد الفوائد، والتلخيص"}, {"title": "معالم في طريق طلب العلم", "author": "عبد العزيز السدحان", "count": 1, "notes": "كتيب صغير في منهجية القراءة"}, {"title": "تعظيم العلم", "author": "العصيمي", "count": 1, "notes": "بداية الطلب"}, {"title": "حلية طالب العلم", "author": "بكر أبو زيد", "count": 1, "notes": "بداية الطلب"}, {"title": "مدخل إلى علوم الشريعة", "author": "عبد الرحمن بن عبد العزيز العقل", "count": 1, "notes": "خريطة الدراسات الإسلامية"}, {"title": "تحقيق النصوص ونشرها", "author": "عبد السلام هارون", "count": 1, "notes": "لتعلّم قراءة المخطوطات"}], "notes": ["| ----------------------- | ------------------------------ | --------- | --------------------------------------- |"]}, {"category": "تراث ابن تيمية (رسائل للمبتدئ)", "books": [{"title": "العبودية", "author": "ابن تيمية", "count": 1, "notes": "رسائل صغيرة سهلة قبل ما هو أكبر"}, {"title": "الوصية الصغرى", "author": "ابن تيمية", "count": 1, "notes": ""}, {"title": "أمراض القلوب وشفاؤها", "author": "ابن تيمية", "count": 1, "notes": ""}, {"title": "التحفة العراقية", "author": "ابن تيمية", "count": 1, "notes": ""}], "notes": ["| -------------------- | --------- | --------- | ------------------------------- |"]}];
+/* ===== مصدر البيانات: books.json (بجانب index.html) ===== */
+const DATA_URL = 'books.json';
 const catalog = document.getElementById('catalog');
 const search = document.getElementById('search');
 const select = document.getElementById('categorySelect');
 const chips = document.getElementById('chips');
 const resultCount = document.getElementById('resultCount');
 const empty = document.getElementById('empty');
+let DATA = [];
+let allBooks = [];
 let selected = '';
 let sortHigh = true;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const allBooks = DATA.flatMap(s => s.books);
-document.getElementById('bookTotal').textContent = allBooks.length.toLocaleString('ar-EG');
-document.getElementById('categoryTotal').textContent = DATA.length.toLocaleString('ar-EG');
-document.getElementById('recommendTotal').textContent = allBooks.reduce((n,b)=>n+b.count,0).toLocaleString('ar-EG');
 
-DATA.forEach((s,i)=>{
-  const o=document.createElement('option');o.value=s.category;o.textContent=s.category;select.append(o);
-  const c=document.createElement('button');c.className='chip';c.type='button';c.textContent=s.category;
-  c.addEventListener('click',()=>{selected=selected===s.category?'':s.category;select.value=selected;render();});
-  chips.append(c);
-});
+const RM_ICON='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2"/><path d="M8 19h7.5a3.5 3.5 0 0 0 0-7h-7a3.5 3.5 0 0 1 0-7h7" stroke-dasharray="2 2.6"/><path d="M18 2.5a2.6 2.6 0 0 1 2.6 2.6c0 2-2.6 4.4-2.6 4.4s-2.6-2.4-2.6-4.4A2.6 2.6 0 0 1 18 2.5z"/></svg>';
+// زر "خريطة القراءة" يظهر فقط إذا كان للكتاب roadmapImage غير فارغ
+const roadmapBadge=b=>b.roadmap?`<button type="button" class="rm-badge" data-roadmap="${esc(b.roadmap)}" aria-haspopup="dialog" aria-label="عرض خريطة القراءة لكتاب ${esc(b.title)}">${RM_ICON}<span>خريطة القراءة</span></button>`:'';
+
+/* ---- تحويل books.json إلى البنية التي يعرضها الموقع ---- */
+function fail(kind,message){const e=new Error(message);e.kind=kind;return e;}
+function adapt(json){
+  if(!json||!Array.isArray(json.categories)||!Array.isArray(json.books)) throw fail('structure','المفتاحان categories و books مطلوبان');
+  const byId=new Map();
+  json.books.forEach((b,i)=>{
+    if(!b||b.id==null||b.id===''){console.warn(`books.json: الكتاب رقم ${i+1} بلا id وتم تجاهله`);return;}
+    if(byId.has(b.id)) console.warn(`books.json: المعرّف مكرر: ${b.id}`);
+    byId.set(b.id,b);
+  });
+  return json.categories.map(c=>{
+    const over=c.bookOverrides||{};
+    const books=(c.bookIds||[]).map(id=>{
+      const b=byId.get(id);
+      if(!b){console.warn(`books.json: القسم «${c.name}» يشير إلى كتاب غير موجود: ${id}`);return null;}
+      const m={...b,...(over[id]||{})};
+      return{
+        title:String(m.name??''),
+        author:String(m.author??''),
+        count:Number(m.suggestionsCount)||0,
+        notes:m.notes?String(m.notes):'',
+        roadmap:typeof m.roadmapImage==='string'?m.roadmapImage.trim():''
+      };
+    }).filter(Boolean);
+    const notes=Array.isArray(c.notes)?c.notes:(c.notes?[c.notes]:[]);
+    return{category:String(c.name??''),notes:notes.map(String),books};
+  });
+}
+
+/* ---- تهيئة الواجهة بعد تحميل البيانات ---- */
+function setup(){
+  allBooks=DATA.flatMap(s=>s.books);
+  document.getElementById('bookTotal').textContent=allBooks.length.toLocaleString('ar-EG');
+  document.getElementById('categoryTotal').textContent=DATA.length.toLocaleString('ar-EG');
+  document.getElementById('recommendTotal').textContent=allBooks.reduce((n,b)=>n+b.count,0).toLocaleString('ar-EG');
+  selected='';
+  select.length=1;select.value='';
+  chips.textContent='';
+  DATA.forEach(s=>{
+    const o=document.createElement('option');o.value=s.category;o.textContent=s.category;select.append(o);
+    const c=document.createElement('button');c.className='chip';c.type='button';c.textContent=s.category;
+    c.addEventListener('click',()=>{selected=selected===s.category?'':s.category;select.value=selected;render();});
+    chips.append(c);
+  });
+}
 function render(){
   const q=search.value.trim().toLocaleLowerCase();
   const filtered=DATA.map(s=>({...s,books:s.books.filter(b=>{
@@ -94,7 +225,7 @@ function render(){
       ${s.notes.length?`<p class="section-note">${s.notes.map(esc).join(' ')}</p>`:''}
       <div class="book-grid">${s.books.map(b=>`
         <article class="book">
-          <div class="book-top"><div><h3>${esc(b.title)}</h3><div class="author">المؤلف: ${esc(b.author)}</div></div><span class="votes">${b.count.toLocaleString('ar-EG')} ترشيح</span></div>
+          <div class="book-top"><div><h3>${esc(b.title)}</h3><div class="author">المؤلف: ${esc(b.author)}</div>${roadmapBadge(b)}</div><span class="votes">${b.count.toLocaleString('ar-EG')} ترشيح</span></div>
           ${b.notes?`<p class="notes">${esc(b.notes)}</p>`:''}
         </article>`).join('')}</div>
     </section>`).join('');
@@ -103,7 +234,239 @@ function render(){
 search.addEventListener('input',render);
 select.addEventListener('change',()=>{selected=select.value;render();});
 document.getElementById('sortBtn').addEventListener('click',e=>{sortHigh=!sortHigh;e.currentTarget.textContent=sortHigh?'الترتيب: حسب الترشيحات ↓':'الترتيب: حسب الترشيحات ↑';render();});
-render();
+
+/* ---- جلب books.json مع رسائل خطأ واضحة ---- */
+function showLoadError(err){
+  let title='تعذّر تحميل الفهرس',lines=[];
+  if(err.kind==='http'){
+    lines.push(`لم يتم العثور على الملف <code>${esc(DATA_URL)}</code> (الاستجابة: ${esc(err.status)}).`,'تأكد أنه موجود بجانب <code>index.html</code> في المجلد نفسه.');
+  }else if(err.kind==='parse'){
+    lines.push(`الملف <code>${esc(DATA_URL)}</code> يحتوي على خطأ في صيغة JSON، وغالبًا فاصلة ناقصة أو زائدة.`,`<code>${esc(err.message)}</code>`);
+  }else if(err.kind==='structure'){
+    lines.push(`بنية الملف <code>${esc(DATA_URL)}</code> غير مكتملة: ${esc(err.message)}.`);
+  }else{
+    lines.push(`تعذّر الوصول إلى الملف <code>${esc(DATA_URL)}</code>.`);
+    if(location.protocol==='file:') lines.push('يبدو أن الصفحة مفتوحة مباشرة من الجهاز. شغّلها عبر خادم محلي (مثل <code>python3 -m http.server</code>) أو عبر استضافة ثابتة مثل GitHub Pages.');
+    else lines.push('تحقق من اتصالك بالإنترنت ثم أعد المحاولة.');
+  }
+  document.getElementById('bookTotal').textContent='—';
+  document.getElementById('categoryTotal').textContent='—';
+  document.getElementById('recommendTotal').textContent='—';
+  resultCount.textContent='تعذّر تحميل الفهرس';
+  empty.style.display='none';
+  catalog.innerHTML=`<div class="load-error" role="alert"><strong>${title}</strong>${lines.map(l=>`<p>${l}</p>`).join('')}<button type="button" class="btn" id="retryLoad">إعادة المحاولة</button></div>`;
+  document.getElementById('retryLoad').addEventListener('click',loadData);
+}
+async function loadData(){
+  resultCount.textContent='جارٍ تحميل الفهرس...';
+  catalog.textContent='';
+  try{
+    let res;
+    try{res=await fetch(DATA_URL,{cache:'no-cache'});}
+    catch(_){throw fail('network','network');}
+    if(!res.ok){const e=fail('http','http');e.status=res.status;throw e;}
+    let json;
+    try{json=await res.json();}
+    catch(pe){throw fail('parse',pe.message);}
+    DATA=adapt(json);
+    setup();
+    render();
+  }catch(err){
+    console.error('books.json:',err);
+    showLoadError(err.kind?err:fail('network',String(err)));
+  }
+}
+loadData();
+
+/* ===== معاينة خريطة القراءة: نافذة مركزية مع تكبير وسحب ===== */
+(function(){
+  const root=document.getElementById('rm');
+  const stage=document.getElementById('rmStage');
+  const img=document.getElementById('rmImg');
+  const bookEl=document.getElementById('rmBook');
+  const levelEl=document.getElementById('rmLevel');
+  const btnIn=document.getElementById('rmIn');
+  const btnOut=document.getElementById('rmOut');
+  const btnExpand=document.getElementById('rmExpand');
+  const btnClose=document.getElementById('rmClose');
+  const MIN=1, DOUBLE=2.5;
+  let scale=1, tx=0, ty=0, maxScale=6;
+  let isOpen=false, expanded=false, opener=null, closeTimer=0, multi=false, pinch=null, downOnBackdrop=false;
+  let lastTap={t:0,x:0,y:0};
+  const pointers=new Map();
+
+  function geo(){
+    const r=stage.getBoundingClientRect();
+    return{cx:r.left+r.width/2,cy:r.top+r.height/2,fw:stage.clientWidth,fh:stage.clientHeight,w:img.offsetWidth,h:img.offsetHeight};
+  }
+  function clamp(){
+    const g=geo(), mx=Math.max(0,(g.w*scale-g.fw)/2), my=Math.max(0,(g.h*scale-g.fh)/2);
+    tx=Math.min(mx,Math.max(-mx,tx)); ty=Math.min(my,Math.max(-my,ty));
+  }
+  function apply(smooth){
+    clamp();
+    img.classList.toggle('smooth',!!smooth);
+    img.style.transform=`translate3d(${tx}px,${ty}px,0) scale(${scale})`;
+    levelEl.textContent=Math.round(scale*100).toLocaleString('ar-EG')+'٪';
+    btnOut.setAttribute('aria-disabled',scale<=MIN+.001);
+    btnIn.setAttribute('aria-disabled',scale>=maxScale-.001);
+    stage.classList.toggle('zoomed',scale>1.001);
+  }
+  // تكبير حول النقطة (px,py) بحيث تبقى تحت الإصبع أو المؤشر
+  function setZoom(ns,px,py){
+    ns=Math.min(maxScale,Math.max(MIN,ns)); if(ns<1.02) ns=1;
+    const g=geo(), k=ns/scale, dx=px-g.cx, dy=py-g.cy;
+    tx=dx-k*(dx-tx); ty=dy-k*(dy-ty); scale=ns;
+  }
+  function zoomBy(f,smooth){const g=geo();setZoom(scale*f,g.cx,g.cy);apply(smooth);}
+  function reset(smooth){scale=1;tx=0;ty=0;apply(smooth);}
+  function toggleZoom(x,y){
+    if(scale>1.05) reset(true); else {setZoom(Math.min(DOUBLE,maxScale),x,y);apply(true);}
+  }
+
+  /* ---- المؤشر: سحب، قرص بإصبعين، نقر مزدوج ---- */
+  stage.addEventListener('pointerdown',e=>{
+    if(e.pointerType==='mouse'&&e.button!==0) return;
+    try{stage.setPointerCapture(e.pointerId);}catch(_){}
+    pointers.set(e.pointerId,{x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,t:performance.now(),moved:false});
+    img.classList.remove('smooth');
+    if(pointers.size>=2){multi=true;pinch=null;}
+  });
+  stage.addEventListener('pointermove',e=>{
+    const p=pointers.get(e.pointerId); if(!p) return;
+    const ox=p.x, oy=p.y; p.x=e.clientX; p.y=e.clientY;
+    if(!p.moved&&Math.hypot(p.x-p.sx,p.y-p.sy)>6) p.moved=true;
+    if(pointers.size===1){
+      if(scale>1.001){tx+=p.x-ox;ty+=p.y-oy;apply();if(p.moved)stage.classList.add('dragging');}
+    }else if(pointers.size===2){
+      const [a,b]=[...pointers.values()];
+      const d=Math.hypot(a.x-b.x,a.y-b.y), mx=(a.x+b.x)/2, my=(a.y+b.y)/2;
+      if(pinch&&pinch.d>0){
+        setZoom(scale*d/pinch.d,mx,my);
+        tx+=mx-pinch.mx; ty+=my-pinch.my;
+        apply();
+      }
+      pinch={d,mx,my};
+    }
+  });
+  function endPointer(e){
+    const p=pointers.get(e.pointerId); if(!p) return;
+    pointers.delete(e.pointerId);
+    stage.classList.remove('dragging');
+    if(e.type==='pointerup'&&!multi&&!p.moved&&performance.now()-p.t<350) onTap(e.clientX,e.clientY);
+    if(pointers.size===0) multi=false;
+    pinch=null;
+  }
+  stage.addEventListener('pointerup',endPointer);
+  stage.addEventListener('pointercancel',endPointer);
+  stage.addEventListener('dragstart',e=>e.preventDefault());
+  function onTap(x,y){
+    const now=performance.now();
+    if(now-lastTap.t<320&&Math.hypot(x-lastTap.x,y-lastTap.y)<30){lastTap.t=0;toggleZoom(x,y);}
+    else lastTap={t:now,x,y};
+  }
+  stage.addEventListener('wheel',e=>{
+    e.preventDefault();
+    let dy=e.deltaY; if(e.deltaMode===1) dy*=16;
+    setZoom(scale*Math.exp(-dy*(e.ctrlKey?.01:.0016)),e.clientX,e.clientY);
+    apply();
+  },{passive:false});
+
+  /* ---- الأزرار والنقر على الخلفية ---- */
+  root.addEventListener('pointerdown',e=>{downOnBackdrop=e.target===root;});
+  root.addEventListener('click',e=>{
+    if(e.target===root){ if(downOnBackdrop) close(); return; }   // النقر خارج النافذة يغلقها
+    const b=e.target.closest('[data-act]'); if(!b) return;
+    if(b.getAttribute('aria-disabled')==='true') return;
+    const a=b.dataset.act;
+    if(a==='in') zoomBy(1.4,true);
+    else if(a==='out') zoomBy(1/1.4,true);
+    else if(a==='fit') reset(true);
+    else if(a==='expand') setExpanded(!expanded);
+    else if(a==='close') close();
+  });
+
+  /* ---- تكبير النافذة نفسها (اختياري) ---- */
+  function setExpanded(on){
+    expanded=on;
+    scale=1;tx=0;ty=0;apply(false);
+    root.classList.toggle('expanded',on);
+    btnExpand.classList.toggle('is-on',on);
+    btnExpand.setAttribute('aria-label',on?'تصغير النافذة':'تكبير النافذة');
+    btnExpand.title=on?'تصغير النافذة (F)':'تكبير النافذة (F)';
+    setTimeout(()=>{if(isOpen)apply();},340);   // إعادة الحساب بعد انتهاء الحركة
+  }
+  window.addEventListener('resize',()=>{if(isOpen)apply();});
+
+  /* ---- لوحة المفاتيح ---- */
+  document.addEventListener('keydown',e=>{
+    if(!isOpen) return;
+    if(e.key==='Escape'){e.preventDefault();close();return;}
+    if(e.key==='Tab'){
+      const f=[...root.querySelectorAll('button')];
+      const first=f[0], last=f[f.length-1], cur=document.activeElement;
+      if(!root.contains(cur)||(!e.shiftKey&&cur===last)){e.preventDefault();first.focus();}
+      else if(e.shiftKey&&cur===first){e.preventDefault();last.focus();}
+      return;
+    }
+    if(e.ctrlKey||e.metaKey||e.altKey) return;
+    const c=e.code, step=60;
+    if(c==='Equal'||c==='NumpadAdd'||e.key==='+'){e.preventDefault();zoomBy(1.4,true);}
+    else if(c==='Minus'||c==='NumpadSubtract'||e.key==='-'){e.preventDefault();zoomBy(1/1.4,true);}
+    else if(c==='Digit0'||c==='Numpad0'){e.preventDefault();reset(true);}
+    else if(c==='KeyF'){e.preventDefault();setExpanded(!expanded);}
+    else if(scale>1.001&&e.key.startsWith('Arrow')){
+      e.preventDefault();
+      if(e.key==='ArrowLeft') tx+=step; else if(e.key==='ArrowRight') tx-=step;
+      else if(e.key==='ArrowUp') ty+=step; else ty-=step;
+      apply(true);
+    }
+  });
+
+  /* ---- فتح وإغلاق ---- */
+  function lock(on){
+    document.documentElement.classList.toggle('rm-lock',on);
+    document.querySelectorAll('.hero,.shell').forEach(el=>{el.inert=on;});
+  }
+  function open(btn){
+    const src=btn.dataset.roadmap; if(!src) return;
+    clearTimeout(closeTimer);
+    const card=btn.closest('.book'), h=card&&card.querySelector('h3'), title=h?h.textContent.trim():'';
+    opener=btn;
+    bookEl.textContent=title;
+    root.setAttribute('aria-label','خريطة القراءة: '+title);
+    scale=1;tx=0;ty=0;maxScale=6;pointers.clear();multi=false;pinch=null;expanded=false;
+    root.classList.remove('expanded','error');root.classList.add('loading');
+    btnExpand.classList.remove('is-on');btnExpand.setAttribute('aria-label','تكبير النافذة');btnExpand.title='تكبير النافذة (F)';
+    img.classList.remove('smooth','ready');img.style.transform='';
+    img.alt='خريطة القراءة: '+title;
+    img.onload=()=>{
+      root.classList.remove('loading');
+      maxScale=Math.min(8,Math.max(4,img.naturalWidth/Math.max(1,img.offsetWidth)*2));
+      img.classList.add('ready');apply();
+    };
+    img.onerror=()=>{root.classList.remove('loading');root.classList.add('error');console.warn('تعذّر تحميل خريطة القراءة:',src);};
+    img.src=src;
+    lock(true);
+    isOpen=true;
+    root.classList.add('open');
+    apply();
+    btnClose.focus({preventScroll:true});
+  }
+  function close(){
+    if(!isOpen) return;
+    isOpen=false;
+    pointers.clear();stage.classList.remove('dragging');
+    root.classList.remove('open');
+    lock(false);
+    if(opener&&document.contains(opener)) opener.focus({preventScroll:true});
+    closeTimer=setTimeout(()=>{img.onload=img.onerror=null;img.removeAttribute('src');img.style.transform='';root.classList.remove('loading','error','expanded');},400);
+  }
+  catalog.addEventListener('click',e=>{
+    const b=e.target.closest('.rm-badge');
+    if(b) open(b);
+  });
+})();
 </script>
 </body>
 </html>
