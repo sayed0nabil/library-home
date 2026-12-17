@@ -116,72 +116,72 @@ html.ds-lock{overflow:hidden;scrollbar-gutter:stable}
 @media(max-height:520px){.ds-kicker{display:none}.ds-title h2{font-size:20px}}
 
 /* ===== لوحة الإدارة (خاصة بالمشرف) ===== */
-html.ad-lock{overflow:hidden;scrollbar-gutter:stable}
-.ad-fab{position:fixed;inset-block-end:18px;inset-inline-end:18px;z-index:20;display:inline-flex;align-items:center;gap:7px;padding:10px 16px 10px 14px;border:0;border-radius:999px;background:var(--green);color:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 10px 26px #173d3544;transition:transform .15s,box-shadow .18s,background .18s}
-.ad-fab:hover{background:var(--green2);transform:translateY(-1px)}
-.ad-fab:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.ad-fab[hidden]{display:none}
-.ad-fab svg{color:#f0d7a9}
-.ad{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:16px;visibility:hidden;opacity:0;background:#0a1a17b3;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);overscroll-behavior:contain;transition:opacity .25s ease,visibility 0s linear .25s}
-.ad.open{visibility:visible;opacity:1;transition-delay:0s,0s}
-.ad-card{position:relative;display:flex;flex-direction:column;width:min(720px,100%);max-height:min(100%,880px);background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:0 30px 80px #0a1a1766;overflow:hidden;opacity:0;transform:translateY(14px) scale(.95);transition:transform .22s cubic-bezier(.4,0,.6,1),opacity .2s ease}
-.ad.open .ad-card{opacity:1;transform:none;transition:transform .38s cubic-bezier(.2,.8,.2,1),opacity .28s ease}
-.ad-head{flex:none;display:flex;align-items:center;gap:10px;padding:13px 22px 12px 12px;background:linear-gradient(#fbfaf4,var(--paper));border-bottom:1px solid var(--line)}
-.ad-head .ds-title{flex:1;min-width:0}
-.ad-link{appearance:none;border:1px solid var(--line);background:#fff;color:var(--green2);font:inherit;font-size:13px;font-weight:600;padding:6px 13px;border-radius:999px;cursor:pointer;transition:background .18s,color .18s}
-.ad-link:hover{background:var(--soft);color:var(--green)}
-.ad-link:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.ad-link[hidden]{display:none}
-.ad-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:18px 24px 26px 22px;scrollbar-width:thin;scrollbar-color:#cfd8d2 transparent}
-.ad-lead{margin:0 0 14px;color:#59675f;font-size:14.5px;line-height:1.9}
-.ad-login{max-width:380px;margin:10px auto 6px}
-.ad-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 16px}
-.ad-field{display:flex;flex-direction:column;gap:6px;min-width:0}
-.ad-field.full{grid-column:1/-1}
-.ad-field>label,.ad-label{font-size:13px;font-weight:600;color:var(--green)}
-.ad-req{color:#b0563a;margin-inline-start:3px}
-.ad-input,.ad-textarea{width:100%;font:inherit;font-size:15px;color:var(--ink);background:#fff;border:1px solid #d9d5c8;border-radius:12px;padding:10px 13px;transition:border-color .18s,box-shadow .18s}
-.ad-textarea{resize:vertical;min-height:112px;line-height:1.9}
-.ad-input:focus,.ad-textarea:focus{outline:none;border-color:var(--green2);box-shadow:0 0 0 3px #285d4f22}
-.ad-input[aria-invalid=true],.ad-textarea[aria-invalid=true],.ad-cats[aria-invalid=true]{border-color:#c0614a;box-shadow:0 0 0 3px #c0614a1f}
-.ad-input[readonly]{background:#f4f2ea;color:var(--muted);cursor:default}
-.ad-ltr{direction:ltr;text-align:left}
-.ad-err{font-size:12.5px;color:#a8452c;line-height:1.6}
-.ad-err:empty{display:none}
-.ad-hint{font-size:12px;color:var(--muted);line-height:1.7}
-.ad-row{display:flex;gap:8px}
-.ad-row .ad-input{flex:1}
-.ad-cats{max-height:164px;overflow:auto;display:flex;flex-wrap:wrap;gap:7px;padding:10px;border:1px solid #d9d5c8;border-radius:12px;background:#fbfaf5}
-.ad-cat{position:relative;display:inline-block}
-.ad-cat input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.ad-cat span{display:inline-block;padding:5px 12px;border:1px solid #d3e0d7;background:#fff;border-radius:999px;font-size:13px;color:var(--green2);transition:background .15s,color .15s,border-color .15s}
-.ad-cat:hover span{border-color:var(--green2)}
-.ad-cat input:checked+span{background:var(--green);border-color:var(--green);color:#fff}
-.ad-cat input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
-.ad-cat[hidden]{display:none}
-.ad-cats-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.ad-cats-top .ad-input{max-width:200px;padding:6px 11px;font-size:13.5px}
-.ad-preview{position:relative;display:grid;place-items:center;min-height:112px;max-height:250px;border:1px dashed #cfcab9;border-radius:12px;background:#f7f5ee;overflow:hidden;color:var(--muted);font-size:13px;text-align:center;padding:10px}
-.ad-preview.has-img{border-style:solid;background:#ece9df;padding:0}
-.ad-preview img{display:block;max-width:100%;max-height:248px;object-fit:contain}
-.ad-preview img[hidden]{display:none}
-.ad-preview.has-img .ad-pv-msg{display:none}
-.ad-actions{display:flex;align-items:center;gap:12px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
-.ad-btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:130px;padding:11px 24px;border:0;border-radius:12px;background:var(--green);color:#fff;font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:background .18s,transform .12s,opacity .18s}
-.ad-btn:hover{background:var(--green2)}
-.ad-btn:active{transform:scale(.98)}
-.ad-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.ad-btn:disabled{opacity:.7;cursor:progress}
-.ad-btn.secondary{background:var(--soft);color:var(--green2);min-width:0;padding:10px 16px;font-size:13.5px}
-.ad-btn.secondary:hover{background:#dfeae3}
-.ad-spin{display:none;width:15px;height:15px;border-radius:50%;border:2px solid #ffffff55;border-top-color:#fff;animation:rmspin .7s linear infinite}
-.ad-btn.loading .ad-spin{display:inline-block}
-.ad-status{margin:0 0 16px;padding:11px 15px;border-radius:12px;font-size:14px;line-height:1.8}
-.ad-status[hidden]{display:none}
-.ad-status.ok{background:#e9f4ee;color:#1f5a43;border:1px solid #c6dfd0}
-.ad-status.err{background:#fbeeea;color:#8f3a25;border:1px solid #efcfc5}
-.ad form[hidden]{display:none}
-@media(max-width:560px){.ad{padding:10px}.ad-card{border-radius:18px}.ad-grid{grid-template-columns:1fr}.ad-body{padding:16px 16px 22px}.ad-cats-top{flex-wrap:wrap}.ad-cats-top .ad-input{max-width:none;width:100%}.ad-fab span{display:none}.ad-fab{padding:13px}}
+html.pnl-lock{overflow:hidden;scrollbar-gutter:stable}
+.pnl-fab{position:fixed;inset-block-end:18px;inset-inline-end:18px;z-index:20;display:inline-flex;align-items:center;gap:7px;padding:10px 16px 10px 14px;border:0;border-radius:999px;background:var(--green);color:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 10px 26px #173d3544;transition:transform .15s,box-shadow .18s,background .18s}
+.pnl-fab:hover{background:var(--green2);transform:translateY(-1px)}
+.pnl-fab:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.pnl-fab[hidden]{display:none}
+.pnl-fab svg{color:#f0d7a9}
+.pnl{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:16px;visibility:hidden;opacity:0;background:#0a1a17b3;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);overscroll-behavior:contain;transition:opacity .25s ease,visibility 0s linear .25s}
+.pnl.open{visibility:visible;opacity:1;transition-delay:0s,0s}
+.pnl-card{position:relative;display:flex;flex-direction:column;width:min(720px,100%);max-height:min(100%,880px);background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:0 30px 80px #0a1a1766;overflow:hidden;opacity:0;transform:translateY(14px) scale(.95);transition:transform .22s cubic-bezier(.4,0,.6,1),opacity .2s ease}
+.pnl.open .pnl-card{opacity:1;transform:none;transition:transform .38s cubic-bezier(.2,.8,.2,1),opacity .28s ease}
+.pnl-head{flex:none;display:flex;align-items:center;gap:10px;padding:13px 22px 12px 12px;background:linear-gradient(#fbfaf4,var(--paper));border-bottom:1px solid var(--line)}
+.pnl-head .ds-title{flex:1;min-width:0}
+.pnl-link{appearance:none;border:1px solid var(--line);background:#fff;color:var(--green2);font:inherit;font-size:13px;font-weight:600;padding:6px 13px;border-radius:999px;cursor:pointer;transition:background .18s,color .18s}
+.pnl-link:hover{background:var(--soft);color:var(--green)}
+.pnl-link:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.pnl-link[hidden]{display:none}
+.pnl-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:18px 24px 26px 22px;scrollbar-width:thin;scrollbar-color:#cfd8d2 transparent}
+.pnl-lead{margin:0 0 14px;color:#59675f;font-size:14.5px;line-height:1.9}
+.pnl-login{max-width:380px;margin:10px auto 6px}
+.pnl-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 16px}
+.pnl-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.pnl-field.full{grid-column:1/-1}
+.pnl-field>label,.pnl-label{font-size:13px;font-weight:600;color:var(--green)}
+.pnl-req{color:#b0563a;margin-inline-start:3px}
+.pnl-input,.pnl-textarea{width:100%;font:inherit;font-size:15px;color:var(--ink);background:#fff;border:1px solid #d9d5c8;border-radius:12px;padding:10px 13px;transition:border-color .18s,box-shadow .18s}
+.pnl-textarea{resize:vertical;min-height:112px;line-height:1.9}
+.pnl-input:focus,.pnl-textarea:focus{outline:none;border-color:var(--green2);box-shadow:0 0 0 3px #285d4f22}
+.pnl-input[aria-invalid=true],.pnl-textarea[aria-invalid=true],.pnl-cats[aria-invalid=true]{border-color:#c0614a;box-shadow:0 0 0 3px #c0614a1f}
+.pnl-input[readonly]{background:#f4f2ea;color:var(--muted);cursor:default}
+.pnl-ltr{direction:ltr;text-align:left}
+.pnl-err{font-size:12.5px;color:#a8452c;line-height:1.6}
+.pnl-err:empty{display:none}
+.pnl-hint{font-size:12px;color:var(--muted);line-height:1.7}
+.pnl-row{display:flex;gap:8px}
+.pnl-row .pnl-input{flex:1}
+.pnl-cats{max-height:164px;overflow:auto;display:flex;flex-wrap:wrap;gap:7px;padding:10px;border:1px solid #d9d5c8;border-radius:12px;background:#fbfaf5}
+.pnl-cat{position:relative;display:inline-block}
+.pnl-cat input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pnl-cat span{display:inline-block;padding:5px 12px;border:1px solid #d3e0d7;background:#fff;border-radius:999px;font-size:13px;color:var(--green2);transition:background .15s,color .15s,border-color .15s}
+.pnl-cat:hover span{border-color:var(--green2)}
+.pnl-cat input:checked+span{background:var(--green);border-color:var(--green);color:#fff}
+.pnl-cat input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+.pnl-cat[hidden]{display:none}
+.pnl-cats-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pnl-cats-top .pnl-input{max-width:200px;padding:6px 11px;font-size:13.5px}
+.pnl-preview{position:relative;display:grid;place-items:center;min-height:112px;max-height:250px;border:1px dashed #cfcab9;border-radius:12px;background:#f7f5ee;overflow:hidden;color:var(--muted);font-size:13px;text-align:center;padding:10px}
+.pnl-preview.has-img{border-style:solid;background:#ece9df;padding:0}
+.pnl-preview img{display:block;max-width:100%;max-height:248px;object-fit:contain}
+.pnl-preview img[hidden]{display:none}
+.pnl-preview.has-img .pnl-pv-msg{display:none}
+.pnl-actions{display:flex;align-items:center;gap:12px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.pnl-btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:130px;padding:11px 24px;border:0;border-radius:12px;background:var(--green);color:#fff;font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:background .18s,transform .12s,opacity .18s}
+.pnl-btn:hover{background:var(--green2)}
+.pnl-btn:active{transform:scale(.98)}
+.pnl-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.pnl-btn:disabled{opacity:.7;cursor:progress}
+.pnl-btn.secondary{background:var(--soft);color:var(--green2);min-width:0;padding:10px 16px;font-size:13.5px}
+.pnl-btn.secondary:hover{background:#dfeae3}
+.pnl-spin{display:none;width:15px;height:15px;border-radius:50%;border:2px solid #ffffff55;border-top-color:#fff;animation:rmspin .7s linear infinite}
+.pnl-btn.loading .pnl-spin{display:inline-block}
+.pnl-status{margin:0 0 16px;padding:11px 15px;border-radius:12px;font-size:14px;line-height:1.8}
+.pnl-status[hidden]{display:none}
+.pnl-status.ok{background:#e9f4ee;color:#1f5a43;border:1px solid #c6dfd0}
+.pnl-status.err{background:#fbeeea;color:#8f3a25;border:1px solid #efcfc5}
+.pnl form[hidden]{display:none}
+@media(max-width:560px){.pnl{padding:10px}.pnl-card{border-radius:18px}.pnl-grid{grid-template-columns:1fr}.pnl-body{padding:16px 16px 22px}.pnl-cats-top{flex-wrap:wrap}.pnl-cats-top .pnl-input{max-width:none;width:100%}.pnl-fab span{display:none}.pnl-fab{padding:13px}}
 
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
@@ -253,58 +253,58 @@ html.ad-lock{overflow:hidden;scrollbar-gutter:stable}
     <div class="ds-body" id="dsBody" tabindex="0" role="region" aria-labelledby="dsTitle"></div>
   </div>
 </div>
-<button type="button" class="ad-fab" id="adFab" hidden aria-label="إضافة كتاب جديد"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>إضافة كتاب</span></button>
-<div class="ad" id="ad" role="dialog" aria-modal="true" aria-labelledby="adTitle">
-  <div class="ad-card">
-    <div class="ad-head">
+<button type="button" class="pnl-fab" id="pnlFab" hidden aria-label="إضافة كتاب جديد"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>إضافة كتاب</span></button>
+<div class="pnl" id="pnl" role="dialog" aria-modal="true" aria-labelledby="pnlTitle">
+  <div class="pnl-card">
+    <div class="pnl-head">
       <div class="ds-title">
         <span class="ds-kicker"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>منطقة خاصة بالمشرف</span>
-        <h2 id="adTitle">لوحة الإدارة</h2>
+        <h2 id="pnlTitle">لوحة الإدارة</h2>
       </div>
-      <button type="button" class="ad-link" id="adLogout" hidden>تسجيل الخروج</button>
-      <button type="button" class="ds-close" id="adClose" aria-label="إغلاق" title="إغلاق (Esc)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <button type="button" class="pnl-link" id="pnlLogout" hidden>تسجيل الخروج</button>
+      <button type="button" class="ds-close" id="pnlClose" aria-label="إغلاق" title="إغلاق (Esc)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
-    <div class="ad-body" id="adBody">
-      <div class="ad-status" id="adStatus" role="status" aria-live="polite" hidden></div>
+    <div class="pnl-body" id="pnlBody">
+      <div class="pnl-status" id="pnlStatus" role="status" aria-live="polite" hidden></div>
 
-      <form class="ad-login" id="adLogin" novalidate hidden>
-        <p class="ad-lead">أدخل كلمة مرور المشرف للمتابعة.</p>
-        <div class="ad-field">
-          <label for="adPass">كلمة المرور</label>
-          <input class="ad-input ad-ltr" id="adPass" type="password" autocomplete="current-password" maxlength="200">
-          <small class="ad-err" id="adErr-login" role="alert"></small>
+      <form class="pnl-login" id="pnlLogin" novalidate hidden>
+        <p class="pnl-lead">أدخل كلمة مرور المشرف للمتابعة.</p>
+        <div class="pnl-field">
+          <label for="pnlPass">كلمة المرور</label>
+          <input class="pnl-input pnl-ltr" id="pnlPass" type="password" autocomplete="current-password" maxlength="200">
+          <small class="pnl-err" id="pnlErr-login" role="alert"></small>
         </div>
-        <div class="ad-actions" style="border:0;padding-top:0;margin-top:16px"><button type="submit" class="ad-btn" id="adLoginBtn" data-label="دخول"><span class="ad-spin"></span><span class="ad-btn-text">دخول</span></button></div>
+        <div class="pnl-actions" style="border:0;padding-top:0;margin-top:16px"><button type="submit" class="pnl-btn" id="pnlLoginBtn" data-label="دخول"><span class="pnl-spin"></span><span class="pnl-btn-text">دخول</span></button></div>
       </form>
 
-      <form id="adForm" novalidate hidden>
-        <div class="ad-grid">
-          <div class="ad-field"><label for="adName">اسم الكتاب<span class="ad-req">*</span></label><input class="ad-input" id="adName" type="text" maxlength="200" autocomplete="off"><small class="ad-err" id="adErr-name"></small></div>
-          <div class="ad-field"><label for="adAuthor">المؤلف<span class="ad-req">*</span></label><input class="ad-input" id="adAuthor" type="text" maxlength="200" autocomplete="off"><small class="ad-err" id="adErr-author"></small></div>
-          <div class="ad-field"><label for="adId">المعرّف (ID)</label><input class="ad-input ad-ltr" id="adId" type="text" value="يُنشأ تلقائيًا عند الحفظ" readonly tabindex="-1"><small class="ad-hint">يحدده النظام تلقائيًا ولا يتكرر.</small></div>
-          <div class="ad-field"><label for="adCount">عدد الترشيحات</label><input class="ad-input ad-ltr" id="adCount" type="number" min="0" max="100000" step="1" value="1" inputmode="numeric"><small class="ad-err" id="adErr-suggestionsCount"></small></div>
+      <form id="pnlForm" novalidate hidden>
+        <div class="pnl-grid">
+          <div class="pnl-field"><label for="pnlName">اسم الكتاب<span class="pnl-req">*</span></label><input class="pnl-input" id="pnlName" type="text" maxlength="200" autocomplete="off"><small class="pnl-err" id="pnlErr-name"></small></div>
+          <div class="pnl-field"><label for="pnlAuthor">المؤلف<span class="pnl-req">*</span></label><input class="pnl-input" id="pnlAuthor" type="text" maxlength="200" autocomplete="off"><small class="pnl-err" id="pnlErr-author"></small></div>
+          <div class="pnl-field"><label for="pnlId">المعرّف (ID)</label><input class="pnl-input pnl-ltr" id="pnlId" type="text" value="يُنشأ تلقائيًا عند الحفظ" readonly tabindex="-1"><small class="pnl-hint">يحدده النظام تلقائيًا ولا يتكرر.</small></div>
+          <div class="pnl-field"><label for="pnlCount">عدد الترشيحات</label><input class="pnl-input pnl-ltr" id="pnlCount" type="number" min="0" max="100000" step="1" value="1" inputmode="numeric"><small class="pnl-err" id="pnlErr-suggestionsCount"></small></div>
 
-          <div class="ad-field full">
-            <div class="ad-cats-top"><span class="ad-label" id="adCatsLabel">الأقسام<span class="ad-req">*</span> <small class="ad-hint" id="adCatCount">لم يتم اختيار قسم</small></span><input class="ad-input" id="adCatFilter" type="search" placeholder="ابحث عن قسم…" aria-label="ابحث في الأقسام" autocomplete="off"></div>
-            <div class="ad-cats" id="adCats" role="group" aria-labelledby="adCatsLabel"></div>
-            <small class="ad-err" id="adErr-categoryIds"></small>
+          <div class="pnl-field full">
+            <div class="pnl-cats-top"><span class="pnl-label" id="pnlCatsLabel">الأقسام<span class="pnl-req">*</span> <small class="pnl-hint" id="pnlCatCount">لم يتم اختيار قسم</small></span><input class="pnl-input" id="pnlCatFilter" type="search" placeholder="ابحث عن قسم…" aria-label="ابحث في الأقسام" autocomplete="off"></div>
+            <div class="pnl-cats" id="pnlCats" role="group" aria-labelledby="pnlCatsLabel"></div>
+            <small class="pnl-err" id="pnlErr-categoryIds"></small>
           </div>
-          <div class="ad-field full">
-            <label for="adNewCat">إنشاء قسم جديد</label>
-            <div class="ad-row"><input class="ad-input" id="adNewCat" type="text" maxlength="100" placeholder="اسم القسم الجديد" autocomplete="off"><button type="button" class="ad-btn secondary" id="adAddCat" data-label="إضافة القسم"><span class="ad-spin"></span><span class="ad-btn-text">إضافة القسم</span></button></div>
-            <small class="ad-err" id="adErr-newCat"></small>
+          <div class="pnl-field full">
+            <label for="pnlNewCat">إنشاء قسم جديد</label>
+            <div class="pnl-row"><input class="pnl-input" id="pnlNewCat" type="text" maxlength="100" placeholder="اسم القسم الجديد" autocomplete="off"><button type="button" class="pnl-btn secondary" id="pnlAddCat" data-label="إضافة القسم"><span class="pnl-spin"></span><span class="pnl-btn-text">إضافة القسم</span></button></div>
+            <small class="pnl-err" id="pnlErr-newCat"></small>
           </div>
 
-          <div class="ad-field full"><label for="adDesc">نبذة عن الكتاب</label><textarea class="ad-textarea" id="adDesc" maxlength="10000"></textarea><small class="ad-hint">كل سطر جديد يظهر كفقرة مستقلة. اتركها فارغة إن لم تتوفر نبذة.</small><small class="ad-err" id="adErr-description"></small></div>
-          <div class="ad-field full"><label for="adNotes">ملاحظة قصيرة (اختياري)</label><input class="ad-input" id="adNotes" type="text" maxlength="1000" autocomplete="off"><small class="ad-err" id="adErr-notes"></small></div>
-          <div class="ad-field full">
-            <label for="adUrl">رابط صورة خريطة القراءة</label>
-            <input class="ad-input ad-ltr" id="adUrl" type="url" placeholder="https://example.com/roadmap.png" autocomplete="off" inputmode="url">
-            <small class="ad-err" id="adErr-roadmapImage"></small>
-            <div class="ad-preview" id="adPreview"><span class="ad-pv-msg" id="adPvMsg">ستظهر معاينة الخريطة هنا</span><img id="adPvImg" alt="معاينة خريطة القراءة" hidden referrerpolicy="no-referrer"></div>
+          <div class="pnl-field full"><label for="pnlDesc">نبذة عن الكتاب</label><textarea class="pnl-textarea" id="pnlDesc" maxlength="10000"></textarea><small class="pnl-hint">كل سطر جديد يظهر كفقرة مستقلة. اتركها فارغة إن لم تتوفر نبذة.</small><small class="pnl-err" id="pnlErr-description"></small></div>
+          <div class="pnl-field full"><label for="pnlNotes">ملاحظة قصيرة (اختياري)</label><input class="pnl-input" id="pnlNotes" type="text" maxlength="1000" autocomplete="off"><small class="pnl-err" id="pnlErr-notes"></small></div>
+          <div class="pnl-field full">
+            <label for="pnlUrl">رابط صورة خريطة القراءة</label>
+            <input class="pnl-input pnl-ltr" id="pnlUrl" type="url" placeholder="https://example.com/roadmap.png" autocomplete="off" inputmode="url">
+            <small class="pnl-err" id="pnlErr-roadmapImage"></small>
+            <div class="pnl-preview" id="pnlPreview"><span class="pnl-pv-msg" id="pnlPvMsg">ستظهر معاينة الخريطة هنا</span><img id="pnlPvImg" alt="معاينة خريطة القراءة" hidden referrerpolicy="no-referrer"></div>
           </div>
         </div>
-        <div class="ad-actions"><button type="submit" class="ad-btn" id="adSave" data-label="حفظ الكتاب"><span class="ad-spin"></span><span class="ad-btn-text">حفظ الكتاب</span></button><small class="ad-hint">يُحفظ الكتاب في قاعدة البيانات ويظهر في الموقع فورًا.</small></div>
+        <div class="pnl-actions"><button type="submit" class="pnl-btn" id="pnlSave" data-label="حفظ الكتاب"><span class="pnl-spin"></span><span class="pnl-btn-text">حفظ الكتاب</span></button><small class="pnl-hint">يُحفظ الكتاب في قاعدة البيانات ويظهر في الموقع فورًا.</small></div>
       </form>
     </div>
   </div>
@@ -732,11 +732,11 @@ loadData();
 /* ===== لوحة الإدارة: تسجيل الدخول وإضافة كتاب (تعمل مع /api فقط) ===== */
 (function(){
   const $=id=>document.getElementById(id);
-  const root=$('ad'), body=$('adBody'), statusEl=$('adStatus'), loginForm=$('adLogin'), form=$('adForm');
-  const passIn=$('adPass'), loginBtn=$('adLoginBtn'), logoutBtn=$('adLogout'), closeBtn=$('adClose'), fab=$('adFab');
-  const f={name:$('adName'),author:$('adAuthor'),count:$('adCount'),desc:$('adDesc'),notes:$('adNotes'),url:$('adUrl')};
-  const catsBox=$('adCats'), catFilter=$('adCatFilter'), catCount=$('adCatCount'), newCat=$('adNewCat'), addCatBtn=$('adAddCat'), saveBtn=$('adSave');
-  const pv=$('adPreview'), pvImg=$('adPvImg'), pvMsg=$('adPvMsg');
+  const root=$('pnl'), body=$('pnlBody'), statusEl=$('pnlStatus'), loginForm=$('pnlLogin'), form=$('pnlForm');
+  const passIn=$('pnlPass'), loginBtn=$('pnlLoginBtn'), logoutBtn=$('pnlLogout'), closeBtn=$('pnlClose'), fab=$('pnlFab');
+  const f={name:$('pnlName'),author:$('pnlAuthor'),count:$('pnlCount'),desc:$('pnlDesc'),notes:$('pnlNotes'),url:$('pnlUrl')};
+  const catsBox=$('pnlCats'), catFilter=$('pnlCatFilter'), catCount=$('pnlCatCount'), newCat=$('pnlNewCat'), addCatBtn=$('pnlAddCat'), saveBtn=$('pnlSave');
+  const pv=$('pnlPreview'), pvImg=$('pnlPvImg'), pvMsg=$('pnlPvMsg');
   const FIELD={name:f.name,author:f.author,suggestionsCount:f.count,description:f.desc,notes:f.notes,roadmapImage:f.url,categoryIds:catsBox,newCat:newCat,login:passIn};
   const selectedCats=new Set();
   let csrf='', authed=false, isOpen=false, busy=false, opener=null, downOnBackdrop=false, sessionReady=null;
@@ -759,17 +759,17 @@ loadData();
   }
 
   /* ---- رسائل وأخطاء الحقول ---- */
-  function showStatus(kind,text){statusEl.hidden=false;statusEl.className='ad-status '+kind;statusEl.textContent=text;body.scrollTop=0;}
+  function showStatus(kind,text){statusEl.hidden=false;statusEl.className='pnl-status '+kind;statusEl.textContent=text;body.scrollTop=0;}
   function hideStatus(){statusEl.hidden=true;statusEl.textContent='';}
   function setErr(field,msg){
-    const el=$('adErr-'+field);if(el)el.textContent=msg||'';
+    const el=$('pnlErr-'+field);if(el)el.textContent=msg||'';
     const inp=FIELD[field];if(inp){if(msg)inp.setAttribute('aria-invalid','true');else inp.removeAttribute('aria-invalid');}
   }
   function clearErrs(){Object.keys(FIELD).forEach(k=>setErr(k,''));}
   Object.entries(FIELD).forEach(([k,el])=>{if(el!==catsBox)el.addEventListener('input',()=>setErr(k,''));});
   function setBusy(on,btn){
     busy=on;btn=btn||saveBtn;btn.disabled=on;btn.classList.toggle('loading',on);
-    btn.querySelector('.ad-btn-text').textContent=on?'جارٍ المعالجة…':btn.dataset.label;
+    btn.querySelector('.pnl-btn-text').textContent=on?'جارٍ المعالجة…':btn.dataset.label;
   }
 
   /* ---- الأقسام ---- */
@@ -778,7 +778,7 @@ loadData();
   function renderCats(){
     catsBox.textContent='';
     DATA.filter(s=>s.id).forEach(s=>{
-      const l=document.createElement('label');l.className='ad-cat';
+      const l=document.createElement('label');l.className='pnl-cat';
       const i=document.createElement('input');i.type='checkbox';i.value=s.id;i.checked=selectedCats.has(s.id);
       const t=document.createElement('span');t.textContent=s.category;
       i.addEventListener('change',()=>{if(i.checked)selectedCats.add(s.id);else selectedCats.delete(s.id);updateCatCount();setErr('categoryIds','');});
@@ -903,7 +903,7 @@ loadData();
     loginForm.hidden=v!=='login';form.hidden=v!=='panel';logoutBtn.hidden=v!=='panel';
   }
   function lock(on){
-    document.documentElement.classList.toggle('ad-lock',on);
+    document.documentElement.classList.toggle('pnl-lock',on);
     document.querySelectorAll('.hero,.shell').forEach(el=>{el.inert=on;});
   }
   async function openAdmin(){
@@ -941,7 +941,8 @@ loadData();
 
   // الدخول إلى اللوحة: افتح الرابط  /#admin  (أو الزر العائم بعد تسجيل الدخول)
   sessionReady=checkSession();
-  if(location.hash==='#admin')openAdmin();
+  const auto=()=>{if(location.hash==='#admin')openAdmin();};
+  if(document.readyState==='complete')auto();else window.addEventListener('load',auto,{once:true});
 })();
 </script>
 </body>
