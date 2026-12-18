@@ -183,11 +183,21 @@ html.pnl-lock{overflow:hidden;scrollbar-gutter:stable}
 .pnl form[hidden]{display:none}
 @media(max-width:560px){.pnl{padding:10px}.pnl-card{border-radius:18px}.pnl-grid{grid-template-columns:1fr}.pnl-body{padding:16px 16px 22px}.pnl-cats-top{flex-wrap:wrap}.pnl-cats-top .pnl-input{max-width:none;width:100%}.pnl-fab span{display:none}.pnl-fab{padding:13px}}
 
+/* ===== زر دخول المشرف (في زاوية الهيدر) ===== */
+.staff-link{position:absolute;top:20px;inset-inline-end:max(22px,calc((100vw - 1180px)/2));z-index:2;display:inline-flex;align-items:center;gap:8px;padding:7px 15px 7px 13px;border:1px solid #ffffff30;border-radius:999px;background:#ffffff14;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#f4ede0;font-size:13px;font-weight:600;line-height:1.6;text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s,transform .15s,box-shadow .2s}
+.staff-link svg{flex:none;color:#e2c58f;transition:transform .25s}
+.staff-link:hover{background:#ffffff26;border-color:#e2c58f88;box-shadow:0 8px 22px #0a1a1740;transform:translateY(-1px)}
+.staff-link:hover svg{transform:rotate(-8deg) scale(1.08)}
+.staff-link:active{transform:translateY(0) scale(.98)}
+.staff-link:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(max-width:560px){.staff-link{top:14px;inset-inline-end:14px;padding:6px 12px 6px 10px;font-size:12px;gap:6px}}
+
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
 <header class="hero">
+  <a class="staff-link" id="staffLink" href="#admin" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span id="staffText">دخول المشرف</span></a>
   <div class="eyebrow">دليل معرفي للقراءة والاطلاع</div>
   <h1>مكتبة الترشيحات</h1>
   <p>فهرس منظم للكتب المقترحة في مجالات العلم والمعرفة، مع أسماء المؤلفين وعدد الترشيحات والملاحظات الواردة مع كل كتاب.</p>
@@ -738,6 +748,9 @@ loadData();
   const catsBox=$('pnlCats'), catFilter=$('pnlCatFilter'), catCount=$('pnlCatCount'), newCat=$('pnlNewCat'), addCatBtn=$('pnlAddCat'), saveBtn=$('pnlSave');
   const pv=$('pnlPreview'), pvImg=$('pnlPvImg'), pvMsg=$('pnlPvMsg');
   const FIELD={name:f.name,author:f.author,suggestionsCount:f.count,description:f.desc,notes:f.notes,roadmapImage:f.url,categoryIds:catsBox,newCat:newCat,login:passIn};
+  const staff=$('staffLink'), staffText=$('staffText');
+  const syncStaff=()=>{staffText.textContent=authed?'لوحة الإدارة':'دخول المشرف';};
+  staff.addEventListener('click',e=>{e.preventDefault();openAdmin(staff);});
   const selectedCats=new Set();
   let csrf='', authed=false, isOpen=false, busy=false, opener=null, downOnBackdrop=false, sessionReady=null;
 
@@ -755,7 +768,7 @@ loadData();
   async function checkSession(){
     try{const d=await api('/api/session');authed=!!d.authenticated;csrf=authed?d.csrfToken:'';}
     catch(_){authed=false;csrf='';}
-    fab.hidden=!authed;
+    fab.hidden=!authed;syncStaff();
   }
 
   /* ---- رسائل وأخطاء الحقول ---- */
@@ -840,7 +853,7 @@ loadData();
     form.reset();selectedCats.clear();catFilter.value='';clearErrs();renderCats();updatePreview();
   }
   function authLost(msg){
-    authed=false;csrf='';fab.hidden=true;showView('login');showStatus('err',msg);
+    authed=false;csrf='';fab.hidden=true;syncStaff();showView('login');showStatus('err',msg);
   }
   // map: يحوّل أسماء حقول الخادم إلى حقول الواجهة (مثلًا name في /api/categories هو حقل «قسم جديد»)
   async function handleError(err,fallbackField,map){
@@ -886,7 +899,7 @@ loadData();
     setBusy(true,loginBtn);
     try{
       const d=await api('/api/login',{method:'POST',body:{password:pw}});
-      authed=true;csrf=d.csrfToken;passIn.value='';fab.hidden=false;
+      authed=true;csrf=d.csrfToken;passIn.value='';fab.hidden=false;syncStaff();
       showView('panel');renderCats();f.name.focus();
     }catch(err){setErr('login',err.message);passIn.focus();passIn.select();}
     finally{setBusy(false,loginBtn);}
@@ -895,7 +908,7 @@ loadData();
     if(busy)return;
     try{await api('/api/logout',{method:'POST'});}
     catch(err){if(err.status!==401){showStatus('err',err.message);return;}}
-    authed=false;csrf='';fab.hidden=true;resetForm();close();
+    authed=false;csrf='';fab.hidden=true;syncStaff();resetForm();close();
   });
 
   /* ---- العرض والإغلاق ---- */
@@ -906,10 +919,10 @@ loadData();
     document.documentElement.classList.toggle('pnl-lock',on);
     document.querySelectorAll('.hero,.shell').forEach(el=>{el.inert=on;});
   }
-  async function openAdmin(){
+  async function openAdmin(from){
     if(isOpen)return;
     if(sessionReady)await sessionReady;
-    opener=document.activeElement;
+    opener=(from instanceof Element)?from:document.activeElement;   // العنصر الذي يعود إليه التركيز عند الإغلاق
     hideStatus();clearErrs();
     showView(authed?'panel':'login');
     if(authed){renderCats();updatePreview();}
@@ -923,7 +936,7 @@ loadData();
     if(opener&&opener!==document.body&&document.contains(opener))opener.focus({preventScroll:true});
   }
   closeBtn.addEventListener('click',close);
-  fab.addEventListener('click',openAdmin);
+  fab.addEventListener('click',()=>openAdmin(fab));
   root.addEventListener('pointerdown',e=>{downOnBackdrop=e.target===root;});
   root.addEventListener('click',e=>{if(e.target===root&&downOnBackdrop)close();});
   document.addEventListener('keydown',e=>{
