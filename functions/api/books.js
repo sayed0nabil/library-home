@@ -9,10 +9,19 @@ import { toBook, readBookInput, validateBook, assertCategoriesExist, duplicateEr
 
 async function listBooks(env) {
   const db = requireDb(env);
-  const { results } = await db
-    .prepare('SELECT id, name, author, suggestions_count, description, roadmap_image, notes FROM books ORDER BY rowid')
-    .all();
-  return json({ books: results.map(toBook) });
+  let rows;
+  try {
+    ({ results: rows } = await db
+      .prepare('SELECT id, name, author, suggestions_count, description, roadmap_image, roadmap_text, notes FROM books ORDER BY rowid')
+      .all());
+  } catch (e) {
+    // The new code was deployed BEFORE migration 001 was run: keep the public website working.
+    if (!/no such column.*roadmap_text/i.test(String(e && e.message))) throw e;
+    ({ results: rows } = await db
+      .prepare('SELECT id, name, author, suggestions_count, description, roadmap_image, notes FROM books ORDER BY rowid')
+      .all());
+  }
+  return json({ books: rows.map(toBook) });
 }
 
 async function createBook(request, env) {
@@ -32,6 +41,7 @@ async function createBook(request, env) {
   let uploaded = null;
   if (image) uploaded = await putImage(env, image);
   const roadmapImage = uploaded ? uploaded.url : book.roadmapImage || '';
+  const roadmapText = book.roadmapText || '';
 
   let saved = false;
   try {
@@ -40,8 +50,8 @@ async function createBook(request, env) {
       // One atomic batch: either the book and ALL its category links are saved, or nothing is.
       const statements = [
         db
-          .prepare('INSERT INTO books (id, name, author, suggestions_count, description, roadmap_image, notes) VALUES (?, ?, ?, ?, ?, ?, ?)')
-          .bind(id, book.name, book.author, book.suggestionsCount, book.description, roadmapImage, book.notes),
+          .prepare('INSERT INTO books (id, name, author, suggestions_count, description, roadmap_image, roadmap_text, notes) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
+          .bind(id, book.name, book.author, book.suggestionsCount, book.description, roadmapImage, roadmapText, book.notes),
         ...book.categoryIds.map((cid) =>
           db
             .prepare('INSERT INTO book_categories (book_id, category_id, position) VALUES (?, ?, (SELECT COALESCE(MAX(position), 0) + 1 FROM book_categories WHERE category_id = ?))')
@@ -51,7 +61,7 @@ async function createBook(request, env) {
       try {
         await db.batch(statements);
         saved = true;
-        return json({ book: { id, name: book.name, author: book.author, suggestionsCount: book.suggestionsCount, description: book.description, roadmapImage, notes: book.notes, categoryIds: book.categoryIds } }, 201);
+        return json({ book: { id, name: book.name, author: book.author, suggestionsCount: book.suggestionsCount, description: book.description, roadmapImage, roadmapText, notes: book.notes, categoryIds: book.categoryIds } }, 201);
       } catch (e) {
         if (!isConstraintError(e)) throw e;
         if (/books\.name|books\.author|ux_books_name_author/i.test(e.message)) throw duplicateError();

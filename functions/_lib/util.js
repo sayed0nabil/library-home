@@ -34,6 +34,9 @@ export function handle(fn) {
       if (/no such table/i.test(msg)) {
         return json({ error: 'جداول قاعدة البيانات غير موجودة بعد. شغّل ملف schema.sql ثم seed.sql من لوحة Cloudflare.' }, 500);
       }
+      if (/roadmap_text/i.test(msg) && /no such column|no column named/i.test(msg)) {
+        return json({ error: 'عمود خريطة القراءة النصية غير موجود بعد. شغّل ملف الترحيل 001-add-roadmap-text.sql من لوحة Cloudflare (D1 → Console) ثم أعد المحاولة.' }, 500);
+      }
       return json({ error: 'حدث خطأ غير متوقع في الخادم' }, 500);
     }
   };

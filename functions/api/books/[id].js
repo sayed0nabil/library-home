@@ -14,7 +14,7 @@ async function updateBook(request, env, id) {
   await requireAdmin(request, env);
   if (!/^[A-Za-z0-9_-]{1,100}$/.test(id)) throw new HttpError(404, 'الكتاب غير موجود');
 
-  const current = await db.prepare('SELECT id, roadmap_image FROM books WHERE id = ?').bind(id).first();
+  const current = await db.prepare('SELECT id, roadmap_image, roadmap_text FROM books WHERE id = ?').bind(id).first();
   if (!current) throw new HttpError(404, 'الكتاب غير موجود');
 
   const input = await readBookInput(request, env);
@@ -28,6 +28,7 @@ async function updateBook(request, env, id) {
   // The new image is written to R2 only after every check passed.
   let uploaded = null;
   if (image) uploaded = await putImage(env, image);
+  const roadmapText = book.roadmapText === undefined ? current.roadmap_text : book.roadmapText; // not sent = keep, '' = clear
   let roadmapImage = current.roadmap_image; // default: keep the current image
   if (uploaded) roadmapImage = uploaded.url;
   else if (input.removeRoadmap) roadmapImage = '';
@@ -40,8 +41,8 @@ async function updateBook(request, env, id) {
     // One atomic batch: the book fields and its category links change together, or not at all.
     await db.batch([
       db
-        .prepare('UPDATE books SET name = ?, author = ?, suggestions_count = ?, description = ?, roadmap_image = ?, notes = ? WHERE id = ?')
-        .bind(book.name, book.author, book.suggestionsCount, book.description, roadmapImage, book.notes, id),
+        .prepare('UPDATE books SET name = ?, author = ?, suggestions_count = ?, description = ?, roadmap_image = ?, roadmap_text = ?, notes = ? WHERE id = ?')
+        .bind(book.name, book.author, book.suggestionsCount, book.description, roadmapImage, roadmapText, book.notes, id),
       db.prepare(`DELETE FROM book_categories WHERE book_id = ? AND category_id NOT IN (${marks})`).bind(id, ...keep),
       ...keep.map((cid) =>
         db
@@ -64,9 +65,9 @@ async function updateBook(request, env, id) {
     const result = await deleteOwnedImage(env, db, current.roadmap_image);
     if (result.reason === 'delete-failed') warnings.push('تم حفظ الكتاب، لكن تعذّر حذف الصورة القديمة من التخزين.');
   }
-  const row = await db.prepare('SELECT id, name, author, suggestions_count, description, roadmap_image, notes FROM books WHERE id = ?').bind(id).first();
+  const row = await db.prepare('SELECT id, name, author, suggestions_count, description, roadmap_image, roadmap_text, notes FROM books WHERE id = ?').bind(id).first();
   return json({
-    book: { id: row.id, name: row.name, author: row.author, suggestionsCount: row.suggestions_count, description: row.description, roadmapImage: row.roadmap_image, notes: row.notes, categoryIds: book.categoryIds },
+    book: { id: row.id, name: row.name, author: row.author, suggestionsCount: row.suggestions_count, description: row.description, roadmapImage: row.roadmap_image, roadmapText: row.roadmap_text, notes: row.notes, categoryIds: book.categoryIds },
     warnings,
   });
 }

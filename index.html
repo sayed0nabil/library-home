@@ -235,6 +235,23 @@ html.pnl-lock{overflow:hidden;scrollbar-gutter:stable}
 .pnl-btn.danger{color:#8f3a25;background:#fbeeea}
 .pnl-btn.danger:hover{background:#f6dfd8}
 @media(max-width:560px){.pnl-rminfo{flex-direction:column;align-items:stretch}.pnl-rmbtns .pnl-btn{flex:1}.pnl-rmview{min-height:130px}}
+/* ===== خريطة القراءة النصية + اختيار الصيغة داخل نافذة الخريطة ===== */
+.rm-tabs{flex:none;display:flex;gap:4px;padding:4px;margin:10px 14px 0;border:1px solid var(--line);border-radius:13px;background:#f4f2ea}
+.rm-tabs[hidden]{display:none}
+.rm-tab{flex:1;appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:9px;padding:8px 12px;background:transparent;color:var(--green2);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;transition:background .18s,color .18s,box-shadow .18s}
+.rm-tab svg{flex:none;color:#9a7536}
+.rm-tab:hover{background:#ffffffa6}
+.rm-tab.on{background:#fff;color:var(--green);box-shadow:0 2px 8px #173d3520}
+.rm-tab:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.rm-text{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#cfd8d2 transparent;padding:20px 26px 28px 22px;direction:rtl;text-align:right}
+.rm-text[hidden]{display:none}
+.rm-text:focus-visible{outline:2px solid var(--gold);outline-offset:-4px;border-radius:0 0 18px 18px}
+.rm-text p{margin:0 0 1.1em;font-family:Amiri,serif;font-size:19px;line-height:2.1;color:#26332e;text-align:right;white-space:pre-wrap;overflow-wrap:anywhere}
+.rm-text p:last-child{margin-bottom:0}
+.rm.text-mode .rm-card{width:min(640px,100%);max-height:min(100%,720px)}
+.rm.text-mode .rm-view,.rm.text-mode #rmExpand{display:none}
+@media(max-width:560px){.rm-tabs{margin:8px 10px 0}.rm-text{padding:16px 18px 24px 16px}.rm-text p{font-size:18px;line-height:2.05}}
+
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
@@ -281,6 +298,11 @@ html.pnl-lock{overflow:hidden;scrollbar-gutter:stable}
         </button>
       </div>
     </div>
+    <div class="rm-tabs" id="rmTabs" role="tablist" aria-label="صيغة خريطة القراءة" hidden>
+      <button type="button" role="tab" class="rm-tab" id="rmTabText" data-fmt="text" aria-selected="false"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 6h14M5 10h14M5 14h9M5 18h12"/></svg>خريطة نصية</button>
+      <button type="button" role="tab" class="rm-tab on" id="rmTabImage" data-fmt="image" aria-selected="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.4"/><path d="m4 17 5-4 4 3 3-2 4 3"/></svg>خريطة مصورة</button>
+    </div>
+    <div class="rm-text" id="rmText" hidden tabindex="0" role="region" aria-label="نص خريطة القراءة"></div>
     <div class="rm-view" id="rmStage">
       <img class="rm-img" id="rmImg" alt="خريطة القراءة" draggable="false" decoding="async">
       <div class="rm-spin" aria-hidden="true"></div>
@@ -359,6 +381,7 @@ html.pnl-lock{overflow:hidden;scrollbar-gutter:stable}
           </div>
 
           <div class="pnl-field full"><label for="pnlDesc">نبذة عن الكتاب</label><textarea class="pnl-textarea" id="pnlDesc" maxlength="10000"></textarea><small class="pnl-hint">كل سطر جديد يظهر كفقرة مستقلة. اتركها فارغة إن لم تتوفر نبذة.</small><small class="pnl-err" id="pnlErr-description"></small></div>
+          <div class="pnl-field full"><label for="pnlRt">خريطة القراءة (نصية)</label><textarea class="pnl-textarea" id="pnlRt" rows="7" maxlength="20000" placeholder="اكتب خطوات القراءة أو مراحلها أو ترتيب الفصول أو أي تعليمات للقارئ.&#10;مثال:&#10;المرحلة الأولى: ابدأ بالمقدمة والفصل الأول.&#10;المرحلة الثانية: انتقل إلى الباب الثاني ودوّن الملاحظات.&#10;&#10;اترك سطرًا فارغًا بين الفقرات."></textarea><small class="pnl-hint">اختياري. تُحفظ الأسطر والمسافات كما كتبتها، والسطر الفارغ يفصل بين الفقرات. تظهر للزائر باسم «خريطة نصية».</small><small class="pnl-err" id="pnlErr-roadmapText"></small></div>
           <div class="pnl-field full"><label for="pnlNotes">ملاحظة قصيرة (اختياري)</label><input class="pnl-input" id="pnlNotes" type="text" maxlength="1000" autocomplete="off"><small class="pnl-err" id="pnlErr-notes"></small></div>
           <div class="pnl-field full" id="pnlRmField">
             <span class="pnl-label" id="pnlRmLabel">صورة خريطة القراءة</span>
@@ -404,7 +427,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 
 const RM_ICON='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2"/><path d="M8 19h7.5a3.5 3.5 0 0 0 0-7h-7a3.5 3.5 0 0 1 0-7h7" stroke-dasharray="2 2.6"/><path d="M18 2.5a2.6 2.6 0 0 1 2.6 2.6c0 2-2.6 4.4-2.6 4.4s-2.6-2.4-2.6-4.4A2.6 2.6 0 0 1 18 2.5z"/></svg>';
 // زر "خريطة القراءة" يظهر فقط إذا كان للكتاب roadmapImage غير فارغ
-const roadmapBadge=b=>b.roadmap?`<button type="button" class="rm-badge" data-roadmap="${esc(b.roadmap)}" aria-haspopup="dialog" aria-label="عرض خريطة القراءة لكتاب ${esc(b.title)}">${RM_ICON}<span>خريطة القراءة</span></button>`:'';
+const roadmapBadge=b=>(b.roadmap||b.roadmapText)?`<button type="button" class="rm-badge" data-roadmap="${esc(b.roadmap)}" data-roadmap-text="${esc(b.roadmapText)}" aria-haspopup="dialog" aria-label="عرض خريطة القراءة لكتاب ${esc(b.title)}">${RM_ICON}<span>خريطة القراءة</span></button>`:'';
 const DS_ICON='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg>';
 // زر "نبذة عن الكتاب" يظهر فقط إذا كان للكتاب description غير فارغ في books.json
 const descBadge=b=>b.description?`<button type="button" class="ds-badge" data-description="${esc(b.description)}" aria-haspopup="dialog" aria-label="عرض نبذة عن كتاب ${esc(b.title)}">${DS_ICON}<span>نبذة عن الكتاب</span></button>`:'';
@@ -432,7 +455,8 @@ function adapt(json){
         count:Number(m.suggestionsCount)||0,
         notes:m.notes?String(m.notes):'',
         description:typeof m.description==='string'?m.description.trim():'',
-        roadmap:typeof m.roadmapImage==='string'?m.roadmapImage.trim():''
+        roadmap:typeof m.roadmapImage==='string'?m.roadmapImage.trim():'',
+        roadmapText:typeof m.roadmapText==='string'?m.roadmapText:''   // النص كما حُفظ تمامًا
       };
     }).filter(Boolean);
     const notes=Array.isArray(c.notes)?c.notes:(c.notes?[c.notes]:[]);
@@ -548,6 +572,8 @@ loadData();
   const btnOut=document.getElementById('rmOut');
   const btnExpand=document.getElementById('rmExpand');
   const btnClose=document.getElementById('rmClose');
+  const tabsEl=document.getElementById('rmTabs'), tabText=document.getElementById('rmTabText'), tabImage=document.getElementById('rmTabImage'), textEl=document.getElementById('rmText');
+  let fmt='image', imgStarted=false, currentSrc='';   // الصيغة المعروضة: image | text
   const MIN=1, DOUBLE=2.5;
   let scale=1, tx=0, ty=0, maxScale=6;
   let isOpen=false, expanded=false, opener=null, closeTimer=0, multi=false, pinch=null, downOnBackdrop=false;
@@ -585,6 +611,7 @@ loadData();
 
   /* ---- المؤشر: سحب، قرص بإصبعين، نقر مزدوج ---- */
   stage.addEventListener('pointerdown',e=>{
+    if(e.target.closest('.rm-zoom')) return;   // أزرار التكبير داخل منطقة الصورة: لا تلتقط المؤشر وإلا لا تصل إليها النقرة
     if(e.pointerType==='mouse'&&e.button!==0) return;
     try{stage.setPointerCapture(e.pointerId);}catch(_){}
     pointers.set(e.pointerId,{x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,t:performance.now(),moved:false});
@@ -635,6 +662,7 @@ loadData();
   root.addEventListener('pointerdown',e=>{downOnBackdrop=e.target===root;});
   root.addEventListener('click',e=>{
     if(e.target===root){ if(downOnBackdrop) close(); return; }   // النقر خارج النافذة يغلقها
+    const tab=e.target.closest('[data-fmt]'); if(tab){setFormat(tab.dataset.fmt);return;}   // خريطة نصية / مصورة
     const b=e.target.closest('[data-act]'); if(!b) return;
     if(b.getAttribute('aria-disabled')==='true') return;
     const a=b.dataset.act;
@@ -655,20 +683,33 @@ loadData();
     btnExpand.title=on?'تصغير النافذة (F)':'تكبير النافذة (F)';
     setTimeout(()=>{if(isOpen)apply();},340);   // إعادة الحساب بعد انتهاء الحركة
   }
-  window.addEventListener('resize',()=>{if(isOpen)apply();});
+  window.addEventListener('resize',()=>{if(isOpen&&fmt==='image')apply();});
 
   /* ---- لوحة المفاتيح ---- */
   document.addEventListener('keydown',e=>{
     if(!isOpen) return;
     if(e.key==='Escape'){e.preventDefault();close();return;}
     if(e.key==='Tab'){
-      const f=[...root.querySelectorAll('button')];
+      const f=[...root.querySelectorAll('button')].filter(b=>!b.closest('[hidden]')&&b.getClientRects().length);
+      if(!f.length)return;
       const first=f[0], last=f[f.length-1], cur=document.activeElement;
       if(!root.contains(cur)||(!e.shiftKey&&cur===last)){e.preventDefault();first.focus();}
       else if(e.shiftKey&&cur===first){e.preventDefault();last.focus();}
       return;
     }
     if(e.ctrlKey||e.metaKey||e.altKey) return;
+    if(fmt!=='image'){   // عرض النص: التمرير بلوحة المفاتيح، ولا اختصارات تكبير
+      if(!textEl.contains(document.activeElement)){
+        const page=textEl.clientHeight*.9;
+        if(e.key==='ArrowDown'){e.preventDefault();textEl.scrollBy({top:60});}
+        else if(e.key==='ArrowUp'){e.preventDefault();textEl.scrollBy({top:-60});}
+        else if(e.key==='PageDown'){e.preventDefault();textEl.scrollBy({top:page});}
+        else if(e.key==='PageUp'){e.preventDefault();textEl.scrollBy({top:-page});}
+        else if(e.key==='Home'){e.preventDefault();textEl.scrollTo({top:0});}
+        else if(e.key==='End'){e.preventDefault();textEl.scrollTo({top:textEl.scrollHeight});}
+      }
+      return;
+    }
     const c=e.code, step=60;
     if(c==='Equal'||c==='NumpadAdd'||e.key==='+'){e.preventDefault();zoomBy(1.4,true);}
     else if(c==='Minus'||c==='NumpadSubtract'||e.key==='-'){e.preventDefault();zoomBy(1/1.4,true);}
@@ -687,29 +728,56 @@ loadData();
     document.documentElement.classList.toggle('rm-lock',on);
     document.querySelectorAll('.hero,.shell').forEach(el=>{el.inert=on;});
   }
-  function open(btn){
-    const src=btn.dataset.roadmap; if(!src) return;
-    clearTimeout(closeTimer);
-    const card=btn.closest('.book'), h=card&&card.querySelector('h3'), title=h?h.textContent.trim():'';
-    opener=btn;
-    bookEl.textContent=title;
-    root.setAttribute('aria-label','خريطة القراءة: '+title);
-    scale=1;tx=0;ty=0;maxScale=6;pointers.clear();multi=false;pinch=null;expanded=false;
-    root.classList.remove('expanded','error');root.classList.add('loading');
-    btnExpand.classList.remove('is-on');btnExpand.setAttribute('aria-label','تكبير النافذة');btnExpand.title='تكبير النافذة (F)';
-    img.classList.remove('smooth','ready');img.style.transform='';
-    img.alt='خريطة القراءة: '+title;
+  // النص يُعرض بـ textContent فقط. السطر الفارغ يفصل بين الفقرات، والأسطر المفردة والمسافات تبقى كما كُتبت (white-space:pre-wrap)
+  function fillText(text){
+    textEl.textContent='';
+    text.split(/\n[ \t]*\n/).forEach(chunk=>{
+      const t=chunk.replace(/^\n+|\n+$/g,'');
+      if(!t.trim()) return;
+      const p=document.createElement('p');p.textContent=t;textEl.append(p);
+    });
+  }
+  function startImage(){   // تحميل الصورة مرة واحدة عند أول عرض لها (السلوك الأصلي كما هو)
+    imgStarted=true;
+    root.classList.remove('error');root.classList.add('loading');
     img.onload=()=>{
       root.classList.remove('loading');
       maxScale=Math.min(8,Math.max(4,img.naturalWidth/Math.max(1,img.offsetWidth)*2));
       img.classList.add('ready');apply();
     };
-    img.onerror=()=>{root.classList.remove('loading');root.classList.add('error');console.warn('تعذّر تحميل خريطة القراءة:',src);};
-    img.src=src;
+    img.onerror=()=>{root.classList.remove('loading');root.classList.add('error');console.warn('تعذّر تحميل خريطة القراءة:',currentSrc);};
+    img.src=currentSrc;
+  }
+  function setFormat(f){
+    fmt=f;const text=f==='text';
+    root.classList.toggle('text-mode',text);
+    textEl.hidden=!text;
+    tabText.classList.toggle('on',text);tabText.setAttribute('aria-selected',String(text));
+    tabImage.classList.toggle('on',!text);tabImage.setAttribute('aria-selected',String(!text));
+    if(text)textEl.scrollTop=0;
+    else if(!imgStarted)startImage();
+    else apply();
+  }
+  function open(btn){
+    const src=btn.dataset.roadmap||'', txt=btn.dataset.roadmapText||'';
+    if(!src&&!txt) return;
+    clearTimeout(closeTimer);
+    const card=btn.closest('.book'), h=card&&card.querySelector('h3'), title=h?h.textContent.trim():'';
+    opener=btn;
+    bookEl.textContent=title;
+    root.setAttribute('aria-label','خريطة القراءة: '+title);
+    scale=1;tx=0;ty=0;maxScale=6;pointers.clear();multi=false;pinch=null;expanded=false;imgStarted=false;currentSrc=src;
+    root.classList.remove('expanded','error','loading','text-mode');
+    btnExpand.classList.remove('is-on');btnExpand.setAttribute('aria-label','تكبير النافذة');btnExpand.title='تكبير النافذة (F)';
+    img.classList.remove('smooth','ready');img.style.transform='';img.removeAttribute('src');
+    img.alt='خريطة القراءة: '+title;
+    fillText(txt);
+    tabsEl.hidden=!(src&&txt);               // التبويبان يظهران فقط إذا وُجدت الصيغتان
     lock(true);
     isOpen=true;
+    setFormat(src?'image':'text');           // الصورة أولًا كما كان، وإن لم توجد صورة فالنص
     root.classList.add('open');
-    apply();
+    if(src)apply();
     btnClose.focus({preventScroll:true});
   }
   function close(){
@@ -719,7 +787,7 @@ loadData();
     root.classList.remove('open');
     lock(false);
     if(opener&&document.contains(opener)) opener.focus({preventScroll:true});
-    closeTimer=setTimeout(()=>{img.onload=img.onerror=null;img.removeAttribute('src');img.style.transform='';root.classList.remove('loading','error','expanded');},400);
+    closeTimer=setTimeout(()=>{img.onload=img.onerror=null;img.removeAttribute('src');img.style.transform='';textEl.textContent='';root.classList.remove('loading','error','expanded','text-mode');},400);
   }
   catalog.addEventListener('click',e=>{
     const b=e.target.closest('.rm-badge');
@@ -814,13 +882,13 @@ loadData();
   const $=id=>document.getElementById(id);
   const root=$('pnl'), body=$('pnlBody'), statusEl=$('pnlStatus'), loginForm=$('pnlLogin'), form=$('pnlForm');
   const passIn=$('pnlPass'), loginBtn=$('pnlLoginBtn'), logoutBtn=$('pnlLogout'), closeBtn=$('pnlClose'), fab=$('pnlFab');
-  const f={name:$('pnlName'),author:$('pnlAuthor'),count:$('pnlCount'),desc:$('pnlDesc'),notes:$('pnlNotes')};
+  const f={name:$('pnlName'),author:$('pnlAuthor'),count:$('pnlCount'),desc:$('pnlDesc'),rt:$('pnlRt'),notes:$('pnlNotes')};
   const catsBox=$('pnlCats'), catFilter=$('pnlCatFilter'), catCount=$('pnlCatCount'), newCat=$('pnlNewCat'), addCatBtn=$('pnlAddCat'), saveBtn=$('pnlSave');
   const tabs=$('pnlTabs'), tabAdd=$('pnlTabAdd'), tabEdit=$('pnlTabEdit'), picker=$('pnlPicker'), bookFilter=$('pnlBookFilter'), bookList=$('pnlBookList');
   const editBar=$('pnlEditBar'), editName=$('pnlEditName'), editIdEl=$('pnlEditId'), editOther=$('pnlEditOther');
   const drop=$('pnlDrop'), fileIn=$('pnlFile'), rmCard=$('pnlRmCard'), rmImg=$('pnlRmImg'), rmTag=$('pnlRmTag'), rmName=$('pnlRmName'), rmMeta=$('pnlRmMeta');
   const rmReplace=$('pnlRmReplace'), rmRemove=$('pnlRmRemove'), rmUndo=$('pnlRmUndo'), rmHint=$('pnlRmHint'), rmField=$('pnlRmField');
-  const FIELD={name:f.name,author:f.author,suggestionsCount:f.count,description:f.desc,notes:f.notes,roadmapImage:drop,categoryIds:catsBox,newCat:newCat,login:passIn};
+  const FIELD={name:f.name,author:f.author,suggestionsCount:f.count,description:f.desc,roadmapText:f.rt,notes:f.notes,roadmapImage:drop,categoryIds:catsBox,newCat:newCat,login:passIn};
   const staff=$('staffLink'), staffText=$('staffText');
   const syncStaff=()=>{staffText.textContent=authed?'لوحة الإدارة':'دخول المشرف';};
   staff.addEventListener('click',e=>{e.preventDefault();openAdmin(staff);});
@@ -969,7 +1037,7 @@ loadData();
   function selectBook(id){
     const b=RAW.books.find(x=>x.id===id);if(!b)return;
     mode='edit';editId=id;hideStatus();clearErrs();
-    f.name.value=b.name;f.author.value=b.author;f.count.value=b.suggestionsCount;f.desc.value=b.description||'';f.notes.value=b.notes||'';
+    f.name.value=b.name;f.author.value=b.author;f.count.value=b.suggestionsCount;f.desc.value=b.description||'';f.rt.value=b.roadmapText||'';f.notes.value=b.notes||'';
     selectedCats.clear();bookCats(id).forEach(c=>selectedCats.add(c));catFilter.value='';
     resetRm(b.roadmapImage);renderCats();
     editName.textContent=b.name;editIdEl.textContent=b.id;
@@ -1001,15 +1069,16 @@ loadData();
   function collect(){
     const errs={};
     const name=f.name.value.replace(/\s+/g,' ').trim(), author=f.author.value.replace(/\s+/g,' ').trim();
-    const description=f.desc.value.trim(), notes=f.notes.value.replace(/\s+/g,' ').trim();
+    const description=f.desc.value.trim(), roadmapText=f.rt.value, notes=f.notes.value.replace(/\s+/g,' ').trim();
     if(!name)errs.name='اسم الكتاب مطلوب';else if(name.length>200)errs.name='اسم الكتاب طويل جدًا (الحد الأقصى 200 حرف)';
     if(!author)errs.author='اسم المؤلف مطلوب';else if(author.length>200)errs.author='اسم المؤلف طويل جدًا (الحد الأقصى 200 حرف)';
     const raw=f.count.value.trim(), n=raw===''?0:Number(raw);
     if(!Number.isInteger(n)||n<0||n>100000)errs.suggestionsCount='عدد الترشيحات يجب أن يكون رقمًا صحيحًا من 0 إلى 100000';
     if(description.length>10000)errs.description='النبذة طويلة جدًا (الحد الأقصى 10000 حرف)';
+    if(roadmapText.length>20000)errs.roadmapText='نص خريطة القراءة طويل جدًا (الحد الأقصى 20000 حرف)';
     if(notes.length>1000)errs.notes='الملاحظة طويلة جدًا (الحد الأقصى 1000 حرف)';
     if(!selectedCats.size)errs.categoryIds='اختر قسمًا واحدًا على الأقل';
-    return{errs,payload:{name,author,suggestionsCount:n,description,notes,categoryIds:[...selectedCats]}};
+    return{errs,payload:{name,author,suggestionsCount:n,description,roadmapText,notes,categoryIds:[...selectedCats]}};
   }
   function resetForm(){
     form.reset();selectedCats.clear();catFilter.value='';clearErrs();resetRm('');renderCats();
@@ -1042,7 +1111,7 @@ loadData();
     }
     const fd=new FormData();
     fd.append('name',payload.name);fd.append('author',payload.author);fd.append('suggestionsCount',String(payload.suggestionsCount));
-    fd.append('description',payload.description);fd.append('notes',payload.notes);fd.append('categoryIds',JSON.stringify(payload.categoryIds));
+    fd.append('description',payload.description);fd.append('roadmapText',payload.roadmapText);fd.append('notes',payload.notes);fd.append('categoryIds',JSON.stringify(payload.categoryIds));
     if(rm.file)fd.append('roadmapFile',rm.file,rm.file.name);
     else if(mode==='edit'&&rm.removeCurrent)fd.append('removeRoadmap','1');
     const editing=mode==='edit';

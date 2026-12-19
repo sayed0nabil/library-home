@@ -9,6 +9,7 @@ export const toBook = (r) => ({
   suggestionsCount: r.suggestions_count,
   description: r.description,
   roadmapImage: r.roadmap_image,
+  roadmapText: r.roadmap_text ?? '',
   notes: r.notes,
 });
 
@@ -51,7 +52,7 @@ export async function readBookInput(request, env) {
     return {
       fields: {
         name: text('name'), author: text('author'), suggestionsCount: text('suggestionsCount'),
-        description: text('description'), notes: text('notes'), roadmapImage: text('roadmapImage'), categoryIds,
+        description: text('description'), roadmapText: text('roadmapText'), notes: text('notes'), roadmapImage: text('roadmapImage'), categoryIds,
       },
       file,
       removeRoadmap: text('removeRoadmap') === '1',
@@ -61,7 +62,12 @@ export async function readBookInput(request, env) {
   return { fields: body, file: null, removeRoadmap: !!(body && body.removeRoadmap === true) };
 }
 
-// roadmapImage stays undefined when the client did not send one (so an edit can keep the current image).
+// The roadmap text is kept exactly as typed (only line endings are unified and the outer blank space is trimmed).
+const CONTROL = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g;
+const exactText = (v) => (typeof v === 'string' ? v.replace(/\r\n?/g, '\n').replace(CONTROL, '').trim() : '');
+export const MAX_ROADMAP_TEXT = 20000;
+
+// roadmapImage / roadmapText stay undefined when the client did not send them (so an edit keeps the current values).
 export function validateBook(body) {
   if (!body || typeof body !== 'object' || Array.isArray(body)) throw new HttpError(400, 'صيغة الطلب غير صحيحة');
   const f = {};
@@ -70,6 +76,7 @@ export function validateBook(body) {
     author: oneLine(body.author),
     description: multiLine(body.description),
     roadmapImage: typeof body.roadmapImage === 'string' ? body.roadmapImage.trim() : undefined,
+    roadmapText: typeof body.roadmapText === 'string' ? exactText(body.roadmapText) : undefined,
     notes: oneLine(body.notes),
   };
 
@@ -86,6 +93,7 @@ export function validateBook(body) {
   book.suggestionsCount = count;
 
   if (book.description.length > 10000) f.description = 'النبذة طويلة جدًا (الحد الأقصى 10000 حرف)';
+  if (book.roadmapText !== undefined && book.roadmapText.length > MAX_ROADMAP_TEXT) f.roadmapText = 'نص خريطة القراءة طويل جدًا (الحد الأقصى 20000 حرف)';
   if (book.notes.length > 1000) f.notes = 'الملاحظة طويلة جدًا (الحد الأقصى 1000 حرف)';
   if (book.roadmapImage !== undefined && !validImageUrl(book.roadmapImage)) f.roadmapImage = 'رابط الصورة يجب أن يبدأ بـ https://';
 
