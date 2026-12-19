@@ -181,6 +181,7 @@ html.pnl-lock{overflow:hidden;scrollbar-gutter:stable}
 .pnl-status.ok{background:#e9f4ee;color:#1f5a43;border:1px solid #c6dfd0}
 .pnl-status.err{background:#fbeeea;color:#8f3a25;border:1px solid #efcfc5}
 .pnl form[hidden]{display:none}
+.pnl [hidden]{display:none!important}
 @media(max-width:560px){.pnl{padding:10px}.pnl-card{border-radius:18px}.pnl-grid{grid-template-columns:1fr}.pnl-body{padding:16px 16px 22px}.pnl-cats-top{flex-wrap:wrap}.pnl-cats-top .pnl-input{max-width:none;width:100%}.pnl-fab span{display:none}.pnl-fab{padding:13px}}
 
 /* ===== زر دخول المشرف (في زاوية الهيدر) ===== */
@@ -192,6 +193,48 @@ html.pnl-lock{overflow:hidden;scrollbar-gutter:stable}
 .staff-link:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 @media(max-width:560px){.staff-link{top:14px;inset-inline-end:14px;padding:6px 12px 6px 10px;font-size:12px;gap:6px}}
 
+/* ===== رفع صورة خريطة القراءة + وضع التعديل ===== */
+.pnl-tabs{display:flex;gap:4px;padding:4px;margin:0 0 18px;border:1px solid var(--line);border-radius:14px;background:#f4f2ea}
+.pnl-tab{flex:1;appearance:none;border:0;border-radius:10px;padding:9px 12px;background:transparent;color:var(--green2);font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:background .18s,color .18s,box-shadow .18s}
+.pnl-tab:hover{background:#ffffff99}
+.pnl-tab.on{background:#fff;color:var(--green);box-shadow:0 2px 8px #173d3520}
+.pnl-tab:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.pnl-books{margin-top:10px;max-height:300px;overflow:auto;border:1px solid #d9d5c8;border-radius:12px;background:#fff}
+.pnl-book{appearance:none;display:flex;flex-direction:column;gap:1px;width:100%;padding:10px 14px;border:0;border-bottom:1px solid #eeebe0;background:transparent;font:inherit;text-align:right;cursor:pointer;transition:background .15s}
+.pnl-book:last-child{border-bottom:0}
+.pnl-book:hover,.pnl-book:focus-visible{background:var(--soft);outline:none}
+.pnl-book strong{font-size:14.5px;color:var(--green);line-height:1.6}
+.pnl-book small{font-size:12.5px;color:var(--muted)}
+.pnl-book .pnl-tagline{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pnl-empty{padding:18px;text-align:center;color:var(--muted);font-size:14px}
+.pnl-editbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 16px;padding:10px 14px;border:1px solid #e3d6b7;border-radius:12px;background:#fbf6e8;font-size:14px;color:#6b5330}
+.pnl-editbar strong{color:var(--green)}
+.pnl-editbar code{direction:ltr;unicode-bidi:isolate;display:inline-block;background:#fff;border-radius:6px;padding:0 6px;font-size:12px}
+.pnl-textbtn{appearance:none;border:0;background:transparent;color:var(--green2);font:inherit;font-size:13px;font-weight:600;text-decoration:underline;cursor:pointer;padding:4px}
+.pnl-textbtn:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:6px}
+.pnl-drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:138px;padding:20px 16px;border:1.5px dashed #c5bfab;border-radius:14px;background:#faf8f1;color:var(--muted);text-align:center;cursor:pointer;transition:border-color .18s,background .18s}
+.pnl-drop svg{color:#9a7536}
+.pnl-drop strong{color:var(--green);font-size:14.5px;line-height:1.7}
+.pnl-drop:hover,.pnl-drop.over{border-color:var(--green2);background:#f1f6f3}
+.pnl-drop.over{border-style:solid}
+.pnl-drop:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.pnl-drop[aria-invalid=true]{border-color:#c0614a;background:#fdf4f1}
+.pnl-rmcard{display:flex;flex-direction:column;border:1px solid #d9d5c8;border-radius:14px;background:#fff;overflow:hidden}
+.pnl-rmcard.over{border-color:var(--green2);box-shadow:0 0 0 3px #285d4f22}
+.pnl-rmview{display:grid;place-items:center;min-height:150px;max-height:280px;background:#ece9df;overflow:hidden}
+.pnl-rmview img{display:block;max-width:100%;max-height:280px;object-fit:contain}
+.pnl-rmcard.removed .pnl-rmview img{opacity:.3;filter:grayscale(1)}
+.pnl-rminfo{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 14px;border-top:1px solid #eeebe0}
+.pnl-rmtext{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;flex:1}
+.pnl-tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600;background:var(--soft);color:var(--green2)}
+.pnl-tag.new{background:#f7ecd3;color:#7a5a1f}
+.pnl-tag.removed{background:#fbeeea;color:#8f3a25}
+.pnl-rmname{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr;unicode-bidi:isolate;font-size:13px;color:#2b3832}
+.pnl-rmmeta{font-size:12.5px;color:var(--muted)}
+.pnl-rmbtns{display:flex;gap:8px}
+.pnl-btn.danger{color:#8f3a25;background:#fbeeea}
+.pnl-btn.danger:hover{background:#f6dfd8}
+@media(max-width:560px){.pnl-rminfo{flex-direction:column;align-items:stretch}.pnl-rmbtns .pnl-btn{flex:1}.pnl-rmview{min-height:130px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
@@ -276,6 +319,16 @@ html.pnl-lock{overflow:hidden;scrollbar-gutter:stable}
     </div>
     <div class="pnl-body" id="pnlBody">
       <div class="pnl-status" id="pnlStatus" role="status" aria-live="polite" hidden></div>
+      <div class="pnl-tabs" id="pnlTabs" role="tablist" aria-label="نوع العملية" hidden>
+        <button type="button" role="tab" class="pnl-tab on" id="pnlTabAdd" aria-selected="true">إضافة كتاب</button>
+        <button type="button" role="tab" class="pnl-tab" id="pnlTabEdit" aria-selected="false">تعديل كتاب</button>
+      </div>
+      <div id="pnlPicker" hidden>
+        <p class="pnl-lead">اختر الكتاب الذي تريد تعديله:</p>
+        <input class="pnl-input" id="pnlBookFilter" type="search" placeholder="ابحث باسم الكتاب أو المؤلف…" aria-label="ابحث في الكتب" autocomplete="off">
+        <div class="pnl-books" id="pnlBookList"></div>
+      </div>
+      <div class="pnl-editbar" id="pnlEditBar" hidden><span><small>تعديل الكتاب</small> <strong id="pnlEditName"></strong> <code id="pnlEditId"></code></span><button type="button" class="pnl-textbtn" id="pnlEditOther">اختيار كتاب آخر</button></div>
 
       <form class="pnl-login" id="pnlLogin" novalidate hidden>
         <p class="pnl-lead">أدخل كلمة مرور المشرف للمتابعة.</p>
@@ -307,11 +360,26 @@ html.pnl-lock{overflow:hidden;scrollbar-gutter:stable}
 
           <div class="pnl-field full"><label for="pnlDesc">نبذة عن الكتاب</label><textarea class="pnl-textarea" id="pnlDesc" maxlength="10000"></textarea><small class="pnl-hint">كل سطر جديد يظهر كفقرة مستقلة. اتركها فارغة إن لم تتوفر نبذة.</small><small class="pnl-err" id="pnlErr-description"></small></div>
           <div class="pnl-field full"><label for="pnlNotes">ملاحظة قصيرة (اختياري)</label><input class="pnl-input" id="pnlNotes" type="text" maxlength="1000" autocomplete="off"><small class="pnl-err" id="pnlErr-notes"></small></div>
-          <div class="pnl-field full">
-            <label for="pnlUrl">رابط صورة خريطة القراءة</label>
-            <input class="pnl-input pnl-ltr" id="pnlUrl" type="url" placeholder="https://example.com/roadmap.png" autocomplete="off" inputmode="url">
+          <div class="pnl-field full" id="pnlRmField">
+            <span class="pnl-label" id="pnlRmLabel">صورة خريطة القراءة</span>
+            <input type="file" id="pnlFile" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" hidden>
+            <div class="pnl-drop" id="pnlDrop" tabindex="0" role="button" aria-labelledby="pnlRmLabel" aria-describedby="pnlRmHint">
+              <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16.5V18a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1.5"/><path d="M12 15V4"/><path d="M7.5 8.5 12 4l4.5 4.5"/></svg>
+              <strong>اسحب الصورة هنا أو اضغط للاختيار من جهازك</strong>
+              <span class="pnl-hint" id="pnlRmHint">JPG أو PNG أو WEBP، حتى 5 ميجابايت</span>
+            </div>
+            <div class="pnl-rmcard" id="pnlRmCard" hidden>
+              <div class="pnl-rmview"><img id="pnlRmImg" alt="معاينة خريطة القراءة" referrerpolicy="no-referrer"></div>
+              <div class="pnl-rminfo">
+                <div class="pnl-rmtext"><span class="pnl-tag" id="pnlRmTag"></span><span class="pnl-rmname" id="pnlRmName"></span><span class="pnl-rmmeta" id="pnlRmMeta"></span></div>
+                <div class="pnl-rmbtns">
+                  <button type="button" class="pnl-btn secondary" id="pnlRmReplace">استبدال</button>
+                  <button type="button" class="pnl-btn secondary danger" id="pnlRmRemove">إزالة</button>
+                  <button type="button" class="pnl-btn secondary" id="pnlRmUndo" hidden>تراجع</button>
+                </div>
+              </div>
+            </div>
             <small class="pnl-err" id="pnlErr-roadmapImage"></small>
-            <div class="pnl-preview" id="pnlPreview"><span class="pnl-pv-msg" id="pnlPvMsg">ستظهر معاينة الخريطة هنا</span><img id="pnlPvImg" alt="معاينة خريطة القراءة" hidden referrerpolicy="no-referrer"></div>
           </div>
         </div>
         <div class="pnl-actions"><button type="submit" class="pnl-btn" id="pnlSave" data-label="حفظ الكتاب"><span class="pnl-spin"></span><span class="pnl-btn-text">حفظ الكتاب</span></button><small class="pnl-hint">يُحفظ الكتاب في قاعدة البيانات ويظهر في الموقع فورًا.</small></div>
@@ -416,6 +484,7 @@ search.addEventListener('input',render);
 select.addEventListener('change',()=>{selected=select.value;render();});
 document.getElementById('sortBtn').addEventListener('click',e=>{sortHigh=!sortHigh;e.currentTarget.textContent=sortHigh?'الترتيب: حسب الترشيحات ↓':'الترتيب: حسب الترشيحات ↑';render();});
 
+let RAW={books:[],categories:[]};   // البيانات الخام كما وصلت من الخادم (تستخدمها لوحة التعديل)
 /* ---- جلب البيانات من واجهة /api مع رسائل خطأ واضحة ---- */
 function showLoadError(err){
   const title='تعذّر تحميل الفهرس',lines=[];
@@ -457,6 +526,7 @@ async function loadData(opts){
   try{
     const [cats,books]=await Promise.all([fetchApi(API.categories),fetchApi(API.books)]);
     DATA=adapt({categories:cats.categories,books:books.books});
+    RAW={books:books.books,categories:cats.categories};
     setup(silent);
     render();
   }catch(err){
@@ -744,29 +814,34 @@ loadData();
   const $=id=>document.getElementById(id);
   const root=$('pnl'), body=$('pnlBody'), statusEl=$('pnlStatus'), loginForm=$('pnlLogin'), form=$('pnlForm');
   const passIn=$('pnlPass'), loginBtn=$('pnlLoginBtn'), logoutBtn=$('pnlLogout'), closeBtn=$('pnlClose'), fab=$('pnlFab');
-  const f={name:$('pnlName'),author:$('pnlAuthor'),count:$('pnlCount'),desc:$('pnlDesc'),notes:$('pnlNotes'),url:$('pnlUrl')};
+  const f={name:$('pnlName'),author:$('pnlAuthor'),count:$('pnlCount'),desc:$('pnlDesc'),notes:$('pnlNotes')};
   const catsBox=$('pnlCats'), catFilter=$('pnlCatFilter'), catCount=$('pnlCatCount'), newCat=$('pnlNewCat'), addCatBtn=$('pnlAddCat'), saveBtn=$('pnlSave');
-  const pv=$('pnlPreview'), pvImg=$('pnlPvImg'), pvMsg=$('pnlPvMsg');
-  const FIELD={name:f.name,author:f.author,suggestionsCount:f.count,description:f.desc,notes:f.notes,roadmapImage:f.url,categoryIds:catsBox,newCat:newCat,login:passIn};
+  const tabs=$('pnlTabs'), tabAdd=$('pnlTabAdd'), tabEdit=$('pnlTabEdit'), picker=$('pnlPicker'), bookFilter=$('pnlBookFilter'), bookList=$('pnlBookList');
+  const editBar=$('pnlEditBar'), editName=$('pnlEditName'), editIdEl=$('pnlEditId'), editOther=$('pnlEditOther');
+  const drop=$('pnlDrop'), fileIn=$('pnlFile'), rmCard=$('pnlRmCard'), rmImg=$('pnlRmImg'), rmTag=$('pnlRmTag'), rmName=$('pnlRmName'), rmMeta=$('pnlRmMeta');
+  const rmReplace=$('pnlRmReplace'), rmRemove=$('pnlRmRemove'), rmUndo=$('pnlRmUndo'), rmHint=$('pnlRmHint'), rmField=$('pnlRmField');
+  const FIELD={name:f.name,author:f.author,suggestionsCount:f.count,description:f.desc,notes:f.notes,roadmapImage:drop,categoryIds:catsBox,newCat:newCat,login:passIn};
   const staff=$('staffLink'), staffText=$('staffText');
   const syncStaff=()=>{staffText.textContent=authed?'لوحة الإدارة':'دخول المشرف';};
   staff.addEventListener('click',e=>{e.preventDefault();openAdmin(staff);});
   const selectedCats=new Set();
   let csrf='', authed=false, isOpen=false, busy=false, opener=null, downOnBackdrop=false, sessionReady=null;
+  let mode='add', editId=null, maxMb=5;                       // add | edit
+  const rm={file:null,preview:'',current:'',removeCurrent:false}; // حالة صورة خريطة القراءة في النموذج
 
   /* ---- اتصال بالخادم ---- */
-  async function api(path,{method='GET',body}={}){
+  async function api(path,{method='GET',body,form}={}){
     const headers={Accept:'application/json'};
-    if(method!=='GET'){headers['Content-Type']='application/json';if(csrf)headers['X-CSRF-Token']=csrf;}
+    if(method!=='GET'){if(!form)headers['Content-Type']='application/json';if(csrf)headers['X-CSRF-Token']=csrf;}
     let res;
-    try{res=await fetch(path,{method,headers,credentials:'same-origin',cache:'no-store',body:body===undefined?undefined:JSON.stringify(body)});}
+    try{res=await fetch(path,{method,headers,credentials:'same-origin',cache:'no-store',body:form?form:(body===undefined?undefined:JSON.stringify(body))});}
     catch(_){const e=new Error('تعذّر الاتصال بالخادم. تحقق من الإنترنت وأعد المحاولة.');e.status=0;throw e;}
     let data=null;try{data=await res.json();}catch(_){}
     if(!res.ok){const e=new Error((data&&data.error)||'حدث خطأ غير متوقع');e.status=res.status;e.fields=data&&data.fields;throw e;}
     return data;
   }
   async function checkSession(){
-    try{const d=await api('/api/session');authed=!!d.authenticated;csrf=authed?d.csrfToken:'';}
+    try{const d=await api('/api/session');authed=!!d.authenticated;csrf=authed?d.csrfToken:'';if(authed)setLimit(d.limits);}
     catch(_){authed=false;csrf='';}
     fab.hidden=!authed;syncStaff();
   }
@@ -780,9 +855,9 @@ loadData();
   }
   function clearErrs(){Object.keys(FIELD).forEach(k=>setErr(k,''));}
   Object.entries(FIELD).forEach(([k,el])=>{if(el!==catsBox)el.addEventListener('input',()=>setErr(k,''));});
-  function setBusy(on,btn){
+  function setBusy(on,btn,label){
     busy=on;btn=btn||saveBtn;btn.disabled=on;btn.classList.toggle('loading',on);
-    btn.querySelector('.pnl-btn-text').textContent=on?'جارٍ المعالجة…':btn.dataset.label;
+    btn.querySelector('.pnl-btn-text').textContent=on?(label||'جارٍ المعالجة…'):btn.dataset.label;
   }
 
   /* ---- الأقسام ---- */
@@ -819,38 +894,125 @@ loadData();
   addCatBtn.addEventListener('click',createCategory);
   newCat.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();createCategory();}});
 
-  /* ---- معاينة الصورة ---- */
-  const validUrl=v=>v===''||(v.length<=2000&&!/\s/.test(v)&&((/^\/(?!\/)/.test(v))||(()=>{try{return new URL(v).protocol==='https:';}catch(_){return false;}})()));
-  let pvTimer=0,pvSeq=0;
-  function updatePreview(){
-    const v=f.url.value.trim(),seq=++pvSeq;
-    pv.classList.remove('has-img');pvImg.hidden=true;pvImg.onload=pvImg.onerror=null;pvImg.removeAttribute('src');
-    if(!v){pvMsg.textContent='ستظهر معاينة الخريطة هنا';return;}
-    if(!validUrl(v)){pvMsg.textContent='الرابط غير صالح: يجب أن يبدأ بـ https://';return;}
-    pvMsg.textContent='جارٍ تحميل المعاينة…';
-    pvImg.onload=()=>{if(seq!==pvSeq)return;pvImg.hidden=false;pv.classList.add('has-img');};
-    pvImg.onerror=()=>{if(seq!==pvSeq)return;pvMsg.textContent='تعذّر تحميل الصورة من هذا الرابط';};
-    pvImg.src=v;
+  /* ---- صورة خريطة القراءة: اختيار وسحب وإفلات ومعاينة ---- */
+  function setLimit(l){
+    if(l&&Number(l.maxUploadMb)>0)maxMb=Number(l.maxUploadMb);
+    rmHint.textContent=`JPG أو PNG أو WEBP، حتى ${maxMb.toLocaleString('ar-EG')} ميجابايت`;
   }
-  f.url.addEventListener('input',()=>{clearTimeout(pvTimer);pvTimer=setTimeout(updatePreview,350);});
+  const fmtSize=b=>b>=1048576?`${(b/1048576).toLocaleString('ar-EG',{maximumFractionDigits:2})} ميجابايت`:`${Math.max(1,Math.round(b/1024)).toLocaleString('ar-EG')} كيلوبايت`;
+  const isOurs=u=>/^\/roadmaps\//.test(u);
+  function renderRm(){
+    const hasNew=!!rm.file, hasCur=!!rm.current&&!hasNew, removed=hasCur&&rm.removeCurrent;
+    drop.hidden=hasNew||hasCur;
+    rmCard.hidden=!(hasNew||hasCur);
+    rmCard.classList.toggle('removed',removed);
+    rmUndo.hidden=!removed; rmRemove.hidden=removed;
+    rmReplace.textContent=removed?'اختيار صورة جديدة':'استبدال';
+    if(hasNew){
+      rmImg.src=rm.preview;rmTag.className='pnl-tag new';rmTag.textContent='صورة جديدة (تُرفع عند الحفظ)';
+      rmName.textContent=rm.file.name;rmMeta.textContent=fmtSize(rm.file.size);
+    }else if(hasCur){
+      rmImg.src=rm.current;
+      rmTag.className='pnl-tag'+(removed?' removed':'');rmTag.textContent=removed?'ستُزال عند الحفظ':'الصورة الحالية';
+      rmName.textContent=isOurs(rm.current)?rm.current.split('/').pop():'رابط خارجي';
+      rmMeta.textContent=isOurs(rm.current)?'مخزّنة على Cloudflare R2':'مستضافة خارج الموقع';
+    }else{rmImg.removeAttribute('src');}
+  }
+  function resetRm(current){rm.file=null;rm.preview='';rm.current=current||'';rm.removeCurrent=false;fileIn.value='';renderRm();}
+  function pickFile(file){
+    setErr('roadmapImage','');
+    if(!file)return;
+    if(!/\.(jpe?g|png|webp)$/i.test(file.name)||!/^image\/(jpeg|png|webp)$/.test(file.type||'image/jpeg')){setErr('roadmapImage','نوع الملف غير مدعوم. المسموح: JPG أو PNG أو WEBP');fileIn.value='';return;}
+    if(file.size===0){setErr('roadmapImage','الملف فارغ');fileIn.value='';return;}
+    if(file.size>maxMb*1048576){setErr('roadmapImage',`حجم الصورة (${fmtSize(file.size)}) يتجاوز الحد المسموح (${maxMb.toLocaleString('ar-EG')} ميجابايت)`);fileIn.value='';return;}
+    const reader=new FileReader();
+    reader.onload=()=>{
+      const probe=new Image();
+      probe.onload=()=>{rm.file=file;rm.preview=reader.result;rm.removeCurrent=false;renderRm();};
+      probe.onerror=()=>{setErr('roadmapImage','تعذّر قراءة الصورة، قد يكون الملف تالفًا');fileIn.value='';};
+      probe.src=reader.result;
+    };
+    reader.onerror=()=>setErr('roadmapImage','تعذّر قراءة الملف');
+    reader.readAsDataURL(file);
+  }
+  const choose=()=>fileIn.click();
+  drop.addEventListener('click',choose);
+  drop.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose();}});
+  rmReplace.addEventListener('click',choose);
+  rmRemove.addEventListener('click',()=>{ // إزالة الصورة المختارة، أو (في التعديل) إزالة الصورة الحالية
+    setErr('roadmapImage','');
+    if(rm.file){rm.file=null;rm.preview='';fileIn.value='';}
+    else if(rm.current)rm.removeCurrent=true;
+    renderRm();
+  });
+  rmUndo.addEventListener('click',()=>{rm.removeCurrent=false;renderRm();});
+  fileIn.addEventListener('change',()=>{pickFile(fileIn.files&&fileIn.files[0]);fileIn.value='';});
+  ['dragenter','dragover'].forEach(t=>rmField.addEventListener(t,e=>{e.preventDefault();drop.classList.add('over');rmCard.classList.add('over');}));
+  ['dragleave','drop'].forEach(t=>rmField.addEventListener(t,e=>{if(t==='dragleave'&&rmField.contains(e.relatedTarget))return;drop.classList.remove('over');rmCard.classList.remove('over');}));
+  rmField.addEventListener('drop',e=>{e.preventDefault();const fl=e.dataTransfer&&e.dataTransfer.files;if(fl&&fl.length)pickFile(fl[0]);});
+
+  /* ---- وضع التعديل: اختيار كتاب ---- */
+  const bookCats=id=>RAW.categories.filter(c=>(c.bookIds||[]).includes(id)).map(c=>c.id);
+  function renderBookList(){
+    const q=bookFilter.value.trim();
+    const list=RAW.books.filter(b=>!q||b.name.includes(q)||b.author.includes(q)).slice(0,80);
+    bookList.textContent='';
+    if(!list.length){const d=document.createElement('div');d.className='pnl-empty';d.textContent='لا توجد كتب مطابقة';bookList.append(d);return;}
+    list.forEach(b=>{
+      const btn=document.createElement('button');btn.type='button';btn.className='pnl-book';
+      const t=document.createElement('strong');t.textContent=b.name;
+      const sm=document.createElement('small');sm.textContent=`${b.author}  ·  ${b.id}`;
+      btn.append(t,sm);btn.addEventListener('click',()=>selectBook(b.id));bookList.append(btn);
+    });
+  }
+  bookFilter.addEventListener('input',renderBookList);
+  function selectBook(id){
+    const b=RAW.books.find(x=>x.id===id);if(!b)return;
+    mode='edit';editId=id;hideStatus();clearErrs();
+    f.name.value=b.name;f.author.value=b.author;f.count.value=b.suggestionsCount;f.desc.value=b.description||'';f.notes.value=b.notes||'';
+    selectedCats.clear();bookCats(id).forEach(c=>selectedCats.add(c));catFilter.value='';
+    resetRm(b.roadmapImage);renderCats();
+    editName.textContent=b.name;editIdEl.textContent=b.id;
+    applyMode();body.scrollTop=0;f.name.focus({preventScroll:true});
+  }
+  function setMode(m){
+    if(m==='add'){mode='add';editId=null;resetForm();}
+    else{mode='edit';editId=null;}
+    hideStatus();applyMode();
+  }
+  // يضبط ما يظهر في اللوحة حسب الوضع (إضافة / تعديل)
+  function applyMode(){
+    tabs.hidden=authedView!=='panel';
+    tabAdd.classList.toggle('on',mode==='add');tabAdd.setAttribute('aria-selected',mode==='add');
+    tabEdit.classList.toggle('on',mode==='edit');tabEdit.setAttribute('aria-selected',mode==='edit');
+    const showPanel=authedView==='panel';
+    picker.hidden=!(showPanel&&mode==='edit'&&!editId);
+    editBar.hidden=!(showPanel&&mode==='edit'&&editId);
+    form.hidden=!(showPanel&&(mode==='add'||editId));
+    saveBtn.dataset.label=mode==='edit'?'حفظ التعديلات':'حفظ الكتاب';
+    saveBtn.querySelector('.pnl-btn-text').textContent=saveBtn.dataset.label;
+    if(!picker.hidden)renderBookList();
+  }
+  tabAdd.addEventListener('click',()=>{if(mode!=='add')setMode('add');});
+  tabEdit.addEventListener('click',()=>{if(mode!=='edit'){setMode('edit');bookFilter.focus({preventScroll:true});}});
+  editOther.addEventListener('click',()=>{editId=null;resetForm();hideStatus();applyMode();bookFilter.focus({preventScroll:true});});
 
   /* ---- حفظ كتاب ---- */
   function collect(){
     const errs={};
     const name=f.name.value.replace(/\s+/g,' ').trim(), author=f.author.value.replace(/\s+/g,' ').trim();
-    const description=f.desc.value.trim(), notes=f.notes.value.replace(/\s+/g,' ').trim(), roadmapImage=f.url.value.trim();
+    const description=f.desc.value.trim(), notes=f.notes.value.replace(/\s+/g,' ').trim();
     if(!name)errs.name='اسم الكتاب مطلوب';else if(name.length>200)errs.name='اسم الكتاب طويل جدًا (الحد الأقصى 200 حرف)';
     if(!author)errs.author='اسم المؤلف مطلوب';else if(author.length>200)errs.author='اسم المؤلف طويل جدًا (الحد الأقصى 200 حرف)';
     const raw=f.count.value.trim(), n=raw===''?0:Number(raw);
     if(!Number.isInteger(n)||n<0||n>100000)errs.suggestionsCount='عدد الترشيحات يجب أن يكون رقمًا صحيحًا من 0 إلى 100000';
     if(description.length>10000)errs.description='النبذة طويلة جدًا (الحد الأقصى 10000 حرف)';
     if(notes.length>1000)errs.notes='الملاحظة طويلة جدًا (الحد الأقصى 1000 حرف)';
-    if(!validUrl(roadmapImage))errs.roadmapImage='رابط الصورة يجب أن يبدأ بـ https://';
     if(!selectedCats.size)errs.categoryIds='اختر قسمًا واحدًا على الأقل';
-    return{errs,payload:{name,author,suggestionsCount:n,description,roadmapImage,notes,categoryIds:[...selectedCats]}};
+    return{errs,payload:{name,author,suggestionsCount:n,description,notes,categoryIds:[...selectedCats]}};
   }
   function resetForm(){
-    form.reset();selectedCats.clear();catFilter.value='';clearErrs();renderCats();updatePreview();
+    form.reset();selectedCats.clear();catFilter.value='';clearErrs();resetRm('');renderCats();
   }
   function authLost(msg){
     authed=false;csrf='';fab.hidden=true;syncStaff();showView('login');showStatus('err',msg);
@@ -878,12 +1040,20 @@ loadData();
       const first=FIELD[keys[0]];if(first&&first.focus)first.focus();
       return;
     }
-    setBusy(true);
+    const fd=new FormData();
+    fd.append('name',payload.name);fd.append('author',payload.author);fd.append('suggestionsCount',String(payload.suggestionsCount));
+    fd.append('description',payload.description);fd.append('notes',payload.notes);fd.append('categoryIds',JSON.stringify(payload.categoryIds));
+    if(rm.file)fd.append('roadmapFile',rm.file,rm.file.name);
+    else if(mode==='edit'&&rm.removeCurrent)fd.append('removeRoadmap','1');
+    const editing=mode==='edit';
+    setBusy(true,saveBtn,rm.file?'جارٍ رفع الصورة وحفظ الكتاب…':'جارٍ الحفظ…');
     try{
-      const d=await api('/api/books',{method:'POST',body:payload});
-      resetForm();
-      let msg=`تمت إضافة «${d.book.name}» بنجاح (المعرّف: ${d.book.id}) وظهر الآن في الموقع.`;
-      try{await loadData({silent:true});renderCats();}catch(_){msg='تم حفظ الكتاب، لكن تعذّر تحديث القائمة. أعد تحميل الصفحة لرؤيته.';}
+      const d=editing?await api('/api/books/'+encodeURIComponent(editId),{method:'PUT',form:fd}):await api('/api/books',{method:'POST',form:fd});
+      let msg=editing?`تم حفظ التعديلات على «${d.book.name}» وظهرت الآن في الموقع.`:`تمت إضافة «${d.book.name}» بنجاح (المعرّف: ${d.book.id}) وظهر الآن في الموقع.`;
+      if(d.warnings&&d.warnings.length)msg+=' '+d.warnings.join(' ');
+      if(editing){editId=null;resetForm();}else resetForm();
+      try{await loadData({silent:true});renderCats();}catch(_){msg='تم الحفظ، لكن تعذّر تحديث القائمة. أعد تحميل الصفحة لرؤية التغيير.';}
+      applyMode();
       showStatus('ok',msg);
     }catch(err){handleError(err);}
     finally{setBusy(false);}
@@ -899,7 +1069,7 @@ loadData();
     setBusy(true,loginBtn);
     try{
       const d=await api('/api/login',{method:'POST',body:{password:pw}});
-      authed=true;csrf=d.csrfToken;passIn.value='';fab.hidden=false;syncStaff();
+      authed=true;csrf=d.csrfToken;passIn.value='';fab.hidden=false;syncStaff();setLimit(d.limits);
       showView('panel');renderCats();f.name.focus();
     }catch(err){setErr('login',err.message);passIn.focus();passIn.select();}
     finally{setBusy(false,loginBtn);}
@@ -908,12 +1078,14 @@ loadData();
     if(busy)return;
     try{await api('/api/logout',{method:'POST'});}
     catch(err){if(err.status!==401){showStatus('err',err.message);return;}}
-    authed=false;csrf='';fab.hidden=true;syncStaff();resetForm();close();
+    authed=false;csrf='';fab.hidden=true;syncStaff();mode='add';editId=null;resetForm();close();
   });
 
   /* ---- العرض والإغلاق ---- */
+  let authedView='login';
   function showView(v){
-    loginForm.hidden=v!=='login';form.hidden=v!=='panel';logoutBtn.hidden=v!=='panel';
+    authedView=v;loginForm.hidden=v!=='login';logoutBtn.hidden=v!=='panel';
+    if(v==='panel')applyMode();else{tabs.hidden=true;picker.hidden=true;editBar.hidden=true;form.hidden=true;}
   }
   function lock(on){
     document.documentElement.classList.toggle('pnl-lock',on);
@@ -925,7 +1097,7 @@ loadData();
     opener=(from instanceof Element)?from:document.activeElement;   // العنصر الذي يعود إليه التركيز عند الإغلاق
     hideStatus();clearErrs();
     showView(authed?'panel':'login');
-    if(authed){renderCats();updatePreview();}
+    if(authed){renderCats();renderRm();}
     lock(true);isOpen=true;root.classList.add('open');
     (authed?f.name:passIn).focus({preventScroll:true});
   }

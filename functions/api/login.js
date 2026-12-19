@@ -4,6 +4,7 @@ import {
   assertConfigured, passwordMatches, createSession, csrfFor, sessionCookie,
   clientIp, assertNotLockedOut, recordFailedLogin, clearFailedLogins,
 } from '../_lib/auth.js';
+import { maxUploadMb } from '../_lib/roadmaps.js';
 
 export const onRequest = handle(async ({ request, env }) => {
   if (request.method !== 'POST') throw methodNotAllowed(['POST']);
@@ -26,7 +27,7 @@ export const onRequest = handle(async ({ request, env }) => {
   await clearFailedLogins(env, ip);
   const { token, expiresAt } = await createSession(env);
   return json(
-    { authenticated: true, csrfToken: await csrfFor(env, token), expiresAt },
+    { authenticated: true, csrfToken: await csrfFor(env, token), expiresAt, limits: { maxUploadMb: maxUploadMb(env) } },
     200,
     { 'Set-Cookie': sessionCookie(token) },
   );
