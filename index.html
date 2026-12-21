@@ -202,6 +202,9 @@ html.pnl-lock{overflow:hidden;scrollbar-gutter:stable}
 .pnl-books{margin-top:10px;max-height:300px;overflow:auto;border:1px solid #d9d5c8;border-radius:12px;background:#fff}
 .pnl-book{appearance:none;display:flex;flex-direction:column;gap:1px;width:100%;padding:10px 14px;border:0;border-bottom:1px solid #eeebe0;background:transparent;font:inherit;text-align:right;cursor:pointer;transition:background .15s}
 .pnl-book:last-child{border-bottom:0}
+.pnl-bookrow{display:flex;align-items:stretch;border-bottom:1px solid #eeebe0}
+.pnl-bookrow:last-child{border-bottom:0}
+.pnl-bookrow .pnl-book{flex:1;width:auto;min-width:0;border-bottom:0}
 .pnl-book:hover,.pnl-book:focus-visible{background:var(--soft);outline:none}
 .pnl-book strong{font-size:14.5px;color:var(--green);line-height:1.6}
 .pnl-book small{font-size:12.5px;color:var(--muted)}
@@ -246,11 +249,44 @@ html.pnl-lock{overflow:hidden;scrollbar-gutter:stable}
 .rm-text{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#cfd8d2 transparent;padding:20px 26px 28px 22px;direction:rtl;text-align:right}
 .rm-text[hidden]{display:none}
 .rm-text:focus-visible{outline:2px solid var(--gold);outline-offset:-4px;border-radius:0 0 18px 18px}
-.rm-text p{margin:0 0 1.1em;font-family:Amiri,serif;font-size:22px;line-height:2.1;color:#26332e;text-align:right;white-space:pre-wrap;overflow-wrap:anywhere; font-weight: bold}
+.rm-text p{margin:0 0 1.1em;font-family:Amiri,serif;font-size:19px;line-height:2.1;color:#26332e;text-align:right;white-space:pre-wrap;overflow-wrap:anywhere}
 .rm-text p:last-child{margin-bottom:0}
-.rm.text-mode .rm-card{width:min(1200px,100%);max-height:min(100%,720px)}
+.rm.text-mode .rm-card{width:min(640px,100%);max-height:min(100%,720px)}
 .rm.text-mode .rm-view,.rm.text-mode #rmExpand{display:none}
 @media(max-width:560px){.rm-tabs{margin:8px 10px 0}.rm-text{padding:16px 18px 24px 16px}.rm-text p{font-size:18px;line-height:2.05}}
+
+/* ===== حذف كتاب: الزر + نافذة التأكيد ===== */
+.pnl-del{appearance:none;display:inline-flex;align-items:center;gap:6px;flex:none;padding:0 12px;border:1px solid #efcfc5;border-radius:10px;background:#fdf4f1;color:#8f3a25;font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:background .18s,border-color .18s,color .18s}
+.pnl-del:hover{background:#f8e0d8;border-color:#e2b3a5;color:#7a2f1c}
+.pnl-del:focus-visible{outline:2px solid #c0614a;outline-offset:2px}
+.pnl-bookrow .pnl-del{margin:7px 8px;min-height:36px}
+.pnl-editacts{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pnl-editacts .pnl-del{min-height:34px}
+.cfm{position:fixed;inset:0;z-index:1100;display:grid;place-items:center;padding:16px;visibility:hidden;opacity:0;background:#0a1a17b8;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);transition:opacity .2s ease,visibility 0s linear .2s}
+.cfm.open{visibility:visible;opacity:1;transition-delay:0s,0s}
+.cfm{pointer-events:none}.cfm.open{pointer-events:auto}   /* لا تعترض النقرات أثناء الإغلاق */
+.cfm-card{width:min(440px,100%);padding:26px 24px 20px;background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:0 30px 80px #0a1a1766;text-align:center;opacity:0;transform:translateY(12px) scale(.96);transition:transform .2s ease,opacity .18s ease}
+.cfm.open .cfm-card{opacity:1;transform:none;transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .24s ease}
+.cfm-icon{display:grid;place-items:center;width:54px;height:54px;margin:0 auto 12px;border-radius:50%;background:#fbeeea;color:#a8452c}
+.cfm-icon svg{width:26px;height:26px}
+.cfm-card h3{margin:0 0 8px;font-family:Amiri,serif;font-size:23px;line-height:1.5;color:var(--green)}
+.cfm-card p{margin:0 0 6px;font-size:15px;line-height:1.9;color:#3b4a42;overflow-wrap:anywhere}
+.cfm-card p strong{color:var(--green)}
+.cfm-note{display:block;font-size:12.5px;line-height:1.7;color:var(--muted)}
+.cfm-err{margin:12px 0 0;padding:9px 12px;border:1px solid #efcfc5;border-radius:10px;background:#fbeeea;color:#8f3a25;font-size:13.5px;line-height:1.7}
+.cfm-err[hidden]{display:none}
+.cfm-actions{display:flex;gap:10px;margin-top:18px}
+.cfm-btn{flex:1;appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 14px;border:1px solid #d9d5c8;border-radius:12px;background:#fff;color:var(--green2);font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:background .18s,transform .12s,opacity .18s}
+.cfm-btn:hover{background:var(--soft)}
+.cfm-btn:active{transform:scale(.98)}
+.cfm-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.cfm-btn.danger{border-color:#a8452c;background:#b5452c;color:#fff}
+.cfm-btn.danger:hover{background:#9e3a23}
+.cfm-btn.danger:focus-visible{outline-color:#c0614a}
+.cfm-btn:disabled{opacity:.7;cursor:progress}
+.cfm-spin{display:none;width:15px;height:15px;border-radius:50%;border:2px solid #ffffff55;border-top-color:#fff;animation:rmspin .7s linear infinite}
+.cfm-btn.loading .cfm-spin{display:inline-block}
+@media(max-width:420px){.pnl-bookrow .pnl-del span{display:none}.pnl-bookrow .pnl-del{padding:0 10px}.cfm-actions{flex-direction:column-reverse}}
 
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
@@ -350,7 +386,7 @@ html.pnl-lock{overflow:hidden;scrollbar-gutter:stable}
         <input class="pnl-input" id="pnlBookFilter" type="search" placeholder="ابحث باسم الكتاب أو المؤلف…" aria-label="ابحث في الكتب" autocomplete="off">
         <div class="pnl-books" id="pnlBookList"></div>
       </div>
-      <div class="pnl-editbar" id="pnlEditBar" hidden><span><small>تعديل الكتاب</small> <strong id="pnlEditName"></strong> <code id="pnlEditId"></code></span><button type="button" class="pnl-textbtn" id="pnlEditOther">اختيار كتاب آخر</button></div>
+      <div class="pnl-editbar" id="pnlEditBar" hidden><span><small>تعديل الكتاب</small> <strong id="pnlEditName"></strong> <code id="pnlEditId"></code></span><span class="pnl-editacts"><button type="button" class="pnl-textbtn" id="pnlEditOther">اختيار كتاب آخر</button><button type="button" class="pnl-del" id="pnlEditDelete"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12"/><path d="M9 7V4h6v3"/></svg><span>حذف الكتاب</span></button></span></div>
 
       <form class="pnl-login" id="pnlLogin" novalidate hidden>
         <p class="pnl-lead">أدخل كلمة مرور المشرف للمتابعة.</p>
@@ -407,6 +443,19 @@ html.pnl-lock{overflow:hidden;scrollbar-gutter:stable}
         </div>
         <div class="pnl-actions"><button type="submit" class="pnl-btn" id="pnlSave" data-label="حفظ الكتاب"><span class="pnl-spin"></span><span class="pnl-btn-text">حفظ الكتاب</span></button><small class="pnl-hint">يُحفظ الكتاب في قاعدة البيانات ويظهر في الموقع فورًا.</small></div>
       </form>
+    </div>
+  </div>
+</div>
+<div class="cfm" id="cfm" role="alertdialog" aria-modal="true" aria-labelledby="cfmTitle" aria-describedby="cfmText">
+  <div class="cfm-card">
+    <div class="cfm-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12"/><path d="M9 7V4h6v3"/></svg></div>
+    <h3 id="cfmTitle">هل أنت متأكد من حذف هذا الكتاب؟</h3>
+    <p id="cfmText"></p>
+    <small class="cfm-note">سيُزال الكتاب من جميع أقسامه وتُحذف صورة خريطته المخزّنة. الأقسام نفسها وبقية الكتب لا تتأثر.</small>
+    <div class="cfm-err" id="cfmErr" role="alert" hidden></div>
+    <div class="cfm-actions">
+      <button type="button" class="cfm-btn" id="cfmCancel">إلغاء</button>
+      <button type="button" class="cfm-btn danger" id="cfmOk"><span class="cfm-spin"></span><span class="cfm-ok-text">نعم، احذف الكتاب</span></button>
     </div>
   </div>
 </div>
@@ -885,7 +934,7 @@ loadData();
   const f={name:$('pnlName'),author:$('pnlAuthor'),count:$('pnlCount'),desc:$('pnlDesc'),rt:$('pnlRt'),notes:$('pnlNotes')};
   const catsBox=$('pnlCats'), catFilter=$('pnlCatFilter'), catCount=$('pnlCatCount'), newCat=$('pnlNewCat'), addCatBtn=$('pnlAddCat'), saveBtn=$('pnlSave');
   const tabs=$('pnlTabs'), tabAdd=$('pnlTabAdd'), tabEdit=$('pnlTabEdit'), picker=$('pnlPicker'), bookFilter=$('pnlBookFilter'), bookList=$('pnlBookList');
-  const editBar=$('pnlEditBar'), editName=$('pnlEditName'), editIdEl=$('pnlEditId'), editOther=$('pnlEditOther');
+  const editBar=$('pnlEditBar'), editName=$('pnlEditName'), editIdEl=$('pnlEditId'), editOther=$('pnlEditOther'), editDelete=$('pnlEditDelete');
   const drop=$('pnlDrop'), fileIn=$('pnlFile'), rmCard=$('pnlRmCard'), rmImg=$('pnlRmImg'), rmTag=$('pnlRmTag'), rmName=$('pnlRmName'), rmMeta=$('pnlRmMeta');
   const rmReplace=$('pnlRmReplace'), rmRemove=$('pnlRmRemove'), rmUndo=$('pnlRmUndo'), rmHint=$('pnlRmHint'), rmField=$('pnlRmField');
   const FIELD={name:f.name,author:f.author,suggestionsCount:f.count,description:f.desc,roadmapText:f.rt,notes:f.notes,roadmapImage:drop,categoryIds:catsBox,newCat:newCat,login:passIn};
@@ -1027,10 +1076,16 @@ loadData();
     bookList.textContent='';
     if(!list.length){const d=document.createElement('div');d.className='pnl-empty';d.textContent='لا توجد كتب مطابقة';bookList.append(d);return;}
     list.forEach(b=>{
+      const row=document.createElement('div');row.className='pnl-bookrow';
       const btn=document.createElement('button');btn.type='button';btn.className='pnl-book';
       const t=document.createElement('strong');t.textContent=b.name;
       const sm=document.createElement('small');sm.textContent=`${b.author}  ·  ${b.id}`;
-      btn.append(t,sm);btn.addEventListener('click',()=>selectBook(b.id));bookList.append(btn);
+      btn.append(t,sm);btn.addEventListener('click',()=>selectBook(b.id));
+      const del=document.createElement('button');del.type='button';del.className='pnl-del';
+      del.setAttribute('aria-label','حذف الكتاب «'+b.name+'»');del.title='حذف الكتاب';
+      del.innerHTML=TRASH_ICON+'<span>حذف</span>';                     // أيقونة ثابتة من الكود، واسم الكتاب لا يدخل HTML أبدًا
+      del.addEventListener('click',()=>askDelete(b,del));
+      row.append(btn,del);bookList.append(row);
     });
   }
   bookFilter.addEventListener('input',renderBookList);
@@ -1061,6 +1116,79 @@ loadData();
     saveBtn.querySelector('.pnl-btn-text').textContent=saveBtn.dataset.label;
     if(!picker.hidden)renderBookList();
   }
+  /* ---- حذف كتاب: تأكيد صريح ثم طلب DELETE واحد فقط ---- */
+  const TRASH_ICON='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12"/><path d="M9 7V4h6v3"/></svg>';
+  const cfm=$('cfm'), cfmText=$('cfmText'), cfmErr=$('cfmErr'), cfmCancel=$('cfmCancel'), cfmOk=$('cfmOk'), pnlRoot=$('pnl');
+  let pending=null, deleting=false, cfmOpener=null, cfmDown=false;
+  function askDelete(book,from){
+    if(deleting)return;
+    pending={id:book.id,name:book.name,author:book.author};          // نسخة ثابتة مما رآه المشرف لحظة الضغط
+    cfmText.textContent='';
+    const strong=document.createElement('strong');strong.textContent=pending.name;
+    cfmText.append('سيتم حذف كتاب "',strong,'" نهائياً، ولا يمكن التراجع عن هذا الإجراء.');
+    cfmErr.hidden=true;cfmErr.textContent='';
+    cfmOpener=from||document.activeElement;
+    pnlRoot.inert=true;                                              // لا يصل التركيز إلى ما خلف النافذة
+    cfm.classList.add('open');
+    cfmCancel.focus({preventScroll:true});                           // الخيار الآمن هو الافتراضي
+  }
+  function hideConfirm(){
+    if(deleting)return;
+    cfm.classList.remove('open');pnlRoot.inert=false;pending=null;
+    const o=cfmOpener;cfmOpener=null;
+    if(o&&document.contains(o))o.focus({preventScroll:true});else if(isOpen&&!picker.hidden)bookFilter.focus({preventScroll:true});
+  }
+  function setDeleting(on){
+    deleting=on;cfmOk.disabled=on;cfmCancel.disabled=on;cfmOk.classList.toggle('loading',on);
+    cfmOk.querySelector('.cfm-ok-text').textContent=on?'جارٍ الحذف…':'نعم، احذف الكتاب';
+  }
+  async function refreshAfterChange(){
+    try{await loadData({silent:true});}catch(_){}
+    renderCats();renderBookList();applyMode();
+  }
+  async function confirmDelete(){
+    if(deleting||!pending)return;                                     // يمنع الإرسال المزدوج
+    const target=pending;
+    setDeleting(true);cfmErr.hidden=true;
+    try{
+      const d=await api('/api/books/'+encodeURIComponent(target.id),{method:'DELETE',body:{expectedName:target.name,expectedAuthor:target.author}});
+      setDeleting(false);hideConfirm();
+      if(editId===target.id){editId=null;resetForm();}
+      await refreshAfterChange();
+      showStatus('ok','تم حذف الكتاب بنجاح!'+((d.warnings&&d.warnings.length)?' '+d.warnings.join(' '):''));
+    }catch(err){
+      setDeleting(false);
+      if(err.status===401){hideConfirm();authLost('انتهت الجلسة. سجّل الدخول من جديد ثم أعد المحاولة. لم يُحذف الكتاب.');return;}
+      if(err.status===403){await checkSession();if(!authed){hideConfirm();authLost('انتهت الجلسة. سجّل الدخول من جديد ثم أعد المحاولة. لم يُحذف الكتاب.');return;}}
+      if(err.status===404||err.status===409){
+        hideConfirm();await refreshAfterChange();
+        showStatus('err',err.status===404?'هذا الكتاب غير موجود (ربما حُذف بالفعل). تم تحديث القائمة.':'تغيّرت بيانات هذا الكتاب منذ تحميل القائمة، لذلك لم يُحذف. تم تحديث القائمة، راجعها ثم أعد المحاولة.');
+        return;
+      }
+      cfmErr.textContent=err.message||'تعذّر حذف الكتاب. حاول مرة أخرى.';cfmErr.hidden=false;   // يبقى الكتاب ظاهرًا
+    }
+  }
+  cfmCancel.addEventListener('click',hideConfirm);
+  cfmOk.addEventListener('click',confirmDelete);
+  cfm.addEventListener('pointerdown',e=>{cfmDown=e.target===cfm;});
+  cfm.addEventListener('click',e=>{if(e.target===cfm&&cfmDown)hideConfirm();});   // النقر خارج النافذة = إلغاء
+  // لوحة المفاتيح: Escape = إلغاء (ولا يغلق لوحة الإدارة)، وTab يبقى داخل النافذة
+  window.addEventListener('keydown',e=>{
+    if(!cfm.classList.contains('open'))return;
+    if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();hideConfirm();return;}
+    if(e.key==='Tab'){
+      e.preventDefault();e.stopImmediatePropagation();
+      const list=[cfmCancel,cfmOk].filter(b=>!b.disabled);if(!list.length)return;
+      const i=list.indexOf(document.activeElement);
+      list[(i+(e.shiftKey?-1:1)+list.length)%list.length].focus();
+    }
+  },true);
+  editDelete.addEventListener('click',()=>{
+    const b=RAW.books.find(x=>x.id===editId);
+    if(!b){showStatus('err','تعذّر العثور على هذا الكتاب. اخترْه من القائمة مرة أخرى.');return;}
+    askDelete(b,editDelete);
+  });
+
   tabAdd.addEventListener('click',()=>{if(mode!=='add')setMode('add');});
   tabEdit.addEventListener('click',()=>{if(mode!=='edit'){setMode('edit');bookFilter.focus({preventScroll:true});}});
   editOther.addEventListener('click',()=>{editId=null;resetForm();hideStatus();applyMode();bookFilter.focus({preventScroll:true});});

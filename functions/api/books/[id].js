@@ -1,9 +1,10 @@
-// PUT /api/books/:id  -> edit a book (administrator only), including replacing / removing its roadmap image
+// PUT    /api/books/:id  -> edit a book (administrator only), including replacing / removing its roadmap image
+// DELETE /api/books/:id  -> delete a book (administrator only)
 //   Same body formats as POST /api/books. Extra fields:
 //     roadmapFile    = new image (replaces the current one)
 //     removeRoadmap  = "1" (multipart) or true (JSON) -> removes the current image
 //     (neither)      = the current roadmap image is kept as it is
-import { json, handle, HttpError, methodNotAllowed, requireDb, assertSameOrigin, isConstraintError } from '../../_lib/util.js';
+import { json, handle, HttpError, methodNotAllowed, requireDb, assertSameOrigin, isConstraintError, readJson, oneLine } from '../../_lib/util.js';
 import { requireAdmin } from '../../_lib/auth.js';
 import { readImage, putImage, discardUpload, deleteOwnedImage } from '../../_lib/roadmaps.js';
 import { readBookInput, validateBook, assertCategoriesExist, duplicateError } from '../../_lib/books.js';
@@ -71,7 +72,42 @@ async function updateBook(request, env, id) {
     warnings,
   });
 }
+// DELETE /api/books/:id
+//   Optional JSON body { expectedName, expectedAuthor }: the admin panel sends what the administrator SAW and confirmed.
+//   If the book behind this id is not that book any more (stale screen, or the id was reused by a newer book),
+//   nothing is deleted and the answer is 409.
+async function deleteBook(request, env, id) {
+  assertSameOrigin(request);
+  const db = requireDb(env);
+  await requireAdmin(request, env); // visitors never get past this line
+  if (!/^[A-Za-z0-9_-]{1,100}$/.test(id)) throw new HttpError(404, 'الكتاب غير موجود');
+
+  const current = await db.prepare('SELECT id, name, author, roadmap_image FROM books WHERE id = ?').bind(id).first();
+  if (!current) throw new HttpError(404, 'الكتاب غير موجود');
+
+  if ((request.headers.get('Content-Type') || '').toLowerCase().includes('application/json')) {
+    const expected = await readJson(request, 2000);
+    const sameName = expected.expectedName === undefined || oneLine(expected.expectedName) === current.name;
+    const sameAuthor = expected.expectedAuthor === undefined || oneLine(expected.expectedAuthor) === current.author;
+    if (!sameName || !sameAuthor) throw new HttpError(409, 'تغيّرت بيانات هذا الكتاب منذ تحميل القائمة، لذلك لم يُحذف.');
+  }
+
+  // Only this one row is deleted. Its rows in book_categories are removed by the schema's ON DELETE CASCADE
+  // (the whole statement is atomic). Categories and every other book are never touched.
+  const result = await db.prepare('DELETE FROM books WHERE id = ?').bind(id).run();
+  if (!result.meta || result.meta.changes < 1) throw new HttpError(404, 'الكتاب غير موجود');
+
+  // Remove the book's own roadmap image from R2 (only our files, and only if no other book uses it).
+  const warnings = [];
+  if (current.roadmap_image) {
+    const cleanup = await deleteOwnedImage(env, db, current.roadmap_image);
+    if (cleanup.reason === 'delete-failed') warnings.push('تم حذف الكتاب، لكن تعذّر حذف صورته من التخزين.');
+  }
+  return json({ deleted: true, id, name: current.name, warnings });
+}
+
 export const onRequest = handle(async ({ request, env, params }) => {
   if (request.method === 'PUT') return updateBook(request, env, String(params.id));
-  throw methodNotAllowed(['PUT']);
+  if (request.method === 'DELETE') return deleteBook(request, env, String(params.id));
+  throw methodNotAllowed(['PUT', 'DELETE']);
 });
